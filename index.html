@@ -230,7 +230,27 @@
   .bsh-library-title { font-size: 1rem; }
   .generate-btn { padding: 14px 16px; font-size: 1rem; }
 }
-</style>
+  .bsh-footer-nav { grid-auto-rows: auto; align-items: start; }
+  .bsh-office-details { grid-column: 1 / 2; align-self: start; margin: 0; }
+  .bsh-office-summary { list-style: none; cursor: pointer; }
+  .bsh-office-summary::-webkit-details-marker { display: none; }
+  .bsh-office-details:not([open]) .bsh-office-body { display: none; }
+  .bsh-office-details[open] { grid-column: 1 / -1; }
+  .bsh-office-body { margin-top: 12px; padding: 20px 22px; background: var(--card-bg,#fff); border: 1px solid var(--border,#e2ede4); border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .bsh-office-sub { font-size: .9rem; margin: 0 0 12px; opacity: .85; }
+  .bsh-office-body label { display: block; font-weight: 600; margin: 12px 0 5px; font-size: .9rem; }
+  .bsh-office-body input, .bsh-office-body select, .bsh-office-body textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border,#e2ede4); border-radius: 8px; background: var(--bg,#f4f7f4); color: var(--text,#1e2f2e); font-family: inherit; font-size: .95rem; margin-top: 4px; box-sizing: border-box; }
+  .bsh-office-body textarea { min-height: 110px; resize: vertical; }
+  .bsh-office-body button { margin-top: 14px; background: var(--fresh-green,#3d9970); color: #fff; border: none; border-radius: 8px; padding: 11px 24px; font-size: 1rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+  .bsh-office-body button:hover { opacity: .9; }
+  .bsh-office-consent { font-size: .82rem; margin-top: 12px; opacity: .8; }
+  .bsh-office-result { display: none; margin-top: 12px; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+  .bsh-office-result.ok { display: block; background: #e8f5ee; color: #2c6e49; }
+  .bsh-office-result.err { display: block; background: #fbe9e9; color: #a33; }
+  .dark-mode .dark-mode .bsh-office-body { background: #242424; border-color: #3a3a3a; }
+  .dark-mode .bsh-office-body input, .dark-mode .bsh-office-body select, .dark-mode .bsh-office-body textarea { background: #1e1e1e; color: #e8e8e8; border-color: #3a3a3a; }
+  .dark-mode .dark-mode .bsh-office-result.ok { background: #24352c; color: #5ab88a; }
+  </style>
 <!-- BSH-NAV-TABS-END -->
 </style>
 </head>
@@ -301,7 +321,36 @@
         <a href="Experienced_Deliverance.html" class="bsh-footer-tab" target="_blank" rel="noopener">🌿 Experienced Deliverance</a>
         <!-- BSH-EXPDELIV-END -->
         
-      </nav>
+      
+        <!-- BSH-OFFICE-FORM-START -->
+        <details class="bsh-office-details">
+          <summary class="bsh-footer-tab bsh-office-summary">✉️ Message the Office</summary>
+          <div class="bsh-office-body">
+            <p class="bsh-office-sub">A question about a study page, a problem to report, a topic to suggest, or a general enquiry — your message goes only to the Bible Study Helper office.</p>
+            <form id="bshOfficeForm" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="236f6757-91bd-4428-ad5f-120e92cb268f">
+              <input type="hidden" name="subject" value="New message from Bible Study Helper">
+              <input type="hidden" name="from_name" value="Bible Study Helper — Office Contact">
+              <input type="checkbox" name="botcheck" style="display:none!important" tabindex="-1" autocomplete="off">
+              <label>Your Name *<input type="text" name="name" required autocomplete="name"></label>
+              <label>Email *<input type="email" name="email" required autocomplete="email"></label>
+              <label>Subject *
+                <select name="subject" required>
+                  <option value="">— choose one —</option>
+                  <option>Question about a study page</option>
+                  <option>Report a problem</option>
+                  <option>Suggest a topic</option>
+                  <option>General enquiry</option>
+                </select>
+              </label>
+              <label>Your Message *<textarea name="message" required placeholder="Write your message here…"></textarea></label>
+              <button type="submit">Send Message</button>
+              <p class="bsh-office-consent">Your message goes only to the Bible Study Helper office. We use it to reply to you and nothing else.</p>
+              <div id="bshOfficeResult" class="bsh-office-result" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </details>
+        <!-- BSH-OFFICE-FORM-END --></nav>
     </div>
     </footer>
 </div>
