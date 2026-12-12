@@ -254,7 +254,10 @@
   .dark-mode .dark-mode .bsh-office-body { background: #242424; border-color: #3a3a3a; }
   .dark-mode .bsh-office-body input, .dark-mode .bsh-office-body select, .dark-mode .bsh-office-body textarea { background: #1e1e1e; color: #e8e8e8; border-color: #3a3a3a; }
   .dark-mode .dark-mode .bsh-office-result.ok { background: #24352c; color: #5ab88a; }
-  </style>
+    .bsh-subject-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .bsh-subject-chips button{background:var(--fresh-green-light,#e8f5ee);color:var(--highlight,#2c6e49);border:1px solid var(--fresh-green,#3d9970);border-radius:20px;padding:5px 12px;font-size:.8rem;font-family:inherit;cursor:pointer}
+  .bsh-subject-chips button:hover{background:var(--fresh-green,#3d9970);color:#fff}
+</style>
 <!-- BSH-NAV-TABS-END -->
 </style>
 </head>
@@ -340,15 +343,14 @@
               <label>Your Name *<input type="text" name="name" required autocomplete="name"></label>
               <label>Email *<input type="email" name="email" required autocomplete="email"></label>
               <label>Subject *
-                <select id="bshSubjectSelect" name="subject" required>
-                  <option value="">— choose one —</option>
-                  <option>Question about a study page</option>
-                  <option>Report a problem</option>
-                  <option>Suggest a topic</option>
-                  <option>General enquiry</option>
-                  <option value="__other__">Other (type your own)</option>
-                </select>
-                <input type="text" id="bshSubjectOther" placeholder="Type your subject…" style="display:none;margin-top:6px" maxlength="120">
+                <input type="text" id="bshSubjectInput" name="subject" required
+                       placeholder="Type your subject, or tap one below" maxlength="120">
+                <div class="bsh-subject-chips">
+                  <button type="button" data-subject="Question about a study page">Question about a study page</button>
+                  <button type="button" data-subject="Report a problem">Report a problem</button>
+                  <button type="button" data-subject="Suggest a topic">Suggest a topic</button>
+                  <button type="button" data-subject="General enquiry">General enquiry</button>
+                </div>
               </label>
               <label>Your Message *<textarea name="message" required placeholder="Write your message here…"></textarea></label>
               <button type="submit">Send Message</button>
@@ -362,30 +364,13 @@
 <script>
 (function(){
   var result = document.getElementById('bshOfficeResult');
-  var sel = document.getElementById('bshSubjectSelect');
-  var other = document.getElementById('bshSubjectOther');
-  if (sel && other) {
-    sel.addEventListener('change', function () {
-      if (sel.value === '__other__') {
-        other.style.display = 'block';
-        other.required = true;
-        other.focus();
-      } else {
-        other.style.display = 'none';
-        other.required = false;
-        other.value = '';
-      }
+
+  var subjInput = document.getElementById('bshSubjectInput');
+  document.querySelectorAll('.bsh-subject-chips button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (subjInput) { subjInput.value = b.getAttribute('data-subject'); subjInput.focus(); }
     });
-    var form = document.getElementById('bshOfficeForm');
-    if (form) form.addEventListener('submit', function () {
-      if (sel.value === '__other__' && other) {
-        var v = (other.value || '').trim();
-        if (!v) { other.focus(); return; }
-        var opt = sel.querySelector('option[value="__other__"]');
-        if (opt) { opt.value = v; opt.textContent = v; sel.value = v; }
-      }
-    }, true);
-  }
+  });
   function show(ok, msg) {
     if (!result) return;
     result.className = 'bsh-office-result ' + (ok ? 'ok' : 'err');
