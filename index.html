@@ -254,9 +254,12 @@
   .dark-mode .dark-mode .bsh-office-body { background: #242424; border-color: #3a3a3a; }
   .dark-mode .bsh-office-body input, .dark-mode .bsh-office-body select, .dark-mode .bsh-office-body textarea { background: #1e1e1e; color: #e8e8e8; border-color: #3a3a3a; }
   .dark-mode .dark-mode .bsh-office-result.ok { background: #24352c; color: #5ab88a; }
-    .bsh-subject-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .bsh-subject-chips button{background:var(--fresh-green-light,#e8f5ee);color:var(--highlight,#2c6e49);border:1px solid var(--fresh-green,#3d9970);border-radius:20px;padding:5px 12px;font-size:.8rem;font-family:inherit;cursor:pointer}
-  .bsh-subject-chips button:hover{background:var(--fresh-green,#3d9970);color:#fff}
+    .bsh-subject-wrap{position:relative;margin-top:6px}
+  .bsh-subject-toggle{display:inline-block;margin-top:6px;background:var(--fresh-green-light,#e8f5ee);color:var(--highlight,#2c6e49);border:1px solid var(--fresh-green,#3d9970);border-radius:8px;padding:6px 12px;font-size:.82rem;font-family:inherit;cursor:pointer}
+  .bsh-subject-toggle:hover{background:var(--fresh-green,#3d9970);color:#fff}
+  .bsh-subject-menu{position:absolute;left:0;top:100%;z-index:50;margin:4px 0 0;padding:4px 0;list-style:none;min-width:100%;background:#fff;border:1px solid var(--border,#e2ede4);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .bsh-subject-menu li{padding:9px 14px;font-size:.9rem;cursor:pointer;white-space:nowrap}
+  .bsh-subject-menu li:hover{background:var(--fresh-green-light,#e8f5ee);color:var(--highlight,#2c6e49)}
 </style>
 <!-- BSH-NAV-TABS-END -->
 </style>
@@ -343,13 +346,16 @@
               <label>Your Name *<input type="text" name="name" required autocomplete="name"></label>
               <label>Email *<input type="email" name="email" required autocomplete="email"></label>
               <label>Subject *
-                <input type="text" id="bshSubjectInput" name="subject" required
-                       placeholder="Type your subject, or tap one below" maxlength="120">
-                <div class="bsh-subject-chips">
-                  <button type="button" data-subject="Question about a study page">Question about a study page</button>
-                  <button type="button" data-subject="Report a problem">Report a problem</button>
-                  <button type="button" data-subject="Suggest a topic">Suggest a topic</button>
-                  <button type="button" data-subject="General enquiry">General enquiry</button>
+                <div class="bsh-subject-wrap">
+                  <input type="text" id="bshSubjectInput" name="subject" required
+                         placeholder="Type your subject…" maxlength="120">
+                  <button type="button" id="bshSubjectToggle" class="bsh-subject-toggle">Common Subjects/Topics ▾</button>
+                  <ul id="bshSubjectMenu" class="bsh-subject-menu" hidden>
+                    <li>Question about a study page</li>
+                    <li>Report a problem</li>
+                    <li>Suggest a topic</li>
+                    <li>General enquiry</li>
+                  </ul>
                 </div>
               </label>
               <label>Your Message *<textarea name="message" required placeholder="Write your message here…"></textarea></label>
@@ -366,11 +372,21 @@
   var result = document.getElementById('bshOfficeResult');
 
   var subjInput = document.getElementById('bshSubjectInput');
-  document.querySelectorAll('.bsh-subject-chips button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (subjInput) { subjInput.value = b.getAttribute('data-subject'); subjInput.focus(); }
+  var subjToggle = document.getElementById('bshSubjectToggle');
+  var subjMenu = document.getElementById('bshSubjectMenu');
+  if (subjToggle && subjMenu) {
+    subjToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      subjMenu.hidden = !subjMenu.hidden;
     });
-  });
+    subjMenu.querySelectorAll('li').forEach(function (li) {
+      li.addEventListener('click', function () {
+        if (subjInput) { subjInput.value = li.textContent.trim(); subjInput.focus(); }
+        subjMenu.hidden = true;
+      });
+    });
+    document.addEventListener('click', function () { subjMenu.hidden = true; });
+  }
   function show(ok, msg) {
     if (!result) return;
     result.className = 'bsh-office-result ' + (ok ? 'ok' : 'err');
