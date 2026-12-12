@@ -335,10 +335,7 @@
           <summary class="bsh-office-summary">✉️ Message the Office</summary>
           <div class="bsh-office-body">
             <p class="bsh-office-sub">A question about a study page, a problem to report, a topic to suggest, or a general enquiry — your message goes only to the Bible Study Helper office.</p>
-            <form id="bshOfficeForm" action="https://api.web3forms.com/submit" method="POST">
-              <input type="hidden" name="access_key" value="236f6757-91bd-4428-ad5f-120e92cb268f">
-              <input type="hidden" name="subject" value="New message from Bible Study Helper">
-              <input type="hidden" name="from_name" value="Bible Study Helper — Office Contact">
+            <form id="bshOfficeForm">
               <input type="checkbox" name="botcheck" style="display:none!important" tabindex="-1" autocomplete="off">
               <label>Your Name *<input type="text" name="name" required autocomplete="name"></label>
               <label>Email *<input type="email" name="email" required autocomplete="email"></label>
@@ -358,7 +355,35 @@
             </form>
           </div>
         </details>
-        <!-- BSH-OFFICE-FORM-END -->
+        
+<script src="https://formbridge.safarisoftwares.workers.dev/formbridge.js"></script>
+<script>
+(function(){
+  var result = document.getElementById('bshOfficeResult');
+  function show(ok, msg) {
+    if (!result) return;
+    result.className = 'bsh-office-result ' + (ok ? 'ok' : 'err');
+    result.textContent = msg;
+  }
+  function initFB() {
+    if (!window.FormBridge) { setTimeout(initFB, 150); return; }
+    new FormBridge({
+      endpoint: 'contact',
+      baseUrl: 'https://formbridge.safarisoftwares.workers.dev',
+      apiKey: 'pk_live_7k3bifnr2cizs0dperybd8jd0qvnarer'
+    }).attach('#bshOfficeForm', function (r) {
+      if (r && r.ok) {
+        show(true, 'Thank you — your message has been sent. The office will reply to your email.');
+        var f = document.getElementById('bshOfficeForm'); if (f) f.reset();
+      } else {
+        show(false, (r && r.error) ? ('Sorry — ' + r.error) : 'Sorry — the message could not be sent. Please try again, or email safarisoftwares@gmail.com directly.');
+      }
+    });
+  }
+  initFB();
+})();
+</script>
+<!-- BSH-OFFICE-FORM-END -->
       </div>
     </div>
     </footer>
