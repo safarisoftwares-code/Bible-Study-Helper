@@ -340,13 +340,15 @@
               <label>Your Name *<input type="text" name="name" required autocomplete="name"></label>
               <label>Email *<input type="email" name="email" required autocomplete="email"></label>
               <label>Subject *
-                <select name="subject" required>
+                <select id="bshSubjectSelect" name="subject" required>
                   <option value="">— choose one —</option>
                   <option>Question about a study page</option>
                   <option>Report a problem</option>
                   <option>Suggest a topic</option>
                   <option>General enquiry</option>
+                  <option value="__other__">Other (type your own)</option>
                 </select>
+                <input type="text" id="bshSubjectOther" placeholder="Type your subject…" style="display:none;margin-top:6px" maxlength="120">
               </label>
               <label>Your Message *<textarea name="message" required placeholder="Write your message here…"></textarea></label>
               <button type="submit">Send Message</button>
@@ -360,6 +362,30 @@
 <script>
 (function(){
   var result = document.getElementById('bshOfficeResult');
+  var sel = document.getElementById('bshSubjectSelect');
+  var other = document.getElementById('bshSubjectOther');
+  if (sel && other) {
+    sel.addEventListener('change', function () {
+      if (sel.value === '__other__') {
+        other.style.display = 'block';
+        other.required = true;
+        other.focus();
+      } else {
+        other.style.display = 'none';
+        other.required = false;
+        other.value = '';
+      }
+    });
+    var form = document.getElementById('bshOfficeForm');
+    if (form) form.addEventListener('submit', function () {
+      if (sel.value === '__other__' && other) {
+        var v = (other.value || '').trim();
+        if (!v) { other.focus(); return; }
+        var opt = sel.querySelector('option[value="__other__"]');
+        if (opt) { opt.value = v; opt.textContent = v; sel.value = v; }
+      }
+    }, true);
+  }
   function show(ok, msg) {
     if (!result) return;
     result.className = 'bsh-office-result ' + (ok ? 'ok' : 'err');
