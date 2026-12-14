@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://biblestudy.heavenlywonders.co.ke/sitemap.xml
