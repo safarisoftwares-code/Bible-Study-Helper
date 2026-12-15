@@ -22,13 +22,14 @@ header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spa
 header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
 header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
 header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
-.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
 .header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
 .header-btns a:hover{background:var(--highlight-light)}
 .am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:180px}
 .am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
 .am-search-wrap{display:inline-flex;flex-direction:column;align-items:stretch}
-.am-search-count{display:block;text-align:right;font-family:system-ui,sans-serif;font-size:.74rem;color:var(--muted);margin-top:.3rem;min-height:1em}
+.am-search-count{display:block;text-align:right;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);margin-top:.2rem;min-height:0}
+.am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
 p{margin:0 0 1.15rem}
 .am-hero{display:flow-root;margin:0 0 2.5rem}
 .am-hero .img{float:left;width:230px;height:230px;margin:0 1.6rem 1rem 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e3bf 0%,#d8c490 45%,#8a6a2f 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -80,7 +81,7 @@ section.am-block{margin:0 0 3.5rem}
 footer{text-align:center;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.8}
 footer a{color:var(--highlight);text-decoration:none}
 @media(prefers-reduced-motion:no-preference){*{scroll-behavior:smooth}}
-  .header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.9rem;font-family:inherit}
+  .header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
   .header-btns button:hover{background:var(--highlight);color:#fff}</style>
 </head>
 <body>
