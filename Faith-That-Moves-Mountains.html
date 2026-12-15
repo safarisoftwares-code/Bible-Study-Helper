@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⛰ Faith That Moves Mountains — Bible Study Helper</title>
+<style>
+:root{
+  --bg:#0b1a33; --surface:#12233f; --highlight:#e8b84b; --highlight-light:#1c3258;
+  --sky:#8fb0d4; --sky-light:#25375a; --border:#2a4066; --text:#f3e3bf; --muted:#a9b3c7;
+}
+.dark-mode{
+  --bg:#060f1f; --surface:#0d1a30; --highlight:#f0c95f; --highlight-light:#152a48;
+  --sky:#a8c4e0; --sky-light:#1c2f4f; --border:#24385a; --text:#f7e9c8; --muted:#93a0b6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:1.02rem}
+.wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.am-head{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--highlight);margin-bottom:1rem}
+header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
+header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
+header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
+.header-btns a:hover{background:var(--highlight-light)}
+p{margin:0 0 1.15rem}
+.am-hero{display:flow-root;margin:0 0 2.5rem}
+.am-hero .img{float:left;width:230px;height:230px;margin:0 1.6rem 1rem 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8b84b 0%,#b5852f 45%,#5a3f12 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.am-hero .img img{width:100%;height:100%;object-fit:cover}
+.am-hero .img svg{width:96px;height:96px;color:#fff;opacity:.85}
+@media(max-width:720px){
+  .am-hero .img{float:none;width:100%;height:220px;border-radius:18px;margin:0 0 1.2rem}
+  .am-card .img{float:none!important;width:100%!important;height:200px!important;margin:0 0 1rem!important}
+}
+section.am-block{margin:0 0 3.5rem}
+.am-sec-head{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.am-num{font-family:system-ui,sans-serif;font-size:2.2rem;font-weight:200;color:var(--sky);line-height:1}
+.am-sec-head h2{font-size:1.3rem;margin:0;color:var(--text);font-weight:600}
+.am-sec-head .ico{width:22px;height:22px;color:var(--highlight);flex:none;align-self:center}
+.am-card{display:flow-root;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;margin:0 0 1.2rem}
+.am-card .img{width:190px;height:190px;float:left;margin:0 1.4rem 1rem 0;border-radius:14px;background:linear-gradient(135deg,#f3e3bf,#c9d6e8);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.am-card .img.right{float:right;margin:0 0 1rem 1.4rem}
+.am-card .img.center{float:none;margin:0 auto 1.2rem;display:block}
+.am-card .img img{width:100%;height:100%;object-fit:cover}
+.am-card .img svg{width:74px;height:74px;color:var(--highlight);opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 0;padding:0;list-style:none}
+.chips a{font-family:system-ui,sans-serif;font-size:.8rem;text-decoration:none;color:var(--highlight);background:var(--highlight-light);border:1px solid var(--border);border-radius:999px;padding:.32rem .8rem;display:inline-block}
+.chips a:hover{filter:brightness(.96)}
+.chips{display:block}
+.chips li{margin:0 0 .7rem}
+.chip-note{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.2rem}
+.am-caption{font-size:.85rem;color:var(--muted);font-style:italic;margin:.6rem 0 0}
+.am-msg{max-width:820px;margin:0 auto 1.1rem;line-height:1.75;color:var(--text);opacity:.95}
+.am-sub{font-size:.95rem;color:var(--highlight);font-style:italic;margin:.2rem 0 .9rem;line-height:1.5}
+.am-byline{font-size:.95rem;color:var(--text);margin:.5rem 0 0;line-height:1.5}
+.am-byline span{font-size:.82rem;color:var(--muted)}
+.am-quote{background:var(--highlight-light);border-left:4px solid var(--highlight);padding:1.6rem 1.6rem 1.4rem;border-radius:0 16px 16px 0;margin:0 0 2rem;position:relative}
+.am-quote:before{content:"\201C";font-size:4.5rem;line-height:1;color:var(--highlight);opacity:.35;position:absolute;top:.2rem;left:1rem;font-family:Georgia,serif}
+.am-quote p{margin:0;font-size:1.08rem;padding-left:2.4rem}
+.am-note{border:1px solid var(--highlight);background:var(--surface);border-radius:14px;padding:1.2rem 1.4rem;margin:0 0 2rem}
+.am-note h3{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--highlight);font-family:system-ui,sans-serif}
+.am-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0 0 2.5rem}
+@media(max-width:600px){.am-tiles{grid-template-columns:1fr}}
+.am-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center}
+.am-tile .ref{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--sky);letter-spacing:.04em;margin-bottom:.4rem}
+.am-tile .v{font-size:.95rem;font-style:italic;color:var(--text)}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:.7rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px dashed var(--border)}
+.checklist li:last-child{border-bottom:0}
+.checklist svg{width:18px;height:18px;color:var(--highlight);flex:none;margin-top:.35rem}
+.colophon{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.9}
+.colophon a{color:var(--highlight);text-decoration:none}
+.return-lib{display:block;text-align:center;margin:2.5rem 0 1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.return-lib a{color:var(--highlight);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;background:var(--surface)}
+footer{text-align:center;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.8}
+footer a{color:var(--highlight);text-decoration:none}
+@media(prefers-reduced-motion:no-preference){*{scroll-behavior:smooth}}
+  .header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.9rem;font-family:inherit}
+  .header-btns button:hover{background:var(--highlight);color:#000}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="am-head">
+    <img src="img/header.png" alt="Faith That Moves Mountains" class="am-header-img">
+    <div class="kicker">A Publication · Bible Study Helper</div>
+    <h1>Faith That Moves Mountains</h1>
+    <p class="sub">Where heaven answered a human step</p>
+    <p class="am-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+    <div class="header-btns">
+      <button id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button id="fontDec" title="Smaller text">A−</button>
+      <button id="fontInc" title="Larger text">A+</button>
+      <a href="index.html">← Helper</a>
+      <a href="bible.html">Open the Bible →</a>
+    </div>
+  </header>
+
+  <div class="am-hero">
+    <div class="img">
+      <!-- img/hwm.png -->
+      <img src="img/hwm.png" alt="Heavenly Wonders Ministry logo">
+    </div>
+    <p>Faith in Scripture is never a feeling. It is a move — a man leaving his country, a woman pressing through a crowd to touch a hem, a paralysed man standing up at one word. Each time it moved, something impossible gave way.</p>
+    <p>This is a study of what faith did when it actually moved — from the pool of Bethesda to the mountain that went into the sea.</p>
+  </div>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">01</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Leaves Everything</h2>
+    </div>
+    <p class="am-sub">He went out not knowing where — and the road held him</p>
+    <p class="am-msg">Faith begins with a leaving. God spoke to a man in Ur and he went — not knowing where. A woman in Jericho took a scarlet thread. A widow fed a prophet from the last of her flour. In every age God has honoured the one who moved at His word before there was proof.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/abraham.jpg -->
+        <img src="img/abraham.jpg" alt="Abraham's family and flocks leaving a city at dawn">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%2012%3A1-4">Genesis 12:1–4</a><span class="chip-note">"Get thee out of thy country" — Abram went, and knew not where he went.</span></li>
+        <li><a href="bible.html?ref=Genesis%2022%3A1-18">Genesis 22:1–18</a><span class="chip-note">Abraham lifted the knife on Moriah — the ram was already in the thicket.</span></li>
+        <li><a href="bible.html?ref=Joshua%202%3A1-21">Joshua 2:1–21</a><span class="chip-note">Rahab's scarlet thread — a faith that risked a city.</span></li>
+        <li><a href="bible.html?ref=1%20Kings%2017%3A8-24">1 Kings 17:8–24</a><span class="chip-note">The widow of Zarephath — she made the prophet's meal first, and her barrel did not run out.</span></li>
+        <li><a href="bible.html?ref=Daniel%203%3A13-30">Daniel 3:13–30</a><span class="chip-note">The three in the furnace — "but if not, we will not serve thy gods."</span></li>
+        <li><a href="bible.html?ref=Daniel%206%3A16-23">Daniel 6:16–23</a><span class="chip-note">Daniel in the lions' den — "My God hath sent his angel, and hath shut the lions' mouths."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">02</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg>
+      <h2>Faith That Speaks</h2>
+    </div>
+    <p class="am-sub">Hannah's lips moved, and heaven leaned in</p>
+    <p class="am-msg">Faith is often a spoken word. Hannah prayed with her lips moving and no sound. The centurion spoke and the servant was healed a mile away. The Canaanite woman spoke, and Jesus said "great is thy faith." A thief spoke from a cross — and was promised a kingdom. Words carry faith; silence may hide it.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/hannah.jpg -->
+        <img src="img/hannah.jpg" alt="Hannah praying silently in Shiloh">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=1%20Samuel%201%3A9-20">1 Samuel 1:9–20</a><span class="chip-note">Hannah's silent, lip-moving prayer — and the son who would anoint kings.</span></li>
+        <li><a href="bible.html?ref=Psalm%2062%3A1-8">Psalm 62:1–8</a><span class="chip-note">"Truly my soul waiteth upon God" — the mouth of the trusting.</span></li>
+        <li><a href="bible.html?ref=Psalm%2091%3A1-16">Psalm 91:1–16</a><span class="chip-note">"He shall give his angels charge over thee" — faith in protection.</span></li>
+        <li><a href="bible.html?ref=Proverbs%203%3A5-6">Proverbs 3:5–6</a><span class="chip-note">"Trust in the LORD with all thine heart" — the word of a son to his father.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">03</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Moves Mountains</h2>
+    </div>
+    <p class="am-sub">A seed in a hand can tell a mountain where to go</p>
+    <p class="am-msg">Jesus said a grain of mustard seed can say to a mountain, "remove hence," and it will move. The figure is not of size but of seed — small, alive, persistent. When God calls a man to shift what cannot shift, the seed is the word already given; the mountain is the obstacle; the moving is the obedience.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/mountain.jpg -->
+        <img src="img/mountain.jpg" alt="A mountain splitting the sea — or a mustard seed in a palm">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Exodus%2014%3A13-31">Exodus 14:13–31</a><span class="chip-note">Moses at the Red Sea — "stand still, and see the salvation of the LORD." The sea parted.</span></li>
+        <li><a href="bible.html?ref=Joshua%206%3A1-20">Joshua 6:1–20</a><span class="chip-note">Jericho's walls fell at a shout after seven days of circling.</span></li>
+        <li><a href="bible.html?ref=1%20Samuel%2017%3A32-50">1 Samuel 17:32–50</a><span class="chip-note">David with five stones — "the battle is the LORD's." Goliath fell.</span></li>
+        <li><a href="bible.html?ref=1%20Kings%2018%3A20-40">1 Kings 18:20–40</a><span class="chip-note">Elijah on Carmel — fire fell from heaven at his prayer.</span></li>
+        <li><a href="bible.html?ref=2%20Kings%202%3A1-15">2 Kings 2:1–15</a><span class="chip-note">Elisha takes the mantle — the request of a son for a double portion.</span></li>
+        <li><a href="bible.html?ref=Matthew%2017%3A14-20">Matthew 17:14–20</a><span class="chip-note">"If ye have faith as a grain of mustard seed, ye shall say unto this mountain, remove hence."</span></li>
+        <li><a href="bible.html?ref=Mark%2011%3A20-24">Mark 11:20–24</a><span class="chip-note">The fig tree withered — "have faith in God… say to this mountain."</span></li>
+        <li><a href="bible.html?ref=Luke%2017%3A5-6">Luke 17:5–6</a><span class="chip-note">"Lord, increase our faith" — the sycamine tree moved.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">04</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg>
+      <h2>Faith Through the Roof</h2>
+    </div>
+    <p class="am-sub">Four friends tore up a roof — and heaven met them at the hole</p>
+    <p class="am-msg">Some men are healed because someone else believed. Four men in Capernaum could not get in by the door, so they dug through the roof. In the Old Testament, too, whole households stood for a leper, a child, a servant. Faith was not always private — often it was carried in by the people who brought you.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/roof.jpg -->
+        <img src="img/roof.jpg" alt="Four friends lowering the pallet through the broken roof to Jesus below">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%2018%3A16-33">Genesis 18:16–33</a><span class="chip-note">Abraham intercedes for Sodom — "peradventure ten shall be found there."</span></li>
+        <li><a href="bible.html?ref=1%20Kings%2017%3A17-24">1 Kings 17:17–24</a><span class="chip-note">Elijah prays over the widow's dead son — life returned.</span></li>
+        <li><a href="bible.html?ref=2%20Kings%204%3A18-37">2 Kings 4:18–37</a><span class="chip-note">The Shunammite woman — she would not leave Elisha's feet until her son lived.</span></li>
+        <li><a href="bible.html?ref=2%20Kings%205%3A1-14">2 Kings 5:1–14</a><span class="chip-note">Naaman the leper — a captive girl's word, a servant's push, and seven dippings in the Jordan.</span></li>
+        <li><a href="bible.html?ref=Mark%202%3A1-12">Mark 2:1–12</a><span class="chip-note">The four friends dig through the roof — "Son, thy sins be forgiven thee."</span></li>
+        <li><a href="bible.html?ref=Luke%205%3A17-26">Luke 5:17–26</a><span class="chip-note">The same account in Luke — the roof torn open, the pallet lowered.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">05</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith of the Unlikely</h2>
+    </div>
+    <p class="am-sub">The ones no one counted — and God counted them first</p>
+    <p class="am-msg">Faith is not for the qualified. A harlot in Jericho; a Moabitess gleaning in a field; a servant girl in Syria; a Canaanite mother in the road; a blind beggar; a thief on a cross. God has never once required pedigree — only the coming.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/ruth.jpg -->
+        <img src="img/ruth.jpg" alt="Ruth beside Naomi at the border of Moab">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Ruth%201%3A15-18">Ruth 1:15–18</a><span class="chip-note">"Whither thou goest, I will go" — the Moabitess takes Israel's God.</span></li>
+        <li><a href="bible.html?ref=1%20Samuel%2025%3A23-35">1 Samuel 25:23–35</a><span class="chip-note">Abigail stops David's vengeance with a word of faith.</span></li>
+        <li><a href="bible.html?ref=1%20Kings%2010%3A1-13">1 Kings 10:1–13</a><span class="chip-note">The Queen of Sheba comes to hear Solomon's wisdom — she believed.</span></li>
+        <li><a href="bible.html?ref=2%20Kings%205%3A1-14">2 Kings 5:1–14</a><span class="chip-note">Naaman the Syrian — the outsider washed and made whole.</span></li>
+        <li><a href="bible.html?ref=Matthew%2015%3A21-28">Matthew 15:21–28</a><span class="chip-note">The Canaanite woman — "great is thy faith."</span></li>
+        <li><a href="bible.html?ref=Mark%2010%3A46-52">Mark 10:46–52</a><span class="chip-note">Blind Bartimaeus — "Jesus, thou Son of David, have mercy on me."</span></li>
+        <li><a href="bible.html?ref=Luke%2017%3A11-19">Luke 17:11–19</a><span class="chip-note">The Samaritan leper returns to give thanks — a stranger in the number.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">06</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Heals</h2>
+    </div>
+    <p class="am-sub">Look and live — the oldest cure in the book</p>
+    <p class="am-msg">From the bronze serpent in the wilderness to the blind man at Jericho, faith heals by looking, by going, by touching the hem. The healing was never the point — the Healer was. In every age the healed one is told: your faith has made you whole.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/serpent.jpg -->
+        <img src="img/serpent.jpg" alt="The bronze serpent lifted on the pole — whoever looks lives">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Numbers%2021%3A4-9">Numbers 21:4–9</a><span class="chip-note">The bronze serpent lifted on the pole — "everyone that is bitten, when he looketh upon it, shall live."</span></li>
+        <li><a href="bible.html?ref=2%20Kings%2020%3A1-7">2 Kings 20:1–7</a><span class="chip-note">Hezekiah's prayer — fifteen years added to his life.</span></li>
+        <li><a href="bible.html?ref=2%20Kings%205%3A1-14">2 Kings 5:1–14</a><span class="chip-note">Naaman — seven dippings, healed in the Jordan.</span></li>
+        <li><a href="bible.html?ref=Matthew%209%3A18-26">Matthew 9:18–26</a><span class="chip-note">Jairus's daughter — "be of good comfort, thy faith hath made thee whole."</span></li>
+        <li><a href="bible.html?ref=Mark%205%3A25-34">Mark 5:25–34</a><span class="chip-note">The woman with the issue of blood — twelve years ended at a hem.</span></li>
+        <li><a href="bible.html?ref=John%204%3A46-54">John 4:46–54</a><span class="chip-note">The nobleman's son — healed in the same hour; he believed, and his whole house.</span></li>
+        <li><a href="bible.html?ref=Luke%2017%3A11-19">Luke 17:11–19</a><span class="chip-note">The ten lepers — as they went, they were cleansed.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">07</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Endures</h2>
+    </div>
+    <p class="am-sub">Still standing when the years say give up</p>
+    <p class="am-msg">Faith is not only the one dramatic moment. It is the years of walking. Abraham waited twenty-five years for a son. Jacob wrestled till dawn. Job lost everything and held to his integrity. Habakkuk waited on the wall. Hannah rose year after year. Faith endures because the God who spoke is the God who keeps watch.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/job.jpg -->
+        <img src="img/job.jpg" alt="Job looking out across the long horizon">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%2015%3A1-6">Genesis 15:1–6</a><span class="chip-note">"Abraham believed God, and it was counted unto him for righteousness."</span></li>
+        <li><a href="bible.html?ref=Genesis%2032%3A22-32">Genesis 32:22–32</a><span class="chip-note">Jacob wrestles until the breaking of the day — "I will not let thee go, except thou bless me."</span></li>
+        <li><a href="bible.html?ref=Job%2013%3A15">Job 13:15</a><span class="chip-note">"Though he slay me, yet will I trust in him."</span></li>
+        <li><a href="bible.html?ref=Job%2019%3A25-27">Job 19:25–27</a><span class="chip-note">"I know that my redeemer liveth."</span></li>
+        <li><a href="bible.html?ref=Habakkuk%203%3A17-19">Habakkuk 3:17–19</a><span class="chip-note">"Yet I will rejoice in the LORD" — faith when the fig tree does not blossom.</span></li>
+        <li><a href="bible.html?ref=Lamentations%203%3A21-26">Lamentations 3:21–26</a><span class="chip-note">"It is of the LORD's mercies that we are not consumed" — "The LORD is my portion."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">08</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith in the Furnace</h2>
+    </div>
+    <p class="am-sub">Seven times hotter — and a fourth Man in the fire</p>
+    <p class="am-msg">Faith is what you hold when you cannot see how it will end. The three men in Babylon said: our God is able to deliver us; but if not, be it known unto thee, O king, we will not serve thy gods. Daniel opened his window at the same hour and prayed anyway. Faith does not always see the rescue; it sees the One who rescues.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/furnace.jpg -->
+        <img src="img/furnace.jpg" alt="The three men in the furnace, unscorched, the fourth figure among them">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Daniel%203%3A13-30">Daniel 3:13–30</a><span class="chip-note">"Our God is able to deliver us; but if not… we will not serve thy gods."</span></li>
+        <li><a href="bible.html?ref=Daniel%206%3A10-23">Daniel 6:10–23</a><span class="chip-note">Daniel keeps his window open at the same hour — and the lions' mouths are shut.</span></li>
+        <li><a href="bible.html?ref=Isaiah%2043%3A1-3">Isaiah 43:1–3</a><span class="chip-note">"When thou passest through the waters, I will be with thee… neither shall the flame kindle upon thee."</span></li>
+        <li><a href="bible.html?ref=Psalm%2023%3A1-6">Psalm 23:1–6</a><span class="chip-note">"Yea, though I walk through the valley of the shadow of death, I will fear no evil."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">09</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg>
+      <h2>Faith That Heard the Word</h2>
+    </div>
+    <p class="am-sub">A young girl said yes — and the world turned</p>
+    <p class="am-msg">The new covenant began in a whisper heard by a few. Joseph believed the angel in a dream. Mary said "Behold the handmaid of the Lord." Simeon saw the Child and said, "Mine eyes have seen thy salvation." Anna the widow recognised the redemption in a baby. Faith heard the word before the world knew it had been spoken.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/mary.jpg -->
+        <img src="img/mary.jpg" alt="Mary receiving the angel's word">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%201%3A18-25">Matthew 1:18–25</a><span class="chip-note">Joseph believes the angel in a dream — and takes Mary home.</span></li>
+        <li><a href="bible.html?ref=Luke%201%3A26-38">Luke 1:26–38</a><span class="chip-note">Mary: "Behold the handmaid of the Lord; be it unto me according to thy word."</span></li>
+        <li><a href="bible.html?ref=Luke%201%3A39-56">Luke 1:39–56</a><span class="chip-note">Mary's Magnificat — "My soul doth magnify the Lord."</span></li>
+        <li><a href="bible.html?ref=Luke%202%3A25-35">Luke 2:25–35</a><span class="chip-note">Simeon: "Mine eyes have seen thy salvation."</span></li>
+        <li><a href="bible.html?ref=Luke%202%3A36-38">Luke 2:36–38</a><span class="chip-note">Anna the widow in the temple — she spoke of Him to all who looked for redemption.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">10</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Speaks</h2>
+    </div>
+    <p class="am-sub">Say the word only — the centurion's sentence that stunned the Lord</p>
+    <p class="am-msg">The centurion did not ask Jesus to come. He said, "Speak the word only." The Canaanite woman would not be turned away — "yet the dogs eat of the crumbs." The woman with the issue of blood said within herself, "If I may but touch his garment." A thief said, "Lord, remember me." In each case, one spoken word met the Word made flesh.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/centurion.jpg -->
+        <img src="img/centurion.jpg" alt="The centurion before Jesus — say the word only">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%208%3A5-13">Matthew 8:5–13</a><span class="chip-note">"Speak the word only, and my servant shall be healed." Jesus marvelled — "I have not found so great faith."</span></li>
+        <li><a href="bible.html?ref=Luke%207%3A1-10">Luke 7:1–10</a><span class="chip-note">The same account in Luke — the servant healed at a distance.</span></li>
+        <li><a href="bible.html?ref=Matthew%2015%3A21-28">Matthew 15:21–28</a><span class="chip-note">The Canaanite woman — "O woman, great is thy faith."</span></li>
+        <li><a href="bible.html?ref=Mark%205%3A25-34">Mark 5:25–34</a><span class="chip-note">"If I may but touch his garment" — spoken in the heart, and healed.</span></li>
+        <li><a href="bible.html?ref=Luke%2023%3A39-43">Luke 23:39–43</a><span class="chip-note">The thief: "Lord, remember me when thou comest into thy kingdom."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">11</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Walks on Water</h2>
+    </div>
+    <p class="am-sub">One step on the waves, and he was the only one out of the boat</p>
+    <p class="am-msg">Peter did what the others only watched. He stepped out of the boat because he was told to come. The wind frightened him, and he sank — but the hand that caught him never let go. Faith is not the absence of fear; it is the step taken while the wind still blows.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/peter-water.jpg -->
+        <img src="img/peter-water.jpg" alt="Peter's hand reaching up out of the water, Jesus reaching down">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2014%3A22-33">Matthew 14:22–33</a><span class="chip-note">Peter steps out of the boat — and walks until he looks at the wind.</span></li>
+        <li><a href="bible.html?ref=Mark%206%3A45-52">Mark 6:45–52</a><span class="chip-note">Jesus walks on the sea — the same night, the same storm.</span></li>
+        <li><a href="bible.html?ref=John%206%3A16-21">John 6:16–21</a><span class="chip-note">The same account in John — "It is I; be not afraid."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">12</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Heals</h2>
+    </div>
+    <p class="am-sub">A hem, a cry, a daughter — the hem was enough</p>
+    <p class="am-msg">Jairus came for a daughter already dying. Bartimaeus cried out from a roadside crowd. The nobleman believed before he saw the servant whole. The ten lepers were cleansed on the way to the priests. Faith trusts the word before the wound closes — and often, the healing follows the obedience.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/bartimaeus.jpg -->
+        <img src="img/bartimaeus.jpg" alt="The blind man calling out from the roadside, Jesus turning toward him">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%209%3A18-26">Matthew 9:18–26</a><span class="chip-note">Jairus's daughter — "be of good comfort, thy faith hath made thee whole."</span></li>
+        <li><a href="bible.html?ref=Mark%205%3A21-43">Mark 5:21–43</a><span class="chip-note">The full account — the daughter raised, the woman healed on the way.</span></li>
+        <li><a href="bible.html?ref=Mark%2010%3A46-52">Mark 10:46–52</a><span class="chip-note">Bartimaeus — "have mercy on me." He cried the louder when told to be quiet.</span></li>
+        <li><a href="bible.html?ref=John%204%3A46-54">John 4:46–54</a><span class="chip-note">The nobleman's son — healed in the same hour; he believed, and his whole house.</span></li>
+        <li><a href="bible.html?ref=Luke%2017%3A11-19">Luke 17:11–19</a><span class="chip-note">The ten lepers — "Go show yourselves unto the priests" — and as they went, they were cleansed.</span></li>
+        <li><a href="bible.html?ref=Matthew%209%3A27-31">Matthew 9:27–31</a><span class="chip-note">Two blind men follow Him crying, "Thou Son of David, have mercy on us."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">13</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith Thirty-Eight Years at the Pool</h2>
+    </div>
+    <p class="am-sub">Thirty-eight years on a mat — and one word made him walk</p>
+    <p class="am-msg">The man at the pool had been there for thirty-eight years. He had no one to put him in the water when the angel stirred it — he said so himself. And yet when Jesus told him, <em>Rise, take up your bed, and walk</em>, he did not argue that he had never been able to walk. He rose, picked up his bed, and went home.</p>
+    <p class="am-msg"><strong>1. He never gave up.</strong> Thirty-eight whole years at the same pool — waiting, watching, never leaving.<br><strong>2. His talk with Jesus was pure faith.</strong> He did not yet know who was speaking. He was told to rise — and he rose. Imagine being completely broke with no one to rent to you, and a stranger says: go to the market and buy bread. You do not argue — you rise and go. That is out-of-this-world faith.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/bethesda.jpg -->
+        <img src="img/bethesda.jpg" alt="The man on his mat by the pool, the angel's stirring on the water, Jesus speaking to him">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%205%3A1-4">John 5:1–4</a><span class="chip-note">The pool at Bethesda — an angel stirred the water, and the first one in was healed.</span></li>
+        <li><a href="bible.html?ref=John%205%3A5-9">John 5:5–9</a><span class="chip-note">Thirty-eight years; no one put him in; Jesus says "Rise, take up thy bed, and walk" — and he does.</span></li>
+        <li><a href="bible.html?ref=John%205%3A10-15">John 5:10–15</a><span class="chip-note">The man goes home, is found in the temple, and the healing is confirmed.</span></li>
+        <li><a href="bible.html?ref=Mark%205%3A25-34">Mark 5:25–34</a><span class="chip-note">The woman who pressed through the crowd — "thy faith hath made thee whole."</span></li>
+        <li><a href="bible.html?ref=Acts%203%3A1-10">Acts 3:1–10</a><span class="chip-note">Peter and John at the Beautiful Gate — "silver and gold have I none; but such as I have give I thee." A forty-year-old lame man rises.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">14</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg>
+      <h2>Faith Through the Roof</h2>
+    </div>
+    <p class="am-sub">They could not get in by the door, so they took the roof apart</p>
+    <p class="am-msg">The four friends could have waited for the crowd to thin. They tore a hole instead. Some people are healed because someone else believed enough to break something. Faith is not always a solo act — sometimes it is a roof torn open over a friend.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/roof-friends.jpg -->
+        <img src="img/roof-friends.jpg" alt="The pallet lowered through the broken roof to Jesus">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Mark%202%3A1-12">Mark 2:1–12</a><span class="chip-note">"And when they had broken it up, they let down the bed." Jesus saw their faith.</span></li>
+        <li><a href="bible.html?ref=Luke%205%3A17-26">Luke 5:17–26</a><span class="chip-note">The same account in Luke — "we have seen strange things to day."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">15</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith in the Storm</h2>
+    </div>
+    <p class="am-sub">Two weeks of storm — and a word of cheer on the deck</p>
+    <p class="am-msg">Faith does not calm the storm first — it holds the heart inside the storm. Noah built in the rain of mockery. Paul stood on a ship in the middle of two weeks of tempest and said, "Be of good cheer; there stood by me this night the angel of God." Faith is not the absence of wind. Faith is the word spoken before the wind stops.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/storm.jpg -->
+        <img src="img/storm.jpg" alt="Paul standing on the deck, an angel beside him, waves behind">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%207%3A1-16">Genesis 7:1–16</a><span class="chip-note">Noah enters the ark — "come thou and all thy house into the ark."</span></li>
+        <li><a href="bible.html?ref=Jonah%201%3A1-17">Jonah 1:1–17</a><span class="chip-note">Jonah in the sea storm — the fish, the prayer, the release.</span></li>
+        <li><a href="bible.html?ref=Psalm%20107%3A23-30">Psalm 107:23–30</a><span class="chip-note">"They that go down to the sea in ships" — storm, and then the calm.</span></li>
+        <li><a href="bible.html?ref=Mark%204%3A35-41">Mark 4:35–41</a><span class="chip-note">"Peace, be still" — Jesus in the boat, the wind and sea obey.</span></li>
+        <li><a href="bible.html?ref=Acts%2012%3A1-11">Acts 12:1–11</a><span class="chip-note">Peter in prison — the angel opens the chains, the gate opens by itself.</span></li>
+        <li><a href="bible.html?ref=Acts%2027%3A21-26">Acts 27:21–26</a><span class="chip-note">Paul on the ship — "there stood by me this night the angel of God."</span></li>
+        <li><a href="bible.html?ref=Acts%2027%3A27-44">Acts 27:27–44</a><span class="chip-note">The shipwreck — all reached shore, as promised.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">16</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith That Endures</h2>
+    </div>
+    <p class="am-sub">Eighty-four years in the temple — she never stopped waiting</p>
+    <p class="am-msg">The long road of the apostles was walked one day at a time. Anna the widow waited eighty-four years. Paul strengthened the churches city by city. He wrote at the end, "I have fought a good fight, I have finished my course, I have kept the faith." Faith endures because the One who called is faithful.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/endure.jpg -->
+        <img src="img/endure.jpg" alt="Anna the widow in the temple, or Paul at prayer">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Luke%202%3A36-38">Luke 2:36–38</a><span class="chip-note">Anna the widow — eighty-four years in the temple, waiting on the redemption.</span></li>
+        <li><a href="bible.html?ref=Acts%2014%3A21-23">Acts 14:21–23</a><span class="chip-note">Paul and Barnabas strengthen the churches — "we must through much tribulation enter into the kingdom of God."</span></li>
+        <li><a href="bible.html?ref=2%20Corinthians%2012%3A7-10">2 Corinthians 12:7–10</a><span class="chip-note">"My grace is sufficient for thee; for my strength is made perfect in weakness."</span></li>
+        <li><a href="bible.html?ref=2%20Timothy%204%3A6-8">2 Timothy 4:6–8</a><span class="chip-note">"I have fought a good fight, I have finished my course, I have kept the faith."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">17</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Faith Toward the End</h2>
+    </div>
+    <p class="am-sub">Faith to the end — and the end is a new beginning</p>
+    <p class="am-msg">Hebrews gathers the whole cloud of witnesses and hands us the definition: "Faith is the substance of things hoped for, the evidence of things not seen." Revelation closes the book with a promise: "Be thou faithful unto death, and I will give thee a crown of life." Faith looks past the end because the end is a door.</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/witnesses.jpg -->
+        <img src="img/witnesses.jpg" alt="The great cloud of witnesses — a multitude gathered around the throne">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Hebrews%2011%3A1-3">Hebrews 11:1–3</a><span class="chip-note">"Faith is the substance of things hoped for, the evidence of things not seen."</span></li>
+        <li><a href="bible.html?ref=Hebrews%2011%3A4-40">Hebrews 11:4–40</a><span class="chip-note">The great cloud of witnesses — Abel, Enoch, Noah, Abraham, Moses, Rahab, and all the rest.</span></li>
+        <li><a href="bible.html?ref=Revelation%202%3A10">Revelation 2:10</a><span class="chip-note">"Be thou faithful unto death, and I will give thee a crown of life."</span></li>
+        <li><a href="bible.html?ref=Revelation%2021%3A1-7">Revelation 21:1–7</a><span class="chip-note">"I saw a new heaven and a new earth" — the end of the story faith held to.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">18</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Faith of the Heart</h2>
+    </div>
+    <p class="am-sub">Faith is the substance — it holds the unseen as if it were already here</p>
+    <p class="am-msg">Faith is not a mood. It is a standing. Hebrews defines it; James tests it; Paul says it comes by hearing the word of God. And in the middle of a crowd, a father said the truest thing a heart can say: "Lord, I believe; help thou mine unbelief."</p>
+    <div class="am-card">
+      <div class="img right">
+        <!-- img/faith.jpg -->
+        <img src="img/faith.jpg" alt="A heart or open hands toward the light">
+      </div>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Hebrews%2011%3A1">Hebrews 11:1</a><span class="chip-note">"Now faith is the substance of things hoped for, the evidence of things not seen."</span></li>
+        <li><a href="bible.html?ref=Hebrews%2011%3A6">Hebrews 11:6</a><span class="chip-note">"Without faith it is impossible to please him… he is a rewarder of them that diligently seek him."</span></li>
+        <li><a href="bible.html?ref=Romans%2010%3A9-17">Romans 10:9–17</a><span class="chip-note">"Faith cometh by hearing, and hearing by the word of God."</span></li>
+        <li><a href="bible.html?ref=James%202%3A14-26">James 2:14–26</a><span class="chip-note">"Faith without works is dead" — Abraham's faith was shown by what he did.</span></li>
+        <li><a href="bible.html?ref=Mark%209%3A14-29">Mark 9:14–29</a><span class="chip-note">"Lord, I believe; help thou mine unbelief."</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">19</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>
+      <h2>What Does This Establish Biblically?</h2>
+    </div>
+    <p class="am-sub">Faith is not a feeling — it is a standing</p>
+    <ul class="checklist">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Faith is an act — it moves, speaks, leaves, holds. It is never only a feeling.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>God has always honoured the faith He finds — in a harlot, a widow, a thief, a servant girl.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Faith is never for the qualified — it is for the one who comes.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>There is no place faith cannot reach: the sea, the roof, the fire, the lions' pit, the storm.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Faith rises when told to rise — even after thirty-eight years.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>The written word is the ground of faith: every one of these was healed, saved, sent, or delivered by a word already given.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Faith endures when everything else fails.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Without faith, it is impossible to please Him (Hebrews 11:6).</span></li>
+    </ul>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+      <h2>Three Powerful Foundational Scriptures</h2>
+    </div>
+    <div class="am-tiles">
+      <div class="am-tile">
+        <div class="ref">Hebrews 11:1</div>
+        <div class="v">"Now faith is the substance of things hoped for, the evidence of things not seen."</div>
+      </div>
+      <div class="am-tile">
+        <div class="ref">Hebrews 11:6</div>
+        <div class="v">"But without faith it is impossible to please him: for he that cometh to God must believe that he is, and that he is a rewarder of them that diligently seek him."</div>
+      </div>
+      <div class="am-tile">
+        <div class="ref">Matthew 17:20</div>
+        <div class="v">"If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove; and nothing shall be impossible unto you."</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 012-2h12a2 2 0 012 2v13"/><path d="M2 19h20"/></svg>
+      <h2>Conclusion</h2>
+    </div>
+    <div class="am-card">
+      <p>Faith that moved mountains began as a word, a step, a touch, a roof broken open, a man rising from a mat. Scripture does not ask us to admire these — it calls us to rise.</p>
+      <p>If a man at a pool could wait thirty-eight years and then stand, what is your mat? If a woman could push through a crowd to touch a hem, what is your road? Faith is not far off. It is the next word, the next step, the next rising.</p>
+      <p>From Abraham leaving Ur to a thief on a cross, faith has always moved what could not move. It has not changed.</p>
+    </div>
+    <div class="am-note">
+      <h3>Important Biblical Distinction</h3>
+      <p>We should not claim that Scripture establishes exactly how often faith moves mountains or that every step of faith produces the same visible result. What Scripture establishes is that God has always honoured the faith He finds, and that faith in Him is never in vain.</p>
+    </div>
+  </section>
+
+  <div class="colophon">
+    Pastor John Ndolo<br>
+    Heavenly Wonders Ministry | <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> | <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a><br>
+    biblestudyprograme@gmail.com · WhatsApp +254112168732
+  </div>
+
+  <!-- BSH-RETURN-LIB-START -->
+  <div class="return-lib"><a href="index.html#scripture-library">← Back to Scripture Library</a></div>
+  <!-- BSH-RETURN-LIB-END -->
+
+  <footer>
+    © 2026 Safari Softwares — Bible Study Helper — Faith That Moves Mountains<br>
+    This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var darkBtn = document.getElementById('darkToggle');
+  if (localStorage.getItem('bsh_theme') === 'dark') root.classList.add('dark-mode');
+  if (darkBtn) darkBtn.addEventListener('click', function () {
+    root.classList.toggle('dark-mode');
+    localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light');
+  });
+  var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
+  function applySize() {
+    root.style.fontSize = size + '%';
+    localStorage.setItem('bsh_fontsize', String(size));
+  }
+  applySize();
+  var inc = document.getElementById('fontInc');
+  var dec = document.getElementById('fontDec');
+  if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
+  if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
+})();
+</script>
+</body>
+</html>
+</div>
+</body>
+</html>
