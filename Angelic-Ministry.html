@@ -29,6 +29,7 @@ header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 au
 .am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
 .am-search-wrap{display:inline-flex;flex-direction:column;align-items:stretch}
 .am-search-count{display:block;text-align:right;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);margin-top:.2rem;min-height:0}
+mark.am-hit{background:#e8b84b;color:#0b1a33;padding:0 .18em;border-radius:3px;font-weight:600}
 .am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
 p{margin:0 0 1.15rem}
 .am-hero{display:flow-root;margin:0 0 2.5rem}
@@ -350,16 +351,56 @@ footer a{color:var(--highlight);text-decoration:none}
   var amSearchCount = document.getElementById('amSearchCount');
   if (amSearchInput) {
     var amSections = Array.prototype.slice.call(document.querySelectorAll('section.am-block'));
+        function clearMarks(root) {
+      root.querySelectorAll('mark.am-hit').forEach(function (m) {
+        var t = document.createTextNode(m.textContent);
+        m.parentNode.replaceChild(t, m);
+      });
+      root.normalize();
+    }
+    function markMatches(root, q) {
+      if (!q) return;
+      var re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim() && re.test(n.nodeValue)) nodes.push(n);
+      }
+      nodes.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        var text = node.nodeValue;
+        var last = 0;
+        var m;
+        re.lastIndex = 0;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var mark = document.createElement('mark');
+          mark.className = 'am-hit';
+          mark.textContent = m[0];
+          frag.appendChild(mark);
+          last = m.index + m[0].length;
+        }
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
     amSearchInput.addEventListener('input', function () {
-      var q = amSearchInput.value.trim().toLowerCase();
-      var amHero = document.querySelector(".am-hero"); if (amHero) amHero.style.display = q ? "none" : ""; var vis = 0;
+      var q = amSearchInput.value.trim();
+      var ql = q.toLowerCase();
+      clearMarks(document.body);
+      var amHero = document.querySelector(".am-hero");
+      if (amHero) amHero.style.display = ql ? "none" : "";
+      var vis = 0;
       amSections.forEach(function (sec) {
-        if (!q) { sec.style.display = ''; vis++; return; }
-        var hit = sec.textContent.toLowerCase().indexOf(q) !== -1;
+        if (!ql) { sec.style.display = ''; vis++; return; }
+        var hit = sec.textContent.toLowerCase().indexOf(ql) !== -1;
         sec.style.display = hit ? '' : 'none';
         if (hit) vis++;
       });
-      amSearchCount.textContent = q ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
+      if (ql) markMatches(document.body, q);
+      amSearchCount.textContent = ql ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
+    });      amSearchCount.textContent = q ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
     });
   }
 })();
