@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -173,6 +173,41 @@ footer {
 }
 footer a { color: var(--link); text-decoration: underline; }
 footer a:hover { color: var(--heading); }
+.bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
+  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
+@media print {
+  :root, html.dark-mode {
+    --bg: #fff !important;
+    --surface: #fff !important;
+    --card: #fff !important;
+    --card-bg: #fff !important;
+    --text: #000 !important;
+    --muted: #444 !important;
+    --border: #ccc !important;
+    --highlight: #000 !important;
+    --highlight-light: #fff !important;
+    --sky: #333 !important;
+    --sky-light: #fff !important;
+    --btn-bg: #fff !important;
+    --btn-text: #000 !important;
+    --shadow: none !important;
+  }
+  html, body { background: #fff !important; color: #000 !important; }
+  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
+  .am-card, .am-hero .img, .verse-img, .chips a {
+    background: #fff !important;
+    border-color: #ccc !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+  a { color: #000 !important; text-decoration: none !important; }
+  a[href]::after { content: "" !important; }
+  body { font-size: 11.5pt; line-height: 1.45; }
+  @page { size: A4; margin: 18mm 16mm; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
+  .am-msg-closer::before { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -186,6 +221,7 @@ footer a:hover { color: var(--heading); }
     <a href="index.html">← Back</a>
   </div>
 </header>
+<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
 
 <div class="intro">
   When God's servant speaks in faith, something begins that they themselves could not manufacture. The prophet does not need to touch the oil — he speaks, and the oil flows. The preacher does not need to heal the sick — he speaks, and the sick rise. The servant of God is not called to <em>perform</em> the word, only to <em>speak</em> it. God honours what is spoken in faith. This page gathers the moments in Scripture where a word was spoken and something began — and it ends with the same invitation that has always been there: <strong>speak, and watch what God does.</strong>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head><script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
 <meta charset="UTF-8">
@@ -12,6 +12,8 @@
   .container { max-width: 920px; margin: 0 auto; padding: 0 18px 60px; }
   header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:18px 0 14px; border-bottom:1px solid var(--border); margin-bottom:22px; }
   header h1 { margin:0; font-size:1.15rem; font-weight:700; color:var(--highlight); }
+  .bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
+  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
   .header-btns { display:flex; gap:6px; flex-wrap:wrap; }
   .header-btns button { background:var(--btn-bg); color:var(--btn-text); border:1px solid var(--border); border-radius:8px; padding:6px 11px; cursor:pointer; font-size:.9rem; font-family:inherit; }
   .header-btns button:hover { background:var(--highlight); color:#fff; }
@@ -33,6 +35,39 @@
   .sp-entry .sp-sup { margin-top:10px; font-size:.8rem; opacity:.75; font-style:italic; }
   footer { margin-top:50px; padding-top:20px; border-top:1px solid var(--border); text-align:center; font-size:.85rem; color:var(--text); opacity:.75; }
   footer a { color:var(--highlight); }
+@media print {
+  :root, html.dark-mode {
+    --bg: #fff !important;
+    --surface: #fff !important;
+    --card: #fff !important;
+    --card-bg: #fff !important;
+    --text: #000 !important;
+    --muted: #444 !important;
+    --border: #ccc !important;
+    --highlight: #000 !important;
+    --highlight-light: #fff !important;
+    --sky: #333 !important;
+    --sky-light: #fff !important;
+    --btn-bg: #fff !important;
+    --btn-text: #000 !important;
+    --shadow: none !important;
+  }
+  html, body { background: #fff !important; color: #000 !important; }
+  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
+  .am-card, .am-hero .img, .verse-img, .chips a {
+    background: #fff !important;
+    border-color: #ccc !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+  a { color: #000 !important; text-decoration: none !important; }
+  a[href]::after { content: "" !important; }
+  body { font-size: 11.5pt; line-height: 1.45; }
+  @page { size: A4; margin: 18mm 16mm; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
+  .am-msg-closer::before { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -46,6 +81,7 @@
     <a href="index.html"><button type="button">&larr; Back</button></a>
   </div>
 </header>
+<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
 <div class="sp-disclaimer">
   <strong>&#128330; This is a study book, not the Bible.</strong>
   This is a study aid, not the Bible. It is meant to help you notice patterns, ask better questions, and open the actual Scriptures for yourself. Every summary here is a signpost, not a substitute&mdash;read the verses, sit with them, and let the text speak in its own voice. Where my words fall short, the Word does not.
