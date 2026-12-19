@@ -1,9 +1,11 @@
 {
-  "name": "Pastors’ Sermon Assistant",
-  "short_name": "SermonAsst",
-  "description": "Generate sermon outlines with 6-8 subtopics, Bible verses, and notes. Works offline.",
-  "start_url": ".",
+  "name": "Bible Study Helper",
+  "short_name": "Bible Helper",
+  "description": "Bible study publications, topic studies and the full Bible \u2014 works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "theme_color": "#2c6e49",
   "background_color": "#f4f7f4",
   "icons": [
