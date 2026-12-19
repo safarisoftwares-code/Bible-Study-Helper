@@ -2506,8 +2506,7 @@ window.verseTexts = {
 function getVerseText(ref) { return verseTexts[ref] || "Verse text not available offline. (KJV)"; }
         var v=bibleVerses[Math.floor(Math.random()*bibleVerses.length)];
         document.getElementById('dailyVerseContent').innerHTML='<div class="daily-verse"><q>'+escapeHtml(v.text)+'</q></div><div class="daily-ref">— '+escapeHtml(v.ref)+' —</div>';
-        document.getElementById('printDynamicBtn').onclick=function(){var w=window.open('','_blank');w.document.write('<html><head><title>Daily Verse</title><style>body{font-family:system-ui;padding:30px;text-align:center}
-</style></head><body><h1>📖 Daily Verse</h1><div style="font-style:italic;font-size:1.3rem">"'+escapeHtml(v.text)+'"</div><p>— '+escapeHtml(v.ref)+' —</p></body></html>');w.document.close();w.print()};
+        document.getElementById('printDynamicBtn').onclick=function(){var w=window.open('','_blank');w.document.write('<html><head><title>Daily Verse</title><style>body{font-family:system-ui;padding:30px;text-align:center}</style></head><body><h1>📖 Daily Verse</h1><div style="font-style:italic;font-size:1.3rem">"'+escapeHtml(v.text)+'"</div><p>— '+escapeHtml(v.ref)+' —</p></body></html>');w.document.close();w.print()};
     }
 
 
@@ -2559,8 +2558,7 @@ function getVerseText(ref) { return verseTexts[ref] || "Verse text not available
         html+='</div>';
         var noteText=mode==="narrative"?"📖 Narrative mode adapts the 7 themes into 5 story beats.":(mode==="deep"?"🧠 Deep study compresses 7 points into 4 extended sessions.":"✅ Standard 7-subtopic outline — balanced for most expository sermons.");
         dynamicBox.innerHTML='<div class="card-header"><h2>📜 Sermon Outline</h2><button class="print-btn" id="printNewSermonBtn">🖨️ Print Sermon</button></div>'+html+'<div style="margin-top:20px;background:var(--sub-bg);padding:14px;border-radius:24px;color:var(--text)">'+noteText+'</div>';
-        document.getElementById('printNewSermonBtn').addEventListener('click',function(){var w=window.open('','_blank');var printContent=document.getElementById('sermonSubtopicContainer').innerHTML;w.document.write('<html><head><title>Sermon Outline</title><style>body{font-family:system-ui;padding:20px}.subtopic{margin-bottom:20px;border-bottom:1px solid #ccc}.subtopic-title{font-weight:bold}.verse-ref{background:#eee;padding:2px 6px;border-radius:20px;display:inline-block;margin:2px}
-</style></head><body><h1>📜 Sermon Outline</h1>'+printContent+'</body></html>');w.document.close();w.print()});
+        document.getElementById('printNewSermonBtn').addEventListener('click',function(){var w=window.open('','_blank');var printContent=document.getElementById('sermonSubtopicContainer').innerHTML;w.document.write('<html><head><title>Sermon Outline</title><style>body{font-family:system-ui;padding:20px}.subtopic{margin-bottom:20px;border-bottom:1px solid #ccc}.subtopic-title{font-weight:bold}.verse-ref{background:#eee;padding:2px 6px;border-radius:20px;display:inline-block;margin:2px}</style></head><body><h1>📜 Sermon Outline</h1>'+printContent+'</body></html>');w.document.close();w.print()});
         // Search functionality
         var searchInput=document.getElementById('sermonSearchInput');
         if(searchInput){searchInput.addEventListener('input',function(){var term=this.value.toLowerCase().trim();var subtopics=document.querySelectorAll('#sermonSubtopicContainer .subtopic');subtopics.forEach(function(el){if(term===''){el.classList.remove('hidden')}else{var content=el.textContent.toLowerCase();if(content.indexOf(term)!==-1){el.classList.remove('hidden')}else{el.classList.add('hidden')}}})})}
@@ -2616,8 +2614,7 @@ function getVerseText(ref) { return verseTexts[ref] || "Verse text not available
     document.getElementById('printNotesBtn').addEventListener('click',function(){
   var notes=notesTextarea.value;
   var w=window.open('','_blank');
-  w.document.write('<html><head><title>Pastor\'s Notes</title><style>body{font-family:system-ui;padding:20px;white-space:pre-wrap}
-</style></head><body><h1>📝 Pastor\'s Notes</h1><p>'+escapeHtml(notes).replace(/\n/g,'<br>')+'</p></body></html>');
+  w.document.write('<html><head><title>Pastor\'s Notes</title><style>body{font-family:system-ui;padding:20px;white-space:pre-wrap}</style></head><body><h1>📝 Pastor\'s Notes</h1><p>'+escapeHtml(notes).replace(/\n/g,'<br>')+'</p></body></html>');
   w.document.close();
   w.print();
 });
