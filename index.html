@@ -109,8 +109,7 @@
     font-size: 0.9rem;
   }
 }
-.bsh-lib-group{margin:14px 0 6px}
-.bsh-lib-group h3{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a;margin:0 0 6px;border-bottom:1px solid rgba(138,106,42,.3);padding-bottom:4px}
+
 </style>
 <!-- BSH-MOBILE-HEADER-END -->
 
@@ -172,15 +171,7 @@
 }
 
 .bsh-library-frame { max-width: 1000px; margin: 0 auto; padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); box-shadow: var(--shadow); }
-.bsh-footer-nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: auto;
-  gap: 8px;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-}
+.bsh-footer-nav { display: block; max-width: none; margin: 0; padding: 0; }
 .bsh-footer-tab {
   display: flex;
   align-items: center;
@@ -202,6 +193,9 @@
   cursor: pointer;
   min-height: 44px;
 }
+.bsh-lib-group{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 16px;box-shadow:var(--shadow);}
+.bsh-lib-group h3{font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6a2a;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--fresh-green);}
+.bsh-lib-group .bsh-footer-tab{display:inline-flex;margin:0 8px 8px 0;}
 .bsh-footer-tab:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 14px rgba(61, 153, 112, 0.32);
@@ -216,24 +210,27 @@
   background: var(--fresh-green);
   border-color: var(--fresh-green);
 }
-.dark-mode .bsh-footer-tab:hover {
+.dark-mode .bsh-lib-group{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 16px;box-shadow:var(--shadow);}
+.bsh-lib-group h3{font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6a2a;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--fresh-green);}
+.bsh-lib-group .bsh-footer-tab{display:inline-flex;margin:0 8px 8px 0;}
+.bsh-footer-tab:hover {
   background: var(--fresh-green-hover);
   border-color: var(--fresh-green-hover);
 }
 
 @media (max-width: 1000px) {
-  .bsh-footer-nav { grid-template-columns: repeat(4, 1fr); }
+  .bsh-footer-nav { display: block; max-width: none; margin: 0; padding: 0; }
 }
 @media (max-width: 760px) {
-  .bsh-footer-nav { grid-template-columns: repeat(3, 1fr); }
+  .bsh-footer-nav { display: block; max-width: none; margin: 0; padding: 0; }
 }
 @media (max-width: 600px) {
-  .bsh-footer-nav { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .bsh-footer-nav { display: block; max-width: none; margin: 0; padding: 0; }
   .bsh-footer-tab { padding: 10px 6px; font-size: 0.82rem; min-height: 44px; }
   .bsh-library-title { font-size: 1rem; }
   .generate-btn { padding: 14px 16px; font-size: 1rem; }
 }
-  .bsh-footer-nav { grid-auto-rows: auto; align-items: start; }
+  .bsh-footer-nav { display: block; max-width: none; margin: 0; padding: 0; }
   .bsh-office-details { margin: 16px 0 0; padding: 0; width: 100%; display: block; }
   .bsh-office-summary { list-style: none; cursor: pointer; width: 100%; box-sizing: border-box; margin: 0; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 10px; min-height: 44px; border-radius: 8px; background: var(--fresh-green); color: #fff; border: 2px solid var(--fresh-green); font-weight: 600; font-size: 0.82rem; line-height: 1.2; text-align: center; box-shadow: 0 2px 6px rgba(61,153,112,.18); }
   .bsh-office-summary::-webkit-details-marker { display: none; }
@@ -262,12 +259,10 @@
   .bsh-subject-menu{position:absolute;left:0;top:100%;z-index:50;margin:4px 0 0;padding:4px 0;list-style:none;min-width:100%;background:#fff;border:1px solid var(--border,#e2ede4);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
   .bsh-subject-menu li{padding:9px 14px;font-size:.9rem;cursor:pointer;white-space:nowrap}
   .bsh-subject-menu li:hover{background:var(--fresh-green-light,#e8f5ee);color:var(--highlight,#2c6e49)}
-.bsh-lib-group{margin:14px 0 6px}
-.bsh-lib-group h3{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a;margin:0 0 6px;border-bottom:1px solid rgba(138,106,42,.3);padding-bottom:4px}
+
 </style>
 <!-- BSH-NAV-TABS-END -->
-.bsh-lib-group{margin:14px 0 6px}
-.bsh-lib-group h3{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a;margin:0 0 6px;border-bottom:1px solid rgba(138,106,42,.3);padding-bottom:4px}
+
 </style>
 </head>
 <body>
@@ -2511,8 +2506,7 @@ window.verseTexts = {
 function getVerseText(ref) { return verseTexts[ref] || "Verse text not available offline. (KJV)"; }
         var v=bibleVerses[Math.floor(Math.random()*bibleVerses.length)];
         document.getElementById('dailyVerseContent').innerHTML='<div class="daily-verse"><q>'+escapeHtml(v.text)+'</q></div><div class="daily-ref">— '+escapeHtml(v.ref)+' —</div>';
-        document.getElementById('printDynamicBtn').onclick=function(){var w=window.open('','_blank');w.document.write('<html><head><title>Daily Verse</title><style>body{font-family:system-ui;padding:30px;text-align:center}.bsh-lib-group{margin:14px 0 6px}
-.bsh-lib-group h3{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a;margin:0 0 6px;border-bottom:1px solid rgba(138,106,42,.3);padding-bottom:4px}
+        document.getElementById('printDynamicBtn').onclick=function(){var w=window.open('','_blank');w.document.write('<html><head><title>Daily Verse</title><style>body{font-family:system-ui;padding:30px;text-align:center}
 </style></head><body><h1>📖 Daily Verse</h1><div style="font-style:italic;font-size:1.3rem">"'+escapeHtml(v.text)+'"</div><p>— '+escapeHtml(v.ref)+' —</p></body></html>');w.document.close();w.print()};
     }
 
@@ -2565,8 +2559,7 @@ function getVerseText(ref) { return verseTexts[ref] || "Verse text not available
         html+='</div>';
         var noteText=mode==="narrative"?"📖 Narrative mode adapts the 7 themes into 5 story beats.":(mode==="deep"?"🧠 Deep study compresses 7 points into 4 extended sessions.":"✅ Standard 7-subtopic outline — balanced for most expository sermons.");
         dynamicBox.innerHTML='<div class="card-header"><h2>📜 Sermon Outline</h2><button class="print-btn" id="printNewSermonBtn">🖨️ Print Sermon</button></div>'+html+'<div style="margin-top:20px;background:var(--sub-bg);padding:14px;border-radius:24px;color:var(--text)">'+noteText+'</div>';
-        document.getElementById('printNewSermonBtn').addEventListener('click',function(){var w=window.open('','_blank');var printContent=document.getElementById('sermonSubtopicContainer').innerHTML;w.document.write('<html><head><title>Sermon Outline</title><style>body{font-family:system-ui;padding:20px}.subtopic{margin-bottom:20px;border-bottom:1px solid #ccc}.subtopic-title{font-weight:bold}.verse-ref{background:#eee;padding:2px 6px;border-radius:20px;display:inline-block;margin:2px}.bsh-lib-group{margin:14px 0 6px}
-.bsh-lib-group h3{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a;margin:0 0 6px;border-bottom:1px solid rgba(138,106,42,.3);padding-bottom:4px}
+        document.getElementById('printNewSermonBtn').addEventListener('click',function(){var w=window.open('','_blank');var printContent=document.getElementById('sermonSubtopicContainer').innerHTML;w.document.write('<html><head><title>Sermon Outline</title><style>body{font-family:system-ui;padding:20px}.subtopic{margin-bottom:20px;border-bottom:1px solid #ccc}.subtopic-title{font-weight:bold}.verse-ref{background:#eee;padding:2px 6px;border-radius:20px;display:inline-block;margin:2px}
 </style></head><body><h1>📜 Sermon Outline</h1>'+printContent+'</body></html>');w.document.close();w.print()});
         // Search functionality
         var searchInput=document.getElementById('sermonSearchInput');
@@ -2623,8 +2616,7 @@ function getVerseText(ref) { return verseTexts[ref] || "Verse text not available
     document.getElementById('printNotesBtn').addEventListener('click',function(){
   var notes=notesTextarea.value;
   var w=window.open('','_blank');
-  w.document.write('<html><head><title>Pastor\'s Notes</title><style>body{font-family:system-ui;padding:20px;white-space:pre-wrap}.bsh-lib-group{margin:14px 0 6px}
-.bsh-lib-group h3{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a;margin:0 0 6px;border-bottom:1px solid rgba(138,106,42,.3);padding-bottom:4px}
+  w.document.write('<html><head><title>Pastor\'s Notes</title><style>body{font-family:system-ui;padding:20px;white-space:pre-wrap}
 </style></head><body><h1>📝 Pastor\'s Notes</h1><p>'+escapeHtml(notes).replace(/\n/g,'<br>')+'</p></body></html>');
   w.document.close();
   w.print();
