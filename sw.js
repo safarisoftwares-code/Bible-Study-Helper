@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bsh-v9';
+const CACHE_NAME = 'bsh-v10';
 const PRECACHE = [
   './index.html',
   './bible.html',
@@ -61,32 +61,7 @@ const PRECACHE = [
   './img/red-sea.jpg',
   './img/rise-walk.jpg',
   './img/ten-lepers.jpg',
-  './img/thief-cross.jpg',
-  './img/jc01.png',
-  './img/jc02.png',
-  './img/jc03.png',
-  './img/jc04.png',
-  './img/jc05.png',
-  './img/jc06.png',
-  './img/jc07.png',
-  './img/jc08.png',
-  './img/jc09.png',
-  './img/jc10.png',
-  './img/jc11.png',
-  './img/jc12.png',
-  './img/jc13.png',
-  './img/jc14.png',
-  './img/jc15.png',
-  './img/jc16.png',
-  './img/jc17.png',
-  './img/jc18.png',
-  './img/jc19.png',
-  './img/jc20.png',
-  './img/jc21.png',
-  './img/jc22.png',
-  './img/jc23.png',
-  './img/jc24.png',
-  './img/jc25.png'
+  './img/thief-cross.jpg'
 ];
 
 self.addEventListener('install', event => {

@@ -23,7 +23,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 <div class="sticky-shell">
 <header>
 <h1>📖 Safari Reference Bible</h1>
-<div class="actions"><button class="icon-btn" id="darkToggle" title="Dark mode">🌙</button><button class="icon-btn" id="fontDec" title="Smaller text">A−</button><button class="icon-btn" id="fontInc" title="Larger text">A+</button><button class="icon-btn" onclick="history.back()" title="Back">← Back</button></div>
+<div class="actions"><button class="icon-btn" id="darkToggle" title="Dark mode">🌙</button><button class="icon-btn" id="fontDec" title="Smaller text">A−</button><button class="icon-btn" id="fontInc" title="Larger text">A+</button><button class="icon-btn" onclick="if(history.length>1){history.back()}else{location.href='index.html'}" title="Back">← Back</button></div>
 </header>
 <div class="toolbar">
 <div class="selectors"><select id="bookSelect" aria-label="Book"></select><select id="chapterSelect" aria-label="Chapter"></select><select id="versionSelect" aria-label="Bible translation"><option value="web">WEB</option><option value="kjv">KJV</option></select></div>
