@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bsh-v18';
+const CACHE_NAME = 'bsh-v20';
 const PRECACHE = [
   './index.html',
   './bible.html',
@@ -46,9 +46,9 @@ const PRECACHE = [
   './img/hannah-prays.jpg',
   './img/header.png',
   './img/hem.jpg',
-  './img/hwm.png',
+  './img/hwm-transparent.png',
   './img/Ministry_Logo.jpeg',
-  './img/hwm.png',
+  './img/hwm-transparent.png',
   './img/jacob-wrestles.jpg',
   './img/jairus.jpg',
   './img/jericho.jpg',
