@@ -55,6 +55,9 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 .jc-hidden{display:none !important;}
 @media (max-width:520px){.jc-image-float{float:none;width:100%;max-width:260px;margin:0 auto 12px;}.jc-toolbar{flex-wrap:wrap;gap:6px;}.jc-searchbox{flex:1 1 100%;height:auto;}.jc-searchbox input{width:100%;max-width:100%;flex:1 1 100%;}}
 @media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.jc-return{display:none !important;}.jc-wrap{max-width:none;}.jc-section{page-break-inside:avoid;}}
+.jc-tts{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:14px 0 4px;}
+.jc-tts button,.jc-tts select{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--gold);}
 </style>
 </head>
 <body>
@@ -63,6 +66,12 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
     <button id="darkToggle" title="Dark mode">🌙</button>
     <button id="fontDec" title="Smaller text">A−</button>
     <button id="fontInc" title="Larger text">A+</button>
+  </div>
+  <div class="jc-tts" id="jcTtsRow">
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
+    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
+    <select id="jcVoice" title="Choose voice"></select>
   </div>
   <header class="jc-hero" id="jcHero">
     <img class="jc-emblem" src="img/gbg.png" alt="Heavenly Wonders Ministry">
@@ -501,6 +510,49 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 </script>
 <script>
 (function(){var input=document.getElementById('jcSearch');var count=document.getElementById('jcSearchCount');var hero=document.getElementById('jcHero');var sections=Array.prototype.slice.call(document.querySelectorAll('.jc-section'));function clearMarks(){document.querySelectorAll('mark.am-hit').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});}function markMatches(node,q){if(node.nodeType===3){var i=node.nodeValue.toLowerCase().indexOf(q);if(i>-1){var span=node.parentNode;var before=node.nodeValue.slice(0,i);var hit=node.nodeValue.slice(i,i+q.length);var after=node.nodeValue.slice(i+q.length);var frag=document.createDocumentFragment();if(before)frag.appendChild(document.createTextNode(before));var m=document.createElement('mark');m.className='am-hit';m.textContent=hit;frag.appendChild(m);if(after)frag.appendChild(document.createTextNode(after));span.replaceChild(frag,node);}}else if(node.nodeType===1 && node.tagName!=='SCRIPT' && node.tagName!=='STYLE'){Array.prototype.slice.call(node.childNodes).forEach(function(c){markMatches(c,q);});}}function run(){clearMarks();var q=input.value.trim().toLowerCase();if(!q){sections.forEach(function(s){s.classList.remove('jc-hidden');});hero.style.display='';count.textContent='';return;}hero.style.display='none';var hits=0;sections.forEach(function(s){var txt=s.textContent.toLowerCase();if(txt.indexOf(q)>-1){s.classList.remove('jc-hidden');hits++;markMatches(s,q);}else{s.classList.add('jc-hidden');}});count.textContent=hits+' section'+(hits===1?'':'s')+' match';}input.addEventListener('input',run);document.getElementById('jcClear').onclick=function(){input.value='';run();};})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[];
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} setReading(false); resetPause(); }
+  function bodyText(){
+    var m=document.getElementById('jcMain'); if(!m) return '';
+    var c=m.cloneNode(true);
+    c.querySelectorAll('.jc-chip,.jc-footnote,.jc-badge,.jc-crown,svg,.jc-chip-note').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function speak(text){
+    if(!text) return; lastText=text; resetPause();
+    var u=new SpeechSynthesisUtterance(text);
+    u.volume=1;
+    if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value];
+    u.rate=1; u.pitch=1;
+    u.onend=function(){ setReading(false); resetPause(); };
+    u.onerror=function(){ setReading(false); resetPause(); };
+    window.speechSynthesis.speak(u); setReading(true);
+  }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', stopReading);
+  pauseBtn.addEventListener('click', function(){
+    if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
+    if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+    else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; }
+  });
+  function loadVoices(){
+    voiceList=window.speechSynthesis.getVoices()||[];
+    if(!vsel) return;
+    vsel.innerHTML='';
+    voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); });
+    var saved=localStorage.getItem('bsh_voice');
+    if(saved && voiceList[saved]) vsel.value=saved;
+  }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
+})();
 </script>
 </body>
 </html>
