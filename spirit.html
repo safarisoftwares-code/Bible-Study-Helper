@@ -1,275 +1,506 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Holy Spirit &mdash; Bible Study Helper</title>
+<title>Holy Spirit | Heavenly Wonders Ministry</title>
+<meta name="description" content="The study of the Holy Spirit: the Person, the fruit, the gifts, the filling — from Genesis to Revelation. Pastor John Ndolo · Heavenly Wonders Ministry.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-71G815BG79');</script>
+<script>(function(){try{var t=localStorage.getItem('bsh_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-  :root { --bg:#f7f4ef; --card:#ffffff; --text:#2c2c2c; --btn-bg:#f0ece4; --btn-text:#3a3a3a; --border:#d8d1c4; --highlight:#6b4a2f; --highlight-light:#f0e6d8; --shadow:0 4px 14px rgba(0,0,0,.08); }
-  .dark-mode { --bg:#1a1a1a; --card:#242424; --text:#e8e8e8; --btn-bg:#2e2e2e; --btn-text:#d0d0d0; --border:#3a3a3a; --highlight:#d4a574; --highlight-light:#3a2e22; --shadow:0 4px 14px rgba(0,0,0,.4); }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.65; transition: background .2s, color .2s; }
-  .container { max-width: 920px; margin: 0 auto; padding: 0 18px 60px; }
-  header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:18px 0 14px; border-bottom:1px solid var(--border); margin-bottom:22px; }
-  header h1 { margin:0; font-size:1.15rem; font-weight:700; color:var(--highlight); }
-  .bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
-  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
-  .header-btns { display:flex; gap:6px; flex-wrap:wrap; }
-  .header-btns button { background:var(--btn-bg); color:var(--btn-text); border:1px solid var(--border); border-radius:8px; padding:6px 11px; cursor:pointer; font-size:.9rem; font-family:inherit; }
-  .header-btns button:hover { background:var(--highlight); color:#fff; }
-  .sp-disclaimer { background:var(--highlight-light); border-left:4px solid var(--highlight); border-radius:10px; padding:16px 20px; margin-bottom:22px; font-size:.95rem; }
-  .sp-disclaimer strong { color:var(--highlight); display:block; margin-bottom:6px; font-size:1rem; }
-  .sp-scope { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 24px; margin-bottom:30px; box-shadow:var(--shadow); }
-  .sp-scope h2 { margin:0 0 12px; font-size:1.1rem; color:var(--highlight); text-transform:uppercase; letter-spacing:.04em; }
-  .sp-scope p { margin:0; font-size:.93rem; }
-  h2.section-h { margin:36px 0 14px; font-size:1.2rem; color:var(--highlight); border-bottom:2px solid var(--highlight-light); padding-bottom:6px; }
-  .sp-entry { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:12px; box-shadow:var(--shadow); }
-  .sp-entry .sp-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
-  .sp-entry .sp-name { font-weight:700; font-size:1.04rem; color:var(--highlight); }
-  .sp-entry .sp-ref { display:inline-block; background:var(--highlight-light); color:var(--highlight); padding:2px 10px; border-radius:12px; font-size:.78rem; font-weight:600; text-decoration:none; border:1px solid var(--highlight-light); }
-  .sp-entry .sp-ref:hover { background:var(--highlight); color:#fff; border-color:var(--highlight); }
-  .sp-entry .sp-body { font-size:.94rem; line-height:1.7; }
-  .sp-entry .sp-body p { margin:0 0 8px; }
-  .sp-entry .sp-app { margin-top:10px; padding:10px 14px; background:var(--highlight-light); border-left:3px solid var(--highlight); border-radius:6px; font-size:.9rem; font-style:italic; }
-  .sp-entry .sp-app strong { font-style:normal; color:var(--highlight); }
-  .sp-entry .sp-sup { margin-top:10px; font-size:.8rem; opacity:.75; font-style:italic; }
-  footer { margin-top:50px; padding-top:20px; border-top:1px solid var(--border); text-align:center; font-size:.85rem; color:var(--text); opacity:.75; }
-  footer a { color:var(--highlight); }
-@media print {
-  :root, html.dark-mode {
-    --bg: #fff !important;
-    --surface: #fff !important;
-    --card: #fff !important;
-    --card-bg: #fff !important;
-    --text: #000 !important;
-    --muted: #444 !important;
-    --border: #ccc !important;
-    --highlight: #000 !important;
-    --highlight-light: #fff !important;
-    --sky: #333 !important;
-    --sky-light: #fff !important;
-    --btn-bg: #fff !important;
-    --btn-text: #000 !important;
-    --shadow: none !important;
-  }
-  html, body { background: #fff !important; color: #000 !important; }
-  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
-  .am-card, .am-hero .img, .verse-img, .chips a {
-    background: #fff !important;
-    border-color: #ccc !important;
-    color: #000 !important;
-    box-shadow: none !important;
-  }
-  a { color: #000 !important; text-decoration: none !important; }
-  a[href]::after { content: "" !important; }
-  body { font-size: 11.5pt; line-height: 1.45; }
-  @page { size: A4; margin: 18mm 16mm; }
-  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
-  .am-msg-closer::before { display: none !important; }
-}
+:root{--ivory:#f4f9fd;--ink:#12263a;--muted:#4e6a80;--purple:#1d5a8a;--purple-deep:#123a5c;--gold:#c9a227;--gold-soft:#e8cf7a;--lilac:#dcecf8;--card:#fbfdff;--line:#c3d8e6;--mark:#ffe58a;}
+html[data-theme="dark"]{--ivory:#0b1622;--ink:#e6f0f8;--muted:#9db8cc;--purple:#6fb2e0;--purple-deep:#c9a227;--gold:#e8cf7a;--gold-soft:#c9a227;--lilac:#16283a;--card:#10202e;--line:#2c4a63;--mark:#7a5a12;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65;}
+.jc-wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px;}
+.jc-top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px;}
+.jc-top button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:14px;cursor:pointer;}
+.jc-hero{text-align:center;padding:10px 0 18px;border-bottom:2px solid var(--gold);}
+.jc-emblem{display:block;width:140px;height:140px;margin:0 auto 10px;border-radius:50%;object-fit:cover;}
+.jc-name{font-size:2.1rem;letter-spacing:.04em;color:var(--purple);margin:0;font-weight:700;}
+.jc-sub{font-size:1rem;color:var(--purple);margin:10px 0 0;opacity:1;font-weight:600;letter-spacing:.01em;}
+.jc-sub2{color:var(--gold);}
+.jc-byline{font-size:.9rem;color:var(--purple);margin:8px 0 0;letter-spacing:.03em;}
+.jc-toolbar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;justify-content:center;margin:16px 0 22px;position:relative;}
+.jc-toolbar a,.jc-toolbar button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(29,90,138,.15);transition:border-color .15s,box-shadow .15s;}
+.jc-toolbar a.alt,.jc-toolbar button.alt{background:var(--card);color:var(--purple);border:1px solid var(--purple);}
+.jc-toolbar a:hover,.jc-toolbar button:hover,.jc-searchbox input:hover,.jc-searchbox input:focus{border-color:var(--gold);box-shadow:0 2px 6px rgba(201,162,39,.25);outline:none;}
+.jc-searchbox{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;margin:0;position:relative;height:32px;}
+.jc-searchbox input{width:220px;max-width:220px;min-width:0;flex:0 1 220px;height:32px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem;border:1px solid var(--purple);box-sizing:border-box;box-shadow:0 1px 3px rgba(29,90,138,.15);transition:border-color .15s,box-shadow .15s;}
+.jc-count{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:.82rem;color:var(--muted);white-space:nowrap;}
+.jc-intro{margin:18px 0 6px;font-size:1.02rem;}
+.jc-intro p{margin:0 0 12px;}
+.jc-section{margin:30px 0 0;padding:14px 0 0;border-top:1px solid var(--line);}
+.jc-section h2{font-size:1.28rem;color:var(--purple);margin:0 0 4px;display:flex;align-items:center;gap:8px;}
+.jc-section h2 .jc-crown{width:22px;height:22px;flex:0 0 22px;}
+.jc-refs{font-size:.85rem;color:var(--gold);margin:0 0 10px;font-style:italic;}
+.jc-section p{margin:0 0 12px;}
+.jc-image-float{float:right;width:42%;aspect-ratio:4/5;margin:0 0 10px 14px;position:relative;background:var(--lilac);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.jc-image-float img{width:100%;height:100%;object-fit:cover;display:block;}
+.jc-badge{position:absolute;top:8px;left:8px;background:var(--purple);color:var(--gold);border:1px solid var(--gold);border-radius:6px;font-size:.78rem;padding:2px 6px;font-weight:700;letter-spacing:.05em;}
+ul.am-points{list-style:none;padding:0;margin:0 0 12px;}
+ul.am-points li{position:relative;padding-left:22px;margin:0 0 8px;}
+ul.am-points li::before{content:"\2726";color:var(--gold);position:absolute;left:0;top:0;}
+.jc-inline{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--gold);text-underline-offset:2px;}.jc-inline:hover{color:var(--gold);text-decoration-style:solid;}
+.jc-chip{display:inline-block;background:var(--card);border:1px solid var(--gold);color:var(--purple);border-radius:999px;padding:3px 10px;font-size:.82rem;text-decoration:none;margin:2px 4px 2px 0;}
+.jc-chip-note{font-size:.8rem;color:var(--muted);margin:4px 0 12px;}
+.jc-footnote{font-size:.82rem;color:var(--muted);border-left:3px solid var(--gold);padding:6px 10px;margin:10px 0 0;background:var(--card);border-radius:0 8px 8px 0;}
+.jc-footnote strong{color:var(--purple);}
+mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:3px;}
+.jc-colophon{margin-top:34px;padding-top:14px;border-top:2px solid var(--gold);font-size:.85rem;color:var(--muted);text-align:center;}
+.jc-colophon a{color:var(--purple);}
+.jc-return{display:inline-block;margin-top:26px;color:var(--purple);text-decoration:none;font-size:.9rem;}
+.jc-footer{margin-top:20px;text-align:center;font-size:.8rem;color:var(--muted);}
+.jc-hidden{display:none !important;}
+@media (max-width:520px){.jc-image-float{float:none;width:100%;max-width:260px;margin:0 auto 12px;}.jc-toolbar{flex-wrap:wrap;gap:6px;}.jc-searchbox{flex:1 1 100%;height:auto;}.jc-searchbox input{width:100%;max-width:100%;flex:1 1 100%;}}
+@media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.jc-return{display:none !important;}.jc-wrap{max-width:none;}.jc-section{page-break-inside:avoid;}}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-  <h1>&#128330; Holy Spirit</h1>
-  <div class="header-btns">
-    <button id="darkToggle" type="button" title="Toggle dark mode">&#127769;</button>
-    <button id="fontDec" type="button" title="Smaller text">A&minus;</button>
-    <button id="fontInc" type="button" title="Larger text">A+</button>
-    <a href="index.html"><button type="button">&larr; Back</button></a>
+<div class="jc-wrap">
+  <div class="jc-top">
+    <button id="darkToggle" title="Dark mode">🌙</button>
+    <button id="fontDec" title="Smaller text">A−</button>
+    <button id="fontInc" title="Larger text">A+</button>
   </div>
-</header>
-<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
-<div class="sp-disclaimer">
-  <strong>&#128330; This is a study book, not the Bible.</strong>
-  This is a study aid, not the Bible. It is meant to help you notice patterns, ask better questions, and open the actual Scriptures for yourself. Every summary here is a signpost, not a substitute&mdash;read the verses, sit with them, and let the text speak in its own voice. Where my words fall short, the Word does not.
-  <br><a href="bible.html">&rarr; Open the Bible</a>
-</div>
-<section class="sp-scope">
-  <h2>A Note Before You Begin</h2>
-  <p>This page surveys eighteen foundational truths about the Holy Spirit&mdash;His identity as God, His work in the life of Christ, His work in salvation, His ministry to believers, His gifts, His work in Scripture, prayer, the church, mission, and the last days. The Spirit is a person, not a topic, and no page can contain Him. This is introductory in nature and aims to spark further study, not settle every question. Read the verses for yourself, and stay in a posture of openness&mdash;the same Spirit who inspired these words is the one who illuminates them.</p>
-</section>
-<!-- BSH-SPIRIT-START -->
-<h2 class="section-h">The Holy Spirit &mdash; Eighteen Foundations</h2>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Person of the Spirit (Not a Force)</span><a class="sp-ref" href="bible.html?ref=John%2016:13" target="_blank" rel="noopener">John 16:13-14 &nearr;</a></div>
-  <div class="sp-body">
-    <p>It is tempting to think of the Holy Spirit as an impersonal power&mdash;like electricity or wind&mdash;that God dispenses when needed. But the Bible speaks of the Spirit as a person, not an it. Jesus called Him the Counselor and said He will guide His people into all the truth (John 16:13). The Spirit grieves (Ephesians 4:30), teaches (John 14:26), intercedes (Romans 8:26), and distributes gifts as He wills (1 Corinthians 12:11). You cannot grieve a force or have a relationship with a power. The Spirit is a member of the Trinity&mdash;one in essence with the Father and the Son&mdash;who thinks, wills, loves, and speaks (John 16:14). When you pray, you are not merely sending signals into a machine; you are in the company of a living Person who knows you.</p>
+  <header class="jc-hero" id="jcHero">
+    <img class="jc-emblem" src="img/header.png" alt="Heavenly Wonders Ministry">
+    <h1 class="jc-name">Holy Spirit</h1>
+    <p class="jc-sub">The study of the Holy Spirit: <span class="jc-sub2">the Person, the fruit, the gifts, the filling — from Genesis to Revelation</span></p>
+    <p class="jc-byline">Pastor John Ndolo · Heavenly Wonders Ministry</p>
+  </header>
+  <div class="jc-toolbar" id="jcControls">
+    <a href="index.html#scripture-library" class="alt">← Publications Library</a>
+    <button id="jcClear" class="alt">Clear search</button>
+    <div class="jc-searchbox" id="jcSearchBox">
+      <input type="search" id="jcSearch" placeholder="Search this study…" aria-label="Search">
+      <div class="jc-count" id="jcSearchCount"></div>
+    </div>
   </div>
-  <div class="sp-app"><strong>Application:</strong> Speak to the Holy Spirit as a person this week, and ask Him to guide you into truth.</div>
-  <div class="sp-sup">Supporting references: John 14:26; Ephesians 4:30; Romans 8:26; 1 Corinthians 12:11</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit Is God (Trinity)</span><a class="sp-ref" href="bible.html?ref=Acts%205:3" target="_blank" rel="noopener">Acts 5:3-4 &nearr;</a></div>
-  <div class="sp-body">
-    <p>When Ananias and Sapphira sold a field and kept back part of the price, Peter said to Ananias: why has Satan filled your heart to lie to the Holy Spirit? You have not lied to man but to God (Acts 5:3-4). In two verses the Spirit is lied to and called God&mdash;the same deception is named both ways. This is the clearest text in the New Testament that the Spirit is not a creature but the Creator. Jesus commands baptism in the name of the Father, the Son, and the Holy Spirit (Matthew 28:19), a three-fold name that only makes sense if all three are equally God. Paul closes his second letter to the Corinthians with a benediction of the grace of Christ, the love of God, and the fellowship of the Holy Spirit (2 Corinthians 13:14)&mdash;again, three persons on the same level. The Spirit is eternal (Hebrews 9:14) and knows the deep things of God (1 Corinthians 2:10-11), which no creature does. The Trinity is not a philosophical puzzle but the way Scripture names God: Father, Son, and Spirit, one God in three persons.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Worship the Spirit as God this week&mdash;He is not a force but the Lord Himself in you.</div>
-  <div class="sp-sup">Supporting references: Matthew 28:19; 2 Corinthians 13:14; Hebrews 9:14; 1 Corinthians 2:10-11</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit in the Old Testament</span><a class="sp-ref" href="bible.html?ref=Genesis%201:2" target="_blank" rel="noopener">Genesis 1:2 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Before Pentecost, the Spirit was not absent&mdash;He was active, though differently. At creation, the Spirit of God hovered over the waters, present in the very beginning of all things (Genesis 1:2). He came upon judges, prophets, and kings&mdash;often selectively and sometimes temporarily (1 Samuel 16:14). When Saul disobeyed, the Spirit departed from him, a sobering sign that His filling was not permanent under the old covenant (1 Samuel 16:14). David pleaded that God would not take His Holy Spirit from him (Psalm 51:11). The prophets looked forward to a day when the Spirit would be poured out on all people, not just anointed leaders&mdash;Ezekiel promised hearts of flesh and a new spirit within (Ezekiel 36:26-27), and Joel foretold a day when sons and daughters would prophesy (Joel 2:28-29). The old-covenant work of the Spirit set the stage for the abundance to come.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Thank God that under the new covenant His Spirit dwells in you permanently, not temporarily.</div>
-  <div class="sp-sup">Supporting references: 1 Samuel 16:14; Psalm 51:11; Ezekiel 36:26-27; Joel 2:28-29</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit in the Life of Christ</span><a class="sp-ref" href="bible.html?ref=Luke%201:35" target="_blank" rel="noopener">Luke 1:35 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Every stage of Jesus's life on earth was lived in dependence on the Holy Spirit. At His conception the angel told Mary: the Holy Spirit will come upon you, and the power of the Most High will overshadow you (Luke 1:35). At His baptism John saw the Spirit descend and remain on Him (John 1:32-33). He was led by the Spirit into the wilderness (Luke 4:1). He began His ministry by reading Isaiah in the synagogue: the Spirit of the Lord is upon me, because he has anointed me to proclaim good news to the poor (Luke 4:18). Peter later summarised His life: God anointed Jesus of Nazareth with the Holy Spirit and with power, and he went about doing good and healing all who were oppressed by the devil (Acts 10:38). And the Spirit who empowered His life also raised Him from the dead (Romans 8:11). This is astonishing: the eternal Son, in His human nature, needed and received the Spirit. He shows us not what we must become by our own strength but what the Spirit can do in a yielded human life.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Look to Jesus as the model of a Spirit-filled life&mdash;He depended on the Spirit at every step.</div>
-  <div class="sp-sup">Supporting references: Luke 4:18; Acts 10:38; Romans 8:11; John 1:32-33</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit in Salvation</span><a class="sp-ref" href="bible.html?ref=John%2016:8" target="_blank" rel="noopener">John 16:8-11 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Salvation is a work of the whole Trinity, and the Spirit's role is intimate and specific. Jesus said the Spirit would convict the world of sin, righteousness, and judgment (John 16:8-11)&mdash;He is the one who makes a person see their need. At the new birth, Paul writes, God saved us not by works of righteousness but by the washing of regeneration and renewal of the Holy Spirit (Titus 3:5). Regeneration is the Spirit giving spiritual life where there was only death. At conversion the Spirit takes up residence in the believer: anyone who does not have the Spirit of Christ does not belong to him (Romans 8:9). Paul tells the Corinthians that their body is the temple of the Holy Spirit within them (1 Corinthians 6:19). This indwelling Spirit is also the Spirit of access, because through him we both have access in one Spirit to the Father (Ephesians 2:18). From conviction to regeneration to indwelling to access, salvation is the Spirit's work from start to finish.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Thank the Spirit today for the specific work He did in bringing you to faith&mdash;conviction, new birth, and home in your heart.</div>
-  <div class="sp-sup">Supporting references: Titus 3:5; Romans 8:9-11; 1 Corinthians 6:19; Ephesians 2:18</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit of Adoption</span><a class="sp-ref" href="bible.html?ref=Romans%208:15" target="_blank" rel="noopener">Romans 8:15-16 &nearr;</a></div>
-  <div class="sp-body">
-    <p>The Spirit does not merely save us; He makes us family. Paul writes: you did not receive the spirit of slavery to fall back into fear, but you have received the Spirit of adoption as sons, by whom we cry, Abba! Father! The Spirit himself bears witness with our spirit that we are children of God (Romans 8:15-16). Abba is the Aramaic word a child would use for their father&mdash;the intimate, family word Jesus Himself used in prayer. The Spirit does not stand at a distance and inform us that we are legally adopted; He pours the family reality into our hearts. Galatians says the same: God sent the Spirit of his Son into our hearts, crying, Abba! Father! So you are no longer a slave, but a son, and if a son, then an heir through God (Galatians 4:6-7). Assurance of salvation is not first a doctrine we reason our way to&mdash;it is the Spirit's own testimony inside us. When you feel alone, the Spirit speaks one word into your heart: Father.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> When you pray today, begin with "Abba, Father"&mdash;and let the Spirit remind you that you belong to His family.</div>
-  <div class="sp-sup">Supporting references: Galatians 4:4-7; Ephesians 1:5; John 1:12; 1 John 3:1</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit at Pentecost</span><a class="sp-ref" href="bible.html?ref=Acts%202:1" target="_blank" rel="noopener">Acts 2:1-4 &nearr;</a></div>
-  <div class="sp-body">
-    <p>The disciples were gathered in prayer when the day of Pentecost came, and suddenly the sound of a rushing wind filled the house (Acts 2:1-2). Tongues of fire appeared over each of them, and they were filled with the Holy Spirit, speaking in other languages as the Spirit gave utterance (Acts 2:4). This was not random noise&mdash;it was a sign. Babel had scattered languages in judgment; Pentecost gathered them in grace (Acts 2:6-11). Peter, who had denied Jesus weeks earlier, stood and preached with power, and three thousand were added to the church (Acts 2:14, 41). Pentecost marks the birth of the church and the fulfillment of Joel's prophecy&mdash;the Spirit is no longer only for prophets and kings but for all people (Acts 2:16-21; Joel 2:28-32). This moment changed everything about how God's people would live: not by external code alone, but by an internal power (John 14:16-17).</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Ask the Spirit to fill you afresh with boldness to speak of Christ to those around you.</div>
-  <div class="sp-sup">Supporting references: Acts 2:16-21; Joel 2:28-32; John 14:16-17</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Fruit of the Spirit</span><a class="sp-ref" href="bible.html?ref=Galatians%205:22" target="_blank" rel="noopener">Galatians 5:22-23 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Paul lists nine qualities&mdash;love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness, and self-control&mdash;and calls them fruit, singular (Galatians 5:22-23). Fruit is not produced by straining; it grows from a healthy root (John 15:5). The Spirit works in a believer's life like sap in a vine, slowly and organically producing character that cannot be faked. Notice that the first three are inner qualities, the next three are relational, and the last three are habits of action (Galatians 5:22-23). No one grows all nine at once, and no one grows them alone. Paul tells believers to walk by the Spirit so they will not gratify the desires of the flesh (Galatians 5:16-18). If you want more fruit, don't attack the fruit; tend the root, stay connected to Christ, and let the Spirit do what only He can do.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Examine your life for one fruit that needs growth, and ask the Spirit to produce it in you this season.</div>
-  <div class="sp-sup">Supporting references: John 15:5; Galatians 5:16-18</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Gifts of the Spirit</span><a class="sp-ref" href="bible.html?ref=1%20Corinthians%2012:4" target="_blank" rel="noopener">1 Corinthians 12:4-11 &nearr;</a></div>
-  <div class="sp-body">
-    <p>While the fruit of the Spirit is about character, the gifts of the Spirit are about function&mdash;abilities given for the building up of the church (1 Corinthians 12:7). Paul lists them: wisdom, knowledge, faith, healing, miraculous powers, prophecy, distinguishing between spirits, tongues, and interpretation of tongues (1 Corinthians 12:8-10), and adds service, teaching, exhortation, generosity, leadership, and mercy in Romans (Romans 12:6-8), and apostles, prophets, evangelists, shepherds, and teachers in Ephesians (Ephesians 4:11). The Spirit distributes gifts sovereignly and individually, not uniformly (1 Corinthians 12:11). No one person has every gift, and no one is left out. Paul's great point is unity: the church is one body with many parts, and every gift matters (1 Corinthians 12:12-27). Gifts are not trophies but tools&mdash;they are meant for service, not self-display, and they are always governed by love (1 Corinthians 13). If you are unsure of your gift, serve where there is need, love the person in front of you, and watch what the Spirit does.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Identify one gift you see in another believer and encourage them to use it for the body of Christ.</div>
-  <div class="sp-sup">Supporting references: 1 Corinthians 12:12-27; Romans 12:6-8; Ephesians 4:11-12; 1 Peter 4:10-11</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit and Scripture</span><a class="sp-ref" href="bible.html?ref=2%20Timothy%203:16" target="_blank" rel="noopener">2 Timothy 3:16 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Scripture is a book the Spirit wrote and a book the Spirit opens. Paul writes that all Scripture is breathed out by God (2 Timothy 3:16)&mdash;the Greek word is theopneustos, God-breathed, and the breath of God in Scripture is the Spirit. Peter says that no prophecy of Scripture came from someone's own interpretation, for no prophecy was ever produced by the will of man, but men spoke from God as they were carried along by the Holy Spirit (2 Peter 1:20-21). But the Spirit does not only inspire the text; He illuminates it. Paul tells the Corinthians that the things God has prepared for those who love him, God has revealed to us through the Spirit (1 Corinthians 2:9-10), and that the natural person does not accept the things of the Spirit of God because they are spiritually discerned (1 Corinthians 2:14). Jesus promised that the Spirit would teach us all things and bring to remembrance what He said (John 14:26) and guide us into all the truth (John 16:13). When you open the Bible, you are not reading alone&mdash;the same Spirit who inspired it is present to open it.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Before you open Scripture each day this week, ask the Spirit to illuminate what you read.</div>
-  <div class="sp-sup">Supporting references: 2 Peter 1:20-21; 1 Corinthians 2:10-14; John 14:26; John 16:13</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">Spirit as Sealer and Guarantee</span><a class="sp-ref" href="bible.html?ref=Ephesians%201:13" target="_blank" rel="noopener">Ephesians 1:13-14 &nearr;</a></div>
-  <div class="sp-body">
-    <p>When you believed, Paul writes, you were marked in Christ with a seal, the promised Holy Spirit, who is a deposit guaranteeing your inheritance (Ephesians 1:13-14). A seal in the ancient world was a mark of ownership and protection&mdash;it said this belongs to someone. The Spirit is God's seal on His people, and the down payment, the first installment of everything He has promised (2 Corinthians 1:21-22). He is not a fragile feeling that can be lost by a bad day; He is a guarantee, God's own pledge that He will finish what He started (Philippians 1:6). This is why the Spirit's presence in your life is assurance: the Spirit Himself testifies with our spirit that we are God's children (Romans 8:16). When you doubt your standing, the Spirit is not silent&mdash;He is the seal, the guarantee, and the voice that whispers Abba, Father.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> When doubt rises, remind yourself that the Spirit's presence in you is God's own guarantee of your salvation.</div>
-  <div class="sp-sup">Supporting references: Romans 8:16; Philippians 1:6; 2 Corinthians 1:21-22; Ephesians 4:30</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">Being Filled with the Spirit</span><a class="sp-ref" href="bible.html?ref=Ephesians%205:18" target="_blank" rel="noopener">Ephesians 5:18-20 &nearr;</a></div>
-  <div class="sp-body">
-    <p>The New Testament speaks of both being sealed by the Spirit once at conversion and being filled with the Spirit as an ongoing, repeatable experience. Paul tells believers not to get drunk on wine but instead to be filled with the Spirit&mdash;an imperative in the continuous tense, meaning keep being filled (Ephesians 5:18). The contrast is instructive: wine produces loss of control, but the Spirit produces a life that is controlled by God, overflowing in thanksgiving and praise (Ephesians 5:19-20). To be filled is not to get more of the Spirit as if He were a substance, but to yield more of ourselves&mdash;to clear out the clutter and let the Spirit have full access. It happens through prayer, Scripture, repentance, and obedience (Colossians 3:16). If you are already sealed, you are not asking for more of Him as much as you are giving Him more of you. The early church prayed and the place where they were meeting was shaken, and they were all filled with the Holy Spirit and spoke the word of God boldly (Acts 4:31).</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Yield one area of your life to the Spirit today, and ask Him to fill you with boldness and praise.</div>
-  <div class="sp-sup">Supporting references: Acts 4:31; Colossians 3:16; Galatians 5:16</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">Walking in the Spirit</span><a class="sp-ref" href="bible.html?ref=Galatians%205:16" target="_blank" rel="noopener">Galatians 5:16-25 &nearr;</a></div>
-  <div class="sp-body">
-    <p>To walk in the Spirit is to live the Christian life the way it was meant to be lived&mdash;not by willpower but by yielding to the Spirit moment by moment. Paul writes: walk by the Spirit, and you will not gratify the desires of the flesh (Galatians 5:16). The flesh and the Spirit are opposed to each other, and the Christian life is the daily, moment-by-moment choice of which one will lead. Paul says if you are led by the Spirit, you are not under the law (Galatians 5:18). He also says: if you live according to the flesh you will die, but if by the Spirit you put to death the deeds of the body, you will live (Romans 8:13). Notice the Spirit does not put sin to death for us while we sleep; the Spirit enables us to do it. Walking in the Spirit means setting your mind on the things of the Spirit rather than the things of the flesh (Romans 8:5-6), being led by the Spirit like a child led by the hand of a parent (Romans 8:14), and keeping in step with the Spirit as He moves (Galatians 5:25). The Christian life is not a sprint of effort but a walk of dependence.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> This week, practice pausing before each decision and asking, "Which way is the Spirit leading?"</div>
-  <div class="sp-sup">Supporting references: Romans 8:5-14; Galatians 5:18; Romans 8:13</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">Do Not Grieve or Quench the Spirit</span><a class="sp-ref" href="bible.html?ref=Ephesians%204:30" target="_blank" rel="noopener">Ephesians 4:30 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Scripture gives three sober warnings about how believers can resist the Spirit. Paul writes: do not grieve the Holy Spirit of God, by whom you were sealed for the day of redemption (Ephesians 4:30). Grieving the Spirit happens through sin&mdash;Paul lists bitterness, wrath, anger, clamor, slander, and malice in the surrounding verses. Grieving is a relationship word: you grieve someone who loves you. Paul also writes: do not quench the Spirit (1 Thessalonians 5:19). Quenching is a fire word&mdash;the Spirit's flame can be doused by neglect, by despising prophecy, by refusing the Spirit's prompting. Hebrews speaks of a further step: insulting the Spirit of grace (Hebrews 10:29)&mdash;which is not a believer's stumble but a hardened rejection of Christ's sacrifice. Isaiah says Israel rebelled and grieved his Holy Spirit (Isaiah 63:10); Stephen told the council they were always resisting the Holy Spirit (Acts 7:51). The Spirit is a person, and persons can be grieved. The call is not to be perfect but to be tender&mdash;to keep short accounts, confess quickly, and stay soft to the Spirit's voice.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Confess today any area where you've grieved or quenched the Spirit&mdash;and ask Him to soften you again.</div>
-  <div class="sp-sup">Supporting references: 1 Thessalonians 5:19; Hebrews 10:29; Isaiah 63:10; Acts 7:51</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit and Prayer</span><a class="sp-ref" href="bible.html?ref=Romans%208:26" target="_blank" rel="noopener">Romans 8:26-27 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Prayer is a joint project between us and the Spirit. Paul writes: the Spirit helps us in our weakness. For we do not know what to pray for as we ought, but the Spirit himself intercedes for us with groanings too deep for words. And he who searches hearts knows what is the mind of the Spirit, because the Spirit intercedes for the saints according to the will of God (Romans 8:26-27). The Spirit prays in us, through us, and for us, even when we have no words. Paul tells the Ephesians to pray at all times in the Spirit (Ephesians 6:18), and Jude tells believers to pray in the Holy Spirit (Jude 20). The Spirit of adoption is the Spirit of prayer: it is by the Spirit that we cry Abba, Father (Galatians 4:6). And Zechariah prophesies a day when God will pour out a spirit of grace and pleas for mercy on the house of David (Zechariah 12:10)&mdash;the Spirit of prayer is the Spirit of grace. You never pray alone. When you cannot find words, the Spirit has already found them.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> When prayer feels dry or wordless, lean on the Spirit&mdash;He is interceding for you right now.</div>
-  <div class="sp-sup">Supporting references: Ephesians 6:18; Jude 20; Galatians 4:6; Zechariah 12:10</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit and the Church</span><a class="sp-ref" href="bible.html?ref=Acts%202:1" target="_blank" rel="noopener">Acts 2:1-4 &nearr;</a></div>
-  <div class="sp-body">
-    <p>The church is the Spirit's creation. The Spirit descended at Pentecost and formed the church in a single day (Acts 2:1-4, 41). Paul writes: in one Spirit we were all baptized into one body&mdash;Jews or Greeks, slaves or free&mdash;and all were made to drink of one Spirit (1 Corinthians 12:13). The Spirit does not merely join us to Christ; He joins us to each other. He is the source of the church's unity: eager to maintain the unity of the Spirit in the bond of peace; there is one body and one Spirit (Ephesians 4:3-4). He appoints the church's leaders: pay careful attention to yourselves and to all the flock, in which the Holy Spirit has made you overseers (Acts 20:28). He pours love into the church's heart: God's love has been poured into our hearts through the Holy Spirit who has been given to us (Romans 5:5). Every true church is a Spirit-formed, Spirit-filled, Spirit-led community&mdash;not an organization that happens to have religious meetings but a body animated by the personal presence of God.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Pray for the Spirit's unity and love to fill your local church this week.</div>
-  <div class="sp-sup">Supporting references: 1 Corinthians 12:13; Ephesians 4:3-4; Acts 20:28; Romans 5:5</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit and Mission</span><a class="sp-ref" href="bible.html?ref=Acts%201:8" target="_blank" rel="noopener">Acts 1:8 &nearr;</a></div>
-  <div class="sp-body">
-    <p>Before He ascended, Jesus gave His disciples one promise and one command: you will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth (Acts 1:8). The Spirit is the power of Christian mission&mdash;without Him, we have no message, no boldness, no open doors. In Acts we watch Him direct the church's mission step by step. The church at Antioch was worshipping and fasting when the Holy Spirit said: set apart for me Barnabas and Saul for the work to which I have called them (Acts 13:2). Later, Paul and his companions were forbidden by the Holy Spirit to speak the word in Asia, and the Spirit of Jesus did not allow them to go into Bithynia, and they were redirected by a vision to Macedonia instead (Acts 16:6-10). Every mission is a Spirit-led mission. Jesus told the disciples to wait in the city until they were clothed with power from on high (Luke 24:49)&mdash;they could not carry the commission without the Spirit who sends it.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Ask the Spirit where He is sending you&mdash;across the street or across the world&mdash;and go in His power.</div>
-  <div class="sp-sup">Supporting references: Acts 13:2-4; Acts 16:6-10; Luke 24:49; Matthew 28:19-20</div>
-</div>
-<div class="sp-entry">
-  <div class="sp-head"><span class="sp-name">The Spirit and the Last Days</span><a class="sp-ref" href="bible.html?ref=Joel%202:28" target="_blank" rel="noopener">Joel 2:28-29 &nearr;</a></div>
-  <div class="sp-body">
-    <p>The Spirit is the sign of the last days. Joel prophesied: it shall come to pass afterward, that I will pour out my Spirit on all flesh; your sons and your daughters shall prophesy, your old men shall dream dreams, and your young men shall see visions. Even on the male and female servants in those days I will pour out my Spirit (Joel 2:28-29). Peter quoted Joel on the day of Pentecost and said this is what was spoken by the prophet (Acts 2:16-21)&mdash;the outpouring of the Spirit marked the arrival of the last days. The same Spirit who raised Christ from the dead will give life to our mortal bodies (Romans 8:11)&mdash;the resurrection of the body is a Spirit-work. The Bible ends with the Spirit and the Bride saying, Come (Revelation 22:17)&mdash;the Spirit who indwells the church longs for Christ's return. The Spirit is also the down payment of the age to come: the seal of Ephesians 1:13-14 is a guarantee that all of God's promises will be fulfilled. To have the Spirit now is to taste the future. The last days have already begun, because the Spirit has already been poured out.</p>
-  </div>
-  <div class="sp-app"><strong>Application:</strong> Let the Spirit's presence remind you that Christ is coming&mdash;live with eager hope and say with the church, "Come, Lord Jesus."</div>
-  <div class="sp-sup">Supporting references: Acts 2:17-21; Romans 8:11; Revelation 22:17; Ephesians 1:13-14</div>
-</div>
-<!-- BSH-SPIRIT-END -->
-<!-- BSH-RETURN-LIB-START -->
-<div style="text-align:center;margin:32px 0 8px;">
-  <a href="index.html#scripture-library" class="bsh-return-library">📚 Return to Publications Library</a>
-</div>
-<style>.bsh-return-library{display:inline-block;padding:10px 22px;background:var(--highlight,#2c6e49);color:#fff;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;}.bsh-return-library:hover{opacity:.88;}</style>
-<!-- BSH-RETURN-LIB-END -->
-
-<footer>
-  &copy; 2026 Safari Softwares &mdash; Bible Study Helper &mdash; Holy Spirit<br>
-  This is a study aid, not the Bible. <a href="bible.html">Open the Bible &rarr;</a>
-</footer>
+  <main id="jcMain">
+    <section class="jc-intro" id="jcIntro">
+      <p>He is not a force, a feeling, or an influence. He is a Person — the Holy Spirit, the third Person of the Trinity — who speaks, teaches, convicts, comforts, seals, fills, and can be grieved. This study follows Him through the Scriptures: from the Spirit hovering over the waters to the Spirit saying, <em>"Come."</em></p>
+      <p>Read slowly. Ask Him to teach you about Himself.</p>
+    </section>
+    <section class="jc-section" data-sec="01">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>01 The Person of the Spirit (Not a Force)</h2>
+      <p class="jc-refs">John 14:16–17; 16:12–15; Acts 5:3–4; Ephesians 4:30</p>
+      <div class="jc-image-float">
+        <img src="img/hs01.jpg" alt="The Person of the Spirit" onerror="this.style.display='none'">
+        <span class="jc-badge">01</span>
+      </div>
+      <p>The Holy Spirit is not a power to be used, nor a feeling to be stirred. He is a <strong>Person</strong> — One who speaks, teaches, testifies, commands, and can be grieved. When Ananias lied to the Spirit, Peter said he had lied <em>to God</em> (<a class="jc-inline" href="bible.html?ref=Acts+5%3A3-4">Acts 5:3–4</a>); the believers were warned not to <em>grieve</em> the Spirit (<a class="jc-inline" href="bible.html?ref=Ephesians+4%3A30">Ephesians 4:30</a>). You cannot grieve a force.</p>
+      <p>Jesus said, <em>&ldquo;Howbeit when he, the Spirit of truth, is come, he will guide you into all truth… he shall glorify me: for he shall receive of mine, and shall shew it unto you&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=John+16%3A13-14">John 16:13–14</a>). He speaks. He hears. He shows. Those are acts of a Person.</p>
+      <p>And there are things we cannot carry yet. <em>&ldquo;I have yet many things to say unto you, but ye cannot bear them now&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=John+16%3A12">John 16:12</a>). The Spirit is the One who carries us into what we cannot yet carry — He teaches at the pace of the soul.</p>
+      <p><strong>His activities</strong></p>
+      <ul class="am-points">
+        <li>He teaches — <a class="jc-inline" href="bible.html?ref=John+14%3A26">John 14:26</a></li>
+        <li>He reminds — <a class="jc-inline" href="bible.html?ref=John+14%3A26">John 14:26</a></li>
+        <li>He testifies of Christ — <a class="jc-inline" href="bible.html?ref=John+15%3A26">John 15:26</a></li>
+        <li>He convicts the world — <a class="jc-inline" href="bible.html?ref=John+16%3A8-11">John 16:8–11</a></li>
+        <li>He regenerates — <a class="jc-inline" href="bible.html?ref=John+3%3A5-8">John 3:5–8</a>; <a class="jc-inline" href="bible.html?ref=Titus+3%3A5">Titus 3:5</a></li>
+        <li>He indwells — <a class="jc-inline" href="bible.html?ref=Romans+8%3A9">Romans 8:9</a>; 1 <a class="jc-inline" href="bible.html?ref=Corinthians+6%3A19">Corinthians 6:19</a></li>
+        <li>He seals — <a class="jc-inline" href="bible.html?ref=Ephesians+1%3A13-14">Ephesians 1:13–14</a></li>
+        <li>He empowers — <a class="jc-inline" href="bible.html?ref=Acts+1%3A8">Acts 1:8</a></li>
+        <li>He intercedes for us — <a class="jc-inline" href="bible.html?ref=Romans+8%3A26-27">Romans 8:26–27</a></li>
+        <li>He sanctifies — <a class="jc-inline" href="bible.html?ref=Romans+15%3A16">Romans 15:16</a>; 2 <a class="jc-inline" href="bible.html?ref=Thessalonians+2%3A13">Thessalonians 2:13</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=john+14%3A16-17">John 14:16–17</a>
+      <a class="jc-chip" href="bible.html?ref=john+16%3A12-15">John 16:12–15</a>
+      <a class="jc-chip" href="bible.html?ref=acts+5%3A3-4">Acts 5:3–4</a>
+      <a class="jc-chip" href="bible.html?ref=ephesians+4%3A30">Ephesians 4:30</a>
+      <div class="jc-footnote"><strong>Author's note:</strong> That the Holy Spirit is a Person — and not a mere power — is the plain reading of the passages above (He speaks, hears, testifies, teaches, is grieved). The term &ldquo;Person&rdquo; is the Church's word, not Scripture's; the reality is Scripture's.</div>
+    </section>
+    <section class="jc-section" data-sec="02">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>02 The Spirit Is God (Trinity)</h2>
+      <p class="jc-refs">Acts 5:3–4; 2 Corinthians 3:17–18; Matthew 28:19; 1 Corinthians 2:10–11; Isaiah 63:10</p>
+      <div class="jc-image-float">
+        <img src="img/hs02.jpg" alt="The Spirit Is God" onerror="this.style.display='none'">
+        <span class="jc-badge">02</span>
+      </div>
+      <p>The Spirit is not a creature — He is God. When Ananias lied to the Spirit, Peter said, <em>&ldquo;thou hast not lied unto men, but unto God&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Acts+5%3A3-4">Acts 5:3–4</a>). The Spirit is called Lord: <em>&ldquo;Now the Lord is that Spirit&rdquo;</em> (2 <a class="jc-inline" href="bible.html?ref=Corinthians+3%3A17-18">Corinthians 3:17–18</a>).</p>
+      <ul class="am-points">
+        <li>He is called God — <a class="jc-inline" href="bible.html?ref=Acts+5%3A3-4">Acts 5:3–4</a></li>
+        <li>He is called Lord — 2 <a class="jc-inline" href="bible.html?ref=Corinthians+3%3A17-18">Corinthians 3:17–18</a></li>
+        <li>He searches the deep things of God — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+2%3A10-11">Corinthians 2:10–11</a></li>
+        <li>He is named with the Father and the Son in baptism — <a class="jc-inline" href="bible.html?ref=Matthew+28%3A19">Matthew 28:19</a></li>
+        <li>He can be grieved, which only a Person can be — <a class="jc-inline" href="bible.html?ref=Isaiah+63%3A10">Isaiah 63:10</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=acts+5%3A3-4">Acts 5:3–4</a>
+      <a class="jc-chip" href="bible.html?ref=2+corinthians+3%3A17-18">2 Corinthians 3:17–18</a>
+      <a class="jc-chip" href="bible.html?ref=matthew+28%3A19">Matthew 28:19</a>
+      <a class="jc-chip" href="bible.html?ref=1+corinthians+2%3A10-11">1 Corinthians 2:10–11</a>
+      <a class="jc-chip" href="bible.html?ref=isaiah+63%3A10">Isaiah 63:10</a>
+      <div class="jc-footnote"><strong>Author's note:</strong> The word &ldquo;Trinity&rdquo; is not in Scripture — the doctrine is the Church's summary of what Scripture says: one God, Father, Son, and Holy Spirit (Matthew 28:19; 2 Corinthians 13:14).</div>
+    </section>
+    <section class="jc-section" data-sec="03">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>03 The Spirit in the Old Testament</h2>
+      <p class="jc-refs">Genesis 1:2; Judges 3:10; 1 Samuel 10:10; Exodus 31:3; Numbers 11:25; Nehemiah 9:20; Ezekiel 2:2</p>
+      <div class="jc-image-float">
+        <img src="img/hs03.jpg" alt="The Spirit in the Old Testament" onerror="this.style.display='none'">
+        <span class="jc-badge">03</span>
+      </div>
+      <p>The Spirit was not absent from the Old Testament. He hovered over the waters at creation (<a class="jc-inline" href="bible.html?ref=Genesis+1%3A2">Genesis 1:2</a>); He came upon judges, prophets, kings, and artisans — <em>&ldquo;I have filled him with the spirit of God, in wisdom, and in understanding&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Exodus+31%3A3">Exodus 31:3</a>).</p>
+      <ul class="am-points">
+        <li>Creation — <a class="jc-inline" href="bible.html?ref=Genesis+1%3A2">Genesis 1:2</a></li>
+        <li>Judges — <a class="jc-inline" href="bible.html?ref=Judges+3%3A10">Judges 3:10</a></li>
+        <li>Kings — 1 <a class="jc-inline" href="bible.html?ref=Samuel+10%3A10">Samuel 10:10</a></li>
+        <li>Artisans — <a class="jc-inline" href="bible.html?ref=Exodus+31%3A3">Exodus 31:3</a></li>
+        <li>Prophets — <a class="jc-inline" href="bible.html?ref=Numbers+11%3A25">Numbers 11:25</a></li>
+        <li>The returned exiles — <a class="jc-inline" href="bible.html?ref=Nehemiah+9%3A20">Nehemiah 9:20</a></li>
+        <li>Ezekiel — <a class="jc-inline" href="bible.html?ref=Ezekiel+2%3A2">Ezekiel 2:2</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=genesis+1%3A2">Genesis 1:2</a>
+      <a class="jc-chip" href="bible.html?ref=judges+3%3A10">Judges 3:10</a>
+      <a class="jc-chip" href="bible.html?ref=1+samuel+10%3A10">1 Samuel 10:10</a>
+      <a class="jc-chip" href="bible.html?ref=exodus+31%3A3">Exodus 31:3</a>
+      <a class="jc-chip" href="bible.html?ref=numbers+11%3A25">Numbers 11:25</a>
+      <a class="jc-chip" href="bible.html?ref=nehemiah+9%3A20">Nehemiah 9:20</a>
+      <a class="jc-chip" href="bible.html?ref=ezekiel+2%3A2">Ezekiel 2:2</a>
+      <p class="jc-chip-note">In the Old Testament the Spirit came <em>upon</em> people for a task; in the New He comes <em>in</em> believers to abide (John 14:16–17).</p>
+    </section>
+    <section class="jc-section" data-sec="04">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>04 The Spirit in the Life of Christ</h2>
+      <p class="jc-refs">Luke 1:35; Matthew 3:16; Luke 4:1,14,18; Matthew 12:28; Hebrews 9:14</p>
+      <div class="jc-image-float">
+        <img src="img/hs04.jpg" alt="The Spirit in the Life of Christ" onerror="this.style.display='none'">
+        <span class="jc-badge">04</span>
+      </div>
+      <p>The Son of God took flesh by the Spirit — <em>&ldquo;The Holy Ghost shall come upon thee&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Luke+1%3A35">Luke 1:35</a>). He was anointed by the Spirit at His baptism (<a class="jc-inline" href="bible.html?ref=Matthew+3%3A16">Matthew 3:16</a>), led by the Spirit into the wilderness (<a class="jc-inline" href="bible.html?ref=Luke+4%3A1">Luke 4:1</a>), and He read Isaiah in the synagogue: <em>&ldquo;The Spirit of the Lord is upon me, because he hath anointed me&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Luke+4%3A18">Luke 4:18</a>).</p>
+      <ul class="am-points">
+        <li>Conceived by the Spirit — <a class="jc-inline" href="bible.html?ref=Luke+1%3A35">Luke 1:35</a></li>
+        <li>Anointed at His baptism — <a class="jc-inline" href="bible.html?ref=Matthew+3%3A16">Matthew 3:16</a></li>
+        <li>Led by the Spirit — <a class="jc-inline" href="bible.html?ref=Luke+4%3A1">Luke 4:1</a></li>
+        <li>Preached in the Spirit's power — <a class="jc-inline" href="bible.html?ref=Luke+4%3A14">Luke 4:14</a>,18</li>
+        <li>Cast out devils by the Spirit — <a class="jc-inline" href="bible.html?ref=Matthew+12%3A28">Matthew 12:28</a></li>
+        <li>Offered Himself through the eternal Spirit — <a class="jc-inline" href="bible.html?ref=Hebrews+9%3A14">Hebrews 9:14</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=luke+1%3A35">Luke 1:35</a>
+      <a class="jc-chip" href="bible.html?ref=matthew+3%3A16">Matthew 3:16</a>
+      <a class="jc-chip" href="bible.html?ref=luke+4%3A1">Luke 4:1</a>
+      <a class="jc-chip" href="bible.html?ref=luke+4%3A14">Luke 4:14</a>
+      <a class="jc-chip" href="bible.html?ref=luke+4%3A18">Luke 4:18</a>
+      <a class="jc-chip" href="bible.html?ref=matthew+12%3A28">Matthew 12:28</a>
+      <a class="jc-chip" href="bible.html?ref=hebrews+9%3A14">Hebrews 9:14</a>
+    </section>
+    <section class="jc-section" data-sec="05">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>05 The Spirit in Salvation</h2>
+      <p class="jc-refs">John 16:8–11; Titus 3:5; John 3:5–8</p>
+      <div class="jc-image-float">
+        <img src="img/hs05.jpg" alt="The Spirit in Salvation" onerror="this.style.display='none'">
+        <span class="jc-badge">05</span>
+      </div>
+      <p>No one is saved without the Spirit. He convicts the world <em>&ldquo;of sin, and of righteousness, and of judgment&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=John+16%3A8-11">John 16:8–11</a>); He regenerates — <em>&ldquo;Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=John+3%3A5-8">John 3:5–8</a>); He washes and renews (<a class="jc-inline" href="bible.html?ref=Titus+3%3A5">Titus 3:5</a>).</p>
+      <ul class="am-points">
+        <li>He convicts — <a class="jc-inline" href="bible.html?ref=John+16%3A8-11">John 16:8–11</a></li>
+        <li>He regenerates — <a class="jc-inline" href="bible.html?ref=John+3%3A5-8">John 3:5–8</a></li>
+        <li>He washes and renews — <a class="jc-inline" href="bible.html?ref=Titus+3%3A5">Titus 3:5</a></li>
+        <li>He gives new birth — <a class="jc-inline" href="bible.html?ref=John+3%3A8">John 3:8</a></li>
+        <li>He dwells in the believer — <a class="jc-inline" href="bible.html?ref=Romans+8%3A9">Romans 8:9</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=john+16%3A8-11">John 16:8–11</a>
+      <a class="jc-chip" href="bible.html?ref=titus+3%3A5">Titus 3:5</a>
+      <a class="jc-chip" href="bible.html?ref=john+3%3A5-8">John 3:5–8</a>
+      <a class="jc-chip" href="bible.html?ref=romans+8%3A9">Romans 8:9</a>
+    </section>
+    <section class="jc-section" data-sec="06">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>06 The Spirit of Adoption</h2>
+      <p class="jc-refs">Romans 8:15–16; Galatians 4:4–7; Ephesians 1:5; John 1:12; 1 John 3:1</p>
+      <div class="jc-image-float">
+        <img src="img/hs06.jpg" alt="The Spirit of Adoption" onerror="this.style.display='none'">
+        <span class="jc-badge">06</span>
+      </div>
+      <p>The Spirit does not make us slaves again to fear — He makes us sons. <em>&ldquo;Ye have received the Spirit of adoption, whereby we cry, Abba, Father&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Romans+8%3A15-16">Romans 8:15–16</a>). He bears witness with our spirit that we are children of God.</p>
+      <ul class="am-points">
+        <li>The Spirit of adoption — <a class="jc-inline" href="bible.html?ref=Romans+8%3A15">Romans 8:15</a></li>
+        <li>He bears witness with our spirit — <a class="jc-inline" href="bible.html?ref=Romans+8%3A16">Romans 8:16</a></li>
+        <li>We cry, Abba, Father — <a class="jc-inline" href="bible.html?ref=Galatians+4%3A6">Galatians 4:6</a></li>
+        <li>Predestinated unto adoption — <a class="jc-inline" href="bible.html?ref=Ephesians+1%3A5">Ephesians 1:5</a></li>
+        <li>Sons of God — <a class="jc-inline" href="bible.html?ref=John+1%3A12">John 1:12</a>; 1 <a class="jc-inline" href="bible.html?ref=John+3%3A1">John 3:1</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=romans+8%3A15-16">Romans 8:15–16</a>
+      <a class="jc-chip" href="bible.html?ref=galatians+4%3A4-7">Galatians 4:4–7</a>
+      <a class="jc-chip" href="bible.html?ref=ephesians+1%3A5">Ephesians 1:5</a>
+      <a class="jc-chip" href="bible.html?ref=john+1%3A12">John 1:12</a>
+      <a class="jc-chip" href="bible.html?ref=1+john+3%3A1">1 John 3:1</a>
+    </section>
+    <section class="jc-section" data-sec="07">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>07 The Spirit at Pentecost</h2>
+      <p class="jc-refs">Acts 2:1–4, 16–21; Joel 2:28–32; Acts 21:8–9</p>
+      <div class="jc-image-float">
+        <img src="img/hs07.jpg" alt="The Spirit at Pentecost" onerror="this.style.display='none'">
+        <span class="jc-badge">07</span>
+      </div>
+      <p>On the day of Pentecost the promise of the Father came: <em>&ldquo;And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Acts+2%3A1-4">Acts 2:1–4</a>). Peter said this was what Joel foretold — <em>&ldquo;I will pour out of my Spirit upon all flesh: and your sons and your daughters shall prophesy&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Acts+2%3A16-21">Acts 2:16–21</a>; <a class="jc-inline" href="bible.html?ref=Joel+2%3A28-32">Joel 2:28–32</a>).</p>
+      <ul class="am-points">
+        <li>The Spirit came as wind and fire — <a class="jc-inline" href="bible.html?ref=Acts+2%3A2-3">Acts 2:2–3</a></li>
+        <li>All were filled and spoke in tongues — <a class="jc-inline" href="bible.html?ref=Acts+2%3A4">Acts 2:4</a></li>
+        <li>Peter's explanation: Joel's prophecy — <a class="jc-inline" href="bible.html?ref=Acts+2%3A16-21">Acts 2:16–21</a></li>
+        <li>The promise is to all who are afar off — <a class="jc-inline" href="bible.html?ref=Acts+2%3A39">Acts 2:39</a></li>
+        <li>The four daughters who prophesied — <a class="jc-inline" href="bible.html?ref=Acts+21%3A8-9">Acts 21:8–9</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=acts+2%3A1-4">Acts 2:1–4</a>
+      <a class="jc-chip" href="bible.html?ref=acts+2%3A16-21">Acts 2:16–21</a>
+      <a class="jc-chip" href="bible.html?ref=joel+2%3A28-32">Joel 2:28–32</a>
+      <a class="jc-chip" href="bible.html?ref=acts+21%3A8-9">Acts 21:8–9</a>
+      <p class="jc-chip-note">Joel's promise — sons and daughters prophesy — is seen again in Philip's four daughters (Acts 21:8–9).</p>
+    </section>
+    <section class="jc-section" data-sec="08">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>08 The Fruit of the Spirit</h2>
+      <p class="jc-refs">Galatians 5:22–23</p>
+      <div class="jc-image-float">
+        <img src="img/hs08.jpg" alt="The Fruit of the Spirit" onerror="this.style.display='none'">
+        <span class="jc-badge">08</span>
+      </div>
+      <p>The fruit of the Spirit is one, and it is ninefold: <em>&ldquo;But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance: against such there is no law&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Galatians+5%3A22-23">Galatians 5:22–23</a>). It grows — it is not manufactured.</p>
+      <ul class="am-points">
+        <li><strong>Inner qualities</strong> — Love · Joy · Peace</li>
+        <li><strong>Relational</strong> — Patience (longsuffering) · Kindness (gentleness) · Goodness</li>
+        <li><strong>Habits of action</strong> — Faithfulness (faith) · Gentleness (meekness) · Self-control (temperance)</li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=galatians+5%3A22-23">Galatians 5:22–23</a>
+      <a class="jc-chip" href="bible.html?ref=ephesians+5%3A9">Ephesians 5:9</a>
+      <a class="jc-chip" href="bible.html?ref=romans+14%3A17">Romans 14:17</a>
+      <a class="jc-chip" href="bible.html?ref=colossians+3%3A12-15">Colossians 3:12–15</a>
+      <a class="jc-chip" href="bible.html?ref=john+15%3A5">John 15:5</a>
+      <p class="jc-chip-note">The nine are grouped for memory: the first three toward God and self, the next three toward others, the last three toward steady action.</p>
+    </section>
+    <section class="jc-section" data-sec="09">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>09 The Gifts of the Spirit</h2>
+      <p class="jc-refs">1 Corinthians 12:4–11; Romans 12:6–8; Ephesians 4:11–13; 1 Peter 4:10–11</p>
+      <div class="jc-image-float">
+        <img src="img/hs09.jpg" alt="The Gifts of the Spirit" onerror="this.style.display='none'">
+        <span class="jc-badge">09</span>
+      </div>
+      <p>The Spirit gives gifts to every believer — <em>&ldquo;the manifestation of the Spirit is given to every man to profit withal&rdquo;</em> (1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A7">Corinthians 12:7</a>). They are not for show; they are for the building up of the body (<a class="jc-inline" href="bible.html?ref=Ephesians+4%3A12">Ephesians 4:12</a>).</p>
+      <ul class="am-points">
+        <li>Word of wisdom — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A8">Corinthians 12:8</a></li>
+        <li>Word of knowledge — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A8">Corinthians 12:8</a></li>
+        <li>Faith — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A9">Corinthians 12:9</a></li>
+        <li>Gifts of healing — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A9">Corinthians 12:9</a></li>
+        <li>Working of miracles — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A10">Corinthians 12:10</a></li>
+        <li>Prophecy — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A10">Corinthians 12:10</a></li>
+        <li>Discerning of spirits — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A10">Corinthians 12:10</a></li>
+        <li>Tongues and interpretation — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A10">Corinthians 12:10</a></li>
+        <li>Ministry, teaching, exhortation, giving, ruling, mercy — <a class="jc-inline" href="bible.html?ref=Romans+12%3A6-8">Romans 12:6–8</a></li>
+        <li>Apostles, prophets, evangelists, pastors, teachers — <a class="jc-inline" href="bible.html?ref=Ephesians+4%3A11">Ephesians 4:11</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=1+corinthians+12%3A4-11">1 Corinthians 12:4–11</a>
+      <a class="jc-chip" href="bible.html?ref=romans+12%3A6-8">Romans 12:6–8</a>
+      <a class="jc-chip" href="bible.html?ref=ephesians+4%3A11-13">Ephesians 4:11–13</a>
+      <a class="jc-chip" href="bible.html?ref=1+peter+4%3A10-11">1 Peter 4:10–11</a>
+      <p class="jc-chip-note">The lists in 1 Corinthians 12, Romans 12 and Ephesians 4 are not identical — the Spirit distributes as He wills (1 Corinthians 12:11).</p>
+    </section>
+    <section class="jc-section" data-sec="10">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>10 The Spirit and Scripture</h2>
+      <p class="jc-refs">1 Corinthians 2:14; Matthew 11:25; 2 Timothy 3:16; John 6:63; 2 Peter 1:20–21</p>
+      <div class="jc-image-float">
+        <img src="img/hs10.jpg" alt="The Spirit and Scripture" onerror="this.style.display='none'">
+        <span class="jc-badge">10</span>
+      </div>
+      <p>The natural man cannot receive the things of God — <em>&ldquo;they are foolishness unto him&rdquo;</em> (1 <a class="jc-inline" href="bible.html?ref=Corinthians+2%3A14">Corinthians 2:14</a>). Only the Spirit opens them: <em>&ldquo;All things are delivered unto me of my Father… neither knoweth any man the Father, save the Son, and he to whomsoever the Son will reveal him&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Matthew+11%3A25-27">Matthew 11:25–27</a>).</p>
+      <ul class="am-points">
+        <li>The natural man cannot receive — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+2%3A14">Corinthians 2:14</a></li>
+        <li>The Father reveals through the Son — <a class="jc-inline" href="bible.html?ref=Matthew+11%3A25-27">Matthew 11:25–27</a></li>
+        <li>All Scripture is given by inspiration of God — 2 <a class="jc-inline" href="bible.html?ref=Timothy+3%3A16">Timothy 3:16</a></li>
+        <li>The words are spirit and life — <a class="jc-inline" href="bible.html?ref=John+6%3A63">John 6:63</a></li>
+        <li>Holy men spake as they were moved by the Holy Ghost — 2 <a class="jc-inline" href="bible.html?ref=Peter+1%3A20-21">Peter 1:20–21</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=1+corinthians+2%3A14">1 Corinthians 2:14</a>
+      <a class="jc-chip" href="bible.html?ref=matthew+11%3A25">Matthew 11:25</a>
+      <a class="jc-chip" href="bible.html?ref=2+timothy+3%3A16">2 Timothy 3:16</a>
+      <a class="jc-chip" href="bible.html?ref=john+6%3A63">John 6:63</a>
+      <a class="jc-chip" href="bible.html?ref=2+peter+1%3A20-21">2 Peter 1:20–21</a>
+    </section>
+    <section class="jc-section" data-sec="11">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>11 Spirit as Sealer and Guarantee</h2>
+      <p class="jc-refs">Ephesians 1:13–14; 2 Corinthians 1:22; 2 Corinthians 5:5; Romans 8:9; 1 Corinthians 6:19; Romans 8:11</p>
+      <div class="jc-image-float">
+        <img src="img/hs11.jpg" alt="Spirit as Sealer and Guarantee" onerror="this.style.display='none'">
+        <span class="jc-badge">11</span>
+      </div>
+      <p>The Spirit is God's seal upon His own: <em>&ldquo;ye were sealed with that holy Spirit of promise, which is the earnest of our inheritance&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Ephesians+1%3A13-14">Ephesians 1:13–14</a>). He is the down payment, the guarantee — <em>&ldquo;who hath also sealed us, and given the earnest of the Spirit in our hearts&rdquo;</em> (2 <a class="jc-inline" href="bible.html?ref=Corinthians+1%3A22">Corinthians 1:22</a>).</p>
+      <ul class="am-points">
+        <li>Sealed with the Holy Spirit of promise — <a class="jc-inline" href="bible.html?ref=Ephesians+1%3A13">Ephesians 1:13</a></li>
+        <li>The earnest of our inheritance — <a class="jc-inline" href="bible.html?ref=Ephesians+1%3A14">Ephesians 1:14</a></li>
+        <li>God's seal and earnest — 2 <a class="jc-inline" href="bible.html?ref=Corinthians+1%3A22">Corinthians 1:22</a></li>
+        <li>The Spirit in our hearts — 2 <a class="jc-inline" href="bible.html?ref=Corinthians+5%3A5">Corinthians 5:5</a></li>
+        <li>The Spirit dwells in you — <a class="jc-inline" href="bible.html?ref=Romans+8%3A9">Romans 8:9</a></li>
+        <li>Your body is the temple of the Holy Ghost — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+6%3A19">Corinthians 6:19</a></li>
+        <li>He shall quicken your mortal bodies — <a class="jc-inline" href="bible.html?ref=Romans+8%3A11">Romans 8:11</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=ephesians+1%3A13-14">Ephesians 1:13–14</a>
+      <a class="jc-chip" href="bible.html?ref=2+corinthians+1%3A22">2 Corinthians 1:22</a>
+      <a class="jc-chip" href="bible.html?ref=2+corinthians+5%3A5">2 Corinthians 5:5</a>
+      <a class="jc-chip" href="bible.html?ref=romans+8%3A9">Romans 8:9</a>
+      <a class="jc-chip" href="bible.html?ref=1+corinthians+6%3A19">1 Corinthians 6:19</a>
+      <a class="jc-chip" href="bible.html?ref=romans+8%3A11">Romans 8:11</a>
+    </section>
+    <section class="jc-section" data-sec="12">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>12 Being Filled with the Spirit</h2>
+      <p class="jc-refs">Ephesians 5:18–20; Acts 4:31; Acts 13:52; Luke 11:13; Colossians 3:16</p>
+      <div class="jc-image-float">
+        <img src="img/hs12.jpg" alt="Being Filled with the Spirit" onerror="this.style.display='none'">
+        <span class="jc-badge">12</span>
+      </div>
+      <p>The command is not &ldquo;be baptised&rdquo; but <em>&ldquo;be filled&rdquo;</em> — a continuous filling: <em>&ldquo;And be not drunk with wine, wherein is excess; but be filled with the Spirit&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Ephesians+5%3A18">Ephesians 5:18</a>). It is not a one-time event; it is a daily yielding.</p>
+      <ul class="am-points">
+        <li>Be filled — <a class="jc-inline" href="bible.html?ref=Ephesians+5%3A18">Ephesians 5:18</a></li>
+        <li>The place was shaken and they were filled — <a class="jc-inline" href="bible.html?ref=Acts+4%3A31">Acts 4:31</a></li>
+        <li>The disciples were filled with joy and the Holy Ghost — <a class="jc-inline" href="bible.html?ref=Acts+13%3A52">Acts 13:52</a></li>
+        <li>The Father gives the Spirit to those who ask — <a class="jc-inline" href="bible.html?ref=Luke+11%3A13">Luke 11:13</a></li>
+        <li>Let the word of Christ dwell richly — <a class="jc-inline" href="bible.html?ref=Colossians+3%3A16">Colossians 3:16</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=ephesians+5%3A18-20">Ephesians 5:18–20</a>
+      <a class="jc-chip" href="bible.html?ref=acts+4%3A31">Acts 4:31</a>
+      <a class="jc-chip" href="bible.html?ref=acts+13%3A52">Acts 13:52</a>
+      <a class="jc-chip" href="bible.html?ref=luke+11%3A13">Luke 11:13</a>
+      <a class="jc-chip" href="bible.html?ref=colossians+3%3A16">Colossians 3:16</a>
+      <p class="jc-chip-note">The filling is not a feeling — it is God's control, asked for and received by faith.</p>
+    </section>
+    <section class="jc-section" data-sec="13">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>13 Walking in the Spirit</h2>
+      <p class="jc-refs">Galatians 5:16–25; Romans 8:14; Colossians 3:16</p>
+      <div class="jc-image-float">
+        <img src="img/hs13.jpg" alt="Walking in the Spirit" onerror="this.style.display='none'">
+        <span class="jc-badge">13</span>
+      </div>
+      <p><em>&ldquo;This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Galatians+5%3A16">Galatians 5:16</a>). The Spirit is not a Sunday guest but a daily guide — <em>&ldquo;as many as are led by the Spirit of God, they are the sons of God&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Romans+8%3A14">Romans 8:14</a>).</p>
+      <ul class="am-points">
+        <li>Walk in the Spirit — <a class="jc-inline" href="bible.html?ref=Galatians+5%3A16">Galatians 5:16</a></li>
+        <li>Led by the Spirit — <a class="jc-inline" href="bible.html?ref=Romans+8%3A14">Romans 8:14</a></li>
+        <li>The fruit grows where the Spirit rules — <a class="jc-inline" href="bible.html?ref=Galatians+5%3A22-23">Galatians 5:22–23</a></li>
+        <li>Put to death the deeds of the body — <a class="jc-inline" href="bible.html?ref=Romans+8%3A13">Romans 8:13</a></li>
+        <li>Let the word of Christ dwell in you — <a class="jc-inline" href="bible.html?ref=Colossians+3%3A16">Colossians 3:16</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=galatians+5%3A16-25">Galatians 5:16–25</a>
+      <a class="jc-chip" href="bible.html?ref=romans+8%3A14">Romans 8:14</a>
+      <a class="jc-chip" href="bible.html?ref=colossians+3%3A16">Colossians 3:16</a>
+    </section>
+    <section class="jc-section" data-sec="14">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>14 Do Not Grieve or Quench the Spirit</h2>
+      <p class="jc-refs">Ephesians 4:30; 1 Thessalonians 5:19–20; Acts 7:51; Acts 5:3–4; Ephesians 4:29–31; Hebrews 3:7–12</p>
+      <div class="jc-image-float">
+        <img src="img/hs14.jpg" alt="Do Not Grieve or Quench the Spirit" onerror="this.style.display='none'">
+        <span class="jc-badge">14</span>
+      </div>
+      <p><em>&ldquo;And grieve not the holy Spirit of God, whereby ye are sealed unto the day of redemption&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Ephesians+4%3A30">Ephesians 4:30</a>). He can be grieved, resisted, quenched. These are the ways Scripture warns us against.</p>
+      <ul class="am-points">
+        <li>Grieving by lying to the Spirit — <a class="jc-inline" href="bible.html?ref=Acts+5%3A3-4">Acts 5:3–4</a></li>
+        <li>Resisting the Spirit — <a class="jc-inline" href="bible.html?ref=Acts+7%3A51">Acts 7:51</a></li>
+        <li>Quenching the Spirit — 1 <a class="jc-inline" href="bible.html?ref=Thessalonians+5%3A19">Thessalonians 5:19</a></li>
+        <li>Despising prophecies — 1 <a class="jc-inline" href="bible.html?ref=Thessalonians+5%3A20">Thessalonians 5:20</a></li>
+        <li>Corrupt speech — <a class="jc-inline" href="bible.html?ref=Ephesians+4%3A29">Ephesians 4:29</a></li>
+        <li>Bitterness, wrath, anger, clamour, evil speaking — <a class="jc-inline" href="bible.html?ref=Ephesians+4%3A31">Ephesians 4:31</a></li>
+        <li>Hardness of heart through unbelief — <a class="jc-inline" href="bible.html?ref=Hebrews+3%3A7-12">Hebrews 3:7–12</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=ephesians+4%3A30">Ephesians 4:30</a>
+      <a class="jc-chip" href="bible.html?ref=1+thessalonians+5%3A19-20">1 Thessalonians 5:19–20</a>
+      <a class="jc-chip" href="bible.html?ref=acts+7%3A51">Acts 7:51</a>
+      <a class="jc-chip" href="bible.html?ref=acts+5%3A3-4">Acts 5:3–4</a>
+      <a class="jc-chip" href="bible.html?ref=ephesians+4%3A29-31">Ephesians 4:29–31</a>
+      <a class="jc-chip" href="bible.html?ref=hebrews+3%3A7-12">Hebrews 3:7–12</a>
+      <p class="jc-chip-note">To grieve the Spirit is to wound the One who loves us; to quench is to put out His fire.</p>
+    </section>
+    <section class="jc-section" data-sec="15">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>15 The Spirit and Prayer</h2>
+      <p class="jc-refs">Romans 8:26–27; Jude 20; Ephesians 6:18; Galatians 4:6; 1 Corinthians 14:15; Zechariah 12:10</p>
+      <div class="jc-image-float">
+        <img src="img/hs15.jpg" alt="The Spirit and Prayer" onerror="this.style.display='none'">
+        <span class="jc-badge">15</span>
+      </div>
+      <p>We do not know how to pray — the Spirit helps: <em>&ldquo;the Spirit itself maketh intercession for us with groanings which cannot be uttered&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Romans+8%3A26-27">Romans 8:26–27</a>). He prays in us, and through us.</p>
+      <ul class="am-points">
+        <li>The Spirit helps our infirmities — <a class="jc-inline" href="bible.html?ref=Romans+8%3A26">Romans 8:26</a></li>
+        <li>He intercedes for the saints — <a class="jc-inline" href="bible.html?ref=Romans+8%3A27">Romans 8:27</a></li>
+        <li>Praying in the Holy Ghost — Jude 20</li>
+        <li>Praying always with all prayer in the Spirit — <a class="jc-inline" href="bible.html?ref=Ephesians+6%3A18">Ephesians 6:18</a></li>
+        <li>The Spirit of his Son cries, Abba, Father — <a class="jc-inline" href="bible.html?ref=Galatians+4%3A6">Galatians 4:6</a></li>
+        <li>I will pray with the spirit — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+14%3A15">Corinthians 14:15</a></li>
+        <li>The spirit of grace and supplications — <a class="jc-inline" href="bible.html?ref=Zechariah+12%3A10">Zechariah 12:10</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=romans+8%3A26-27">Romans 8:26–27</a>
+      <a class="jc-chip" href="bible.html?ref=jude+20">Jude 20</a>
+      <a class="jc-chip" href="bible.html?ref=ephesians+6%3A18">Ephesians 6:18</a>
+      <a class="jc-chip" href="bible.html?ref=galatians+4%3A6">Galatians 4:6</a>
+      <a class="jc-chip" href="bible.html?ref=1+corinthians+14%3A15">1 Corinthians 14:15</a>
+      <a class="jc-chip" href="bible.html?ref=zechariah+12%3A10">Zechariah 12:10</a>
+    </section>
+    <section class="jc-section" data-sec="16">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>16 The Spirit and the Church</h2>
+      <p class="jc-refs">Acts 2:42; 4:31; 1 Corinthians 12:13; 2 Corinthians 13:14; Acts 13:2–4; Ephesians 2:18–22</p>
+      <div class="jc-image-float">
+        <img src="img/hs16.jpg" alt="The Spirit and the Church" onerror="this.style.display='none'">
+        <span class="jc-badge">16</span>
+      </div>
+      <p>The church was born in the Spirit (Acts 2) and is kept by Him. <em>&ldquo;By one Spirit are we all baptized into one body&rdquo;</em> (1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A13">Corinthians 12:13</a>). He builds us into a habitation of God (<a class="jc-inline" href="bible.html?ref=Ephesians+2%3A18-22">Ephesians 2:18–22</a>).</p>
+      <ul class="am-points">
+        <li>The church was born in the Spirit — <a class="jc-inline" href="bible.html?ref=Acts+2%3A1-4">Acts 2:1–4</a></li>
+        <li>Baptized into one body by one Spirit — 1 <a class="jc-inline" href="bible.html?ref=Corinthians+12%3A13">Corinthians 12:13</a></li>
+        <li>The Spirit's fellowship — 2 <a class="jc-inline" href="bible.html?ref=Corinthians+13%3A14">Corinthians 13:14</a></li>
+        <li>The Spirit sends out missionaries — <a class="jc-inline" href="bible.html?ref=Acts+13%3A2-4">Acts 13:2–4</a></li>
+        <li>Access to the Father through the Spirit — <a class="jc-inline" href="bible.html?ref=Ephesians+2%3A18">Ephesians 2:18</a></li>
+        <li>Built into a habitation of God — <a class="jc-inline" href="bible.html?ref=Ephesians+2%3A18-22">Ephesians 2:18–22</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=acts+2%3A42">Acts 2:42</a>
+      <a class="jc-chip" href="bible.html?ref=acts+4%3A31">Acts 4:31</a>
+      <a class="jc-chip" href="bible.html?ref=1+corinthians+12%3A13">1 Corinthians 12:13</a>
+      <a class="jc-chip" href="bible.html?ref=2+corinthians+13%3A14">2 Corinthians 13:14</a>
+      <a class="jc-chip" href="bible.html?ref=acts+13%3A2-4">Acts 13:2–4</a>
+      <a class="jc-chip" href="bible.html?ref=ephesians+2%3A18-22">Ephesians 2:18–22</a>
+    </section>
+    <section class="jc-section" data-sec="17">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>17 The Spirit and the Mission</h2>
+      <p class="jc-refs">Acts 1:8; Acts 8:29; Acts 13:2–4; Acts 16:6–7; Matthew 28:19</p>
+      <div class="jc-image-float">
+        <img src="img/hs17.jpg" alt="The Spirit and the Mission" onerror="this.style.display='none'">
+        <span class="jc-badge">17</span>
+      </div>
+      <p><em>&ldquo;But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me… unto the uttermost part of the earth&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Acts+1%3A8">Acts 1:8</a>). The Spirit calls, sends, and directs the mission of the church.</p>
+      <ul class="am-points">
+        <li>Power for witness — <a class="jc-inline" href="bible.html?ref=Acts+1%3A8">Acts 1:8</a></li>
+        <li>The Spirit said, Go — <a class="jc-inline" href="bible.html?ref=Acts+8%3A29">Acts 8:29</a></li>
+        <li>Separate me Barnabas and Saul — <a class="jc-inline" href="bible.html?ref=Acts+13%3A2-4">Acts 13:2–4</a></li>
+        <li>Forbidden of the Holy Ghost to go — <a class="jc-inline" href="bible.html?ref=Acts+16%3A6-7">Acts 16:6–7</a></li>
+        <li>Teach all nations — <a class="jc-inline" href="bible.html?ref=Matthew+28%3A19">Matthew 28:19</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=acts+1%3A8">Acts 1:8</a>
+      <a class="jc-chip" href="bible.html?ref=acts+8%3A29">Acts 8:29</a>
+      <a class="jc-chip" href="bible.html?ref=acts+13%3A2-4">Acts 13:2–4</a>
+      <a class="jc-chip" href="bible.html?ref=acts+16%3A6-7">Acts 16:6–7</a>
+      <a class="jc-chip" href="bible.html?ref=matthew+28%3A19">Matthew 28:19</a>
+    </section>
+    <section class="jc-section" data-sec="18">
+      <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>18 The Spirit and the Last Days</h2>
+      <p class="jc-refs">Joel 2:28–29; Acts 2:17–18; Revelation 22:17; Isaiah 44:3</p>
+      <div class="jc-image-float">
+        <img src="img/hs18.jpg" alt="The Spirit and the Last Days" onerror="this.style.display='none'">
+        <span class="jc-badge">18</span>
+      </div>
+      <p>The last days are the Spirit's days: <em>&ldquo;I will pour out of my Spirit upon all flesh&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Joel+2%3A28-29">Joel 2:28–29</a>; <a class="jc-inline" href="bible.html?ref=Acts+2%3A17-18">Acts 2:17–18</a>). And the Spirit makes the final invitation: <em>&ldquo;The Spirit and the bride say, Come&rdquo;</em> (<a class="jc-inline" href="bible.html?ref=Revelation+22%3A17">Revelation 22:17</a>).</p>
+      <ul class="am-points">
+        <li>I will pour out my Spirit upon all flesh — <a class="jc-inline" href="bible.html?ref=Joel+2%3A28-29">Joel 2:28–29</a></li>
+        <li>The same promise quoted at Pentecost — <a class="jc-inline" href="bible.html?ref=Acts+2%3A17-18">Acts 2:17–18</a></li>
+        <li>I will pour water on him that is thirsty — <a class="jc-inline" href="bible.html?ref=Isaiah+44%3A3">Isaiah 44:3</a></li>
+        <li>The Spirit and the bride say, Come — <a class="jc-inline" href="bible.html?ref=Revelation+22%3A17">Revelation 22:17</a></li>
+      </ul>
+      <a class="jc-chip" href="bible.html?ref=joel+2%3A28-29">Joel 2:28–29</a>
+      <a class="jc-chip" href="bible.html?ref=acts+2%3A17-18">Acts 2:17–18</a>
+      <a class="jc-chip" href="bible.html?ref=isaiah+44%3A3">Isaiah 44:3</a>
+      <a class="jc-chip" href="bible.html?ref=revelation+22%3A17">Revelation 22:17</a>
+    </section>
+    <!-- BSH-HS-SECTIONS-END -->
+  </main>
+  <a class="jc-return" href="index.html#scripture-library">← Back to Publications Library</a>
+  <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
+  <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Holy Spirit</div>
 </div>
 <script>
-(function () {
-  var root = document.documentElement;
-  var darkBtn = document.getElementById('darkToggle');
-  if (localStorage.getItem('bsh_theme') === 'dark') root.classList.add('dark-mode');
-  if (darkBtn) darkBtn.addEventListener('click', function () {
-    root.classList.toggle('dark-mode');
-    localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light');
-  });
-  var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
-  function applySize() {
-    root.style.fontSize = size + '%';
-    localStorage.setItem('bsh_fontsize', String(size));
-  }
-  applySize();
-  var inc = document.getElementById('fontInc');
-  var dec = document.getElementById('fontDec');
-  if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
-  if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
-})();
+(function(){var root=document.documentElement;document.getElementById('darkToggle').onclick=function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('bsh_theme',t);}catch(e){}};var fs=100;function setFs(){document.body.style.fontSize=fs+'%';}document.getElementById('fontDec').onclick=function(){fs=Math.max(85,fs-5);setFs();};document.getElementById('fontInc').onclick=function(){fs=Math.min(130,fs+5);setFs();};})();
+</script>
+<script>
+(function(){var input=document.getElementById('jcSearch');var count=document.getElementById('jcSearchCount');var hero=document.getElementById('jcHero');var sections=Array.prototype.slice.call(document.querySelectorAll('.jc-section'));function clearMarks(){document.querySelectorAll('mark.am-hit').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});}function markMatches(node,q){if(node.nodeType===3){var i=node.nodeValue.toLowerCase().indexOf(q);if(i>-1){var span=node.parentNode;var before=node.nodeValue.slice(0,i);var hit=node.nodeValue.slice(i,i+q.length);var after=node.nodeValue.slice(i+q.length);var frag=document.createDocumentFragment();if(before)frag.appendChild(document.createTextNode(before));var m=document.createElement('mark');m.className='am-hit';m.textContent=hit;frag.appendChild(m);if(after)frag.appendChild(document.createTextNode(after));span.replaceChild(frag,node);}}else if(node.nodeType===1 && node.tagName!=='SCRIPT' && node.tagName!=='STYLE'){Array.prototype.slice.call(node.childNodes).forEach(function(c){markMatches(c,q);});}}function run(){clearMarks();var q=input.value.trim().toLowerCase();if(!q){sections.forEach(function(s){s.classList.remove('jc-hidden');});hero.style.display='';count.textContent='';return;}hero.style.display='none';var hits=0;sections.forEach(function(s){var txt=s.textContent.toLowerCase();if(txt.indexOf(q)>-1){s.classList.remove('jc-hidden');hits++;markMatches(s,q);}else{s.classList.add('jc-hidden');}});count.textContent=hits+' section'+(hits===1?'':'s')+' match';}input.addEventListener('input',run);document.getElementById('jcClear').onclick=function(){input.value='';run();};})();
 </script>
 </body>
 </html>
