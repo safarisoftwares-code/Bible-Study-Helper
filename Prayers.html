@@ -85,6 +85,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   </div>
   <div class="jc-tts" id="jcTtsRow">
     <button id="jcRead" class="alt" title="Read this page aloud">▶ Read</button>
+    <button id="jcPause" class="alt" title="Pause / Resume" style="display:none;">⏸ Pause</button>
     <button id="jcStop" class="alt" title="Stop reading" style="display:none;">■ Stop</button>
     <label class="jc-vol" title="Volume">🔊 <input type="range" id="jcVol" min="0" max="100" value="80"></label>
   </div>
@@ -439,12 +440,14 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
 </script>
 <script>
 (function(){
-  var readBtn = document.getElementById('jcRead');
-  var stopBtn = document.getElementById('jcStop');
-  var vol = document.getElementById('jcVol');
+  var readBtn  = document.getElementById('jcRead');
+  var stopBtn  = document.getElementById('jcStop');
+  var pauseBtn = document.getElementById('jcPause');
+  var vol      = document.getElementById('jcVol');
   if (!readBtn || !window.speechSynthesis) return;
 
   var lastText = '';
+  var isPaused = false;
 
   function currentPage(){
     var p = document.querySelector('.pg.on');
@@ -459,22 +462,32 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     return clone.textContent.replace(/\s+/g,' ').trim();
   }
   function setReading(on){
-    readBtn.style.display = on ? 'none' : '';
-    stopBtn.style.display = on ? '' : 'none';
+    readBtn.style.display  = on ? 'none' : '';
+    stopBtn.style.display  = on ? '' : 'none';
+    if (pauseBtn) pauseBtn.style.display = on ? '' : 'none';
   }
-  function stopReading(){ try { window.speechSynthesis.cancel(); } catch(e){} setReading(false); }
+  function resetPause(){
+    isPaused = false;
+    if (pauseBtn) pauseBtn.textContent = '⏸ Pause';
+  }
+  function stopReading(){
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    setReading(false);
+    resetPause();
+  }
 
   function speak(text){
     if (!text) return;
     lastText = text;
+    resetPause();
     var u = new SpeechSynthesisUtterance(text);
     var v = parseInt(vol.value, 10);
     if (isNaN(v)) v = 80;
     u.volume = Math.max(0, Math.min(1, v / 100));
     u.rate = 1;
     u.pitch = 1;
-    u.onend = function(){ setReading(false); };
-    u.onerror = function(){ setReading(false); };
+    u.onend = function(){ setReading(false); resetPause(); };
+    u.onerror = function(){ setReading(false); resetPause(); };
     window.speechSynthesis.speak(u);
     setReading(true);
   }
@@ -487,11 +500,30 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   });
   stopBtn.addEventListener('click', stopReading);
 
-  // LIVE volume — move the slider while reading → restart at the new volume
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', function(){
+      if (!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
+      if (isPaused) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        pauseBtn.textContent = '⏸ Pause';
+      } else {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        pauseBtn.textContent = '▶ Resume';
+      }
+    });
+  }
+
+  // volume — debounced restart (500ms after the last slider tick)
+  var volTimer;
   vol.addEventListener('input', function(){
     if (window.speechSynthesis.speaking || window.speechSynthesis.paused) {
-      window.speechSynthesis.cancel();
-      speak(lastText);
+      clearTimeout(volTimer);
+      volTimer = setTimeout(function(){
+        window.speechSynthesis.cancel();
+        speak(lastText);
+      }, 500);
     }
   });
 
