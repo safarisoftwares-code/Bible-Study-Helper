@@ -55,6 +55,9 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 .jc-hidden{display:none !important;}
 @media (max-width:520px){.jc-image-float{float:none;width:100%;max-width:260px;margin:0 auto 12px;}.jc-toolbar{flex-wrap:wrap;gap:6px;}.jc-searchbox{flex:1 1 100%;height:auto;}.jc-searchbox input{width:100%;max-width:100%;flex:1 1 100%;}}
 @media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.jc-return{display:none !important;}.jc-wrap{max-width:none;}.jc-section{page-break-inside:avoid;}}
+.jc-tts{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:14px 0 4px;}
+.jc-tts button,.jc-tts select{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--gold);}
 </style>
 </head>
 <body>
@@ -571,6 +574,65 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
   }
   input.addEventListener('input',run);
   document.getElementById('jcClear').onclick=function(){input.value='';run();};
+})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0;
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function bodyText(){
+    var m=document.getElementById('jcMain'); if(!m) return '';
+    var c=m.cloneNode(true);
+    c.querySelectorAll('.jc-chip,.jc-footnote,.jc-badge,.jc-crown,svg,.jc-chip-note').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function makeUtter(chunk){
+    var u=new SpeechSynthesisUtterance(chunk);
+    u.volume=1;
+    if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[];
+    if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value];
+    u.rate=1; u.pitch=1;
+    return u;
+  }
+  function nextChunk(){
+    if (qi >= queue.length) { setReading(false); resetPause(); return; }
+    var u = makeUtter(queue[qi]);
+    u.onend = function(){ qi++; nextChunk(); };
+    u.onerror = function(){ qi++; nextChunk(); };
+    window.speechSynthesis.speak(u);
+  }
+  function speak(text){
+    if(!text) return; lastText=text; resetPause();
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+    var chunks=[], cur='';
+    queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; });
+    if (cur) chunks.push(cur);
+    queue = chunks; qi = 0;
+    setReading(true);
+    nextChunk();
+  }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', stopReading);
+  pauseBtn.addEventListener('click', function(){
+    if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
+    if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+    else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; }
+  });
+  function loadVoices(){
+    voiceList=window.speechSynthesis.getVoices()||[];
+    if(!vsel) return;
+    vsel.innerHTML='';
+    voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); });
+    var saved=localStorage.getItem('bsh_voice');
+    if(saved && voiceList[saved]) vsel.value=saved;
+  }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 </body>
