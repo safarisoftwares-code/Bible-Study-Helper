@@ -30,7 +30,7 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Time
 .jc-sub2{color:var(--gold);}
 .jc-byline{font-size:.9rem;color:var(--purple);margin:8px 0 0;letter-spacing:.03em;}
 .jc-toolbar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;justify-content:center;margin:16px 0 22px;position:relative;}
-.jc-vol{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;color:var(--purple);}
+
 .jc-vol input[type=range]{width:80px;accent-color:var(--purple);}
 .jc-toolbar a,.jc-toolbar button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(30,42,94,.15);transition:border-color .15s,box-shadow .15s;}
 .jc-toolbar a:hover,.jc-toolbar button:hover,.jc-searchbox input:hover,.jc-searchbox input:focus{border-color:var(--gold);box-shadow:0 2px 6px rgba(201,162,39,.25);outline:none;}
@@ -87,7 +87,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     <button id="jcRead" class="alt" title="Read this page aloud">▶ Read</button>
     <button id="jcPause" class="alt" title="Pause / Resume" style="display:none;">⏸ Pause</button>
     <button id="jcStop" class="alt" title="Stop reading" style="display:none;">■ Stop</button>
-    <label class="jc-vol" title="Volume">🔊 <input type="range" id="jcVol" min="0" max="100" value="80"></label>
+    <select id="jcVoice" title="Choose voice"></select>
   </div>
   <header class="jc-hero" id="jcHero">
     <img class="jc-emblem" src="img/helper.png" alt="Heavenly Wonders Ministry">
@@ -443,7 +443,6 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   var readBtn  = document.getElementById('jcRead');
   var stopBtn  = document.getElementById('jcStop');
   var pauseBtn = document.getElementById('jcPause');
-  var vol      = document.getElementById('jcVol');
   if (!readBtn || !window.speechSynthesis) return;
 
   var lastText = '';
@@ -458,7 +457,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     var p = currentPage();
     if (!p) return '';
     var clone = p.cloneNode(true);
-    clone.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote').forEach(function(el){ el.remove(); });
+    clone.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2,ul.am-points').forEach(function(el){ el.remove(); });
     return clone.textContent.replace(/\s+/g,' ').trim();
   }
   function setReading(on){
@@ -481,13 +480,14 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     lastText = text;
     resetPause();
     var u = new SpeechSynthesisUtterance(text);
-    var v = parseInt(vol.value, 10);
-    if (isNaN(v)) v = 80;
-    u.volume = Math.max(0, Math.min(1, v / 100));
+    u.volume = 1;
+    var vsel = document.getElementById('jcVoice');
+    if (vsel && vsel.selectedIndex >= 0 && voiceList[vsel.value]) u.voice = voiceList[vsel.value];
     u.rate = 1;
     u.pitch = 1;
     u.onend = function(){ setReading(false); resetPause(); };
     u.onerror = function(){ setReading(false); resetPause(); };
+      
     window.speechSynthesis.speak(u);
     setReading(true);
   }
@@ -516,17 +516,29 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   }
 
   // volume — debounced restart (500ms after the last slider tick)
-  var volTimer;
-  vol.addEventListener('input', function(){
-    if (window.speechSynthesis.speaking || window.speechSynthesis.paused) {
-      clearTimeout(volTimer);
-      volTimer = setTimeout(function(){
-        window.speechSynthesis.cancel();
-        speak(lastText);
-      }, 500);
-    }
+// voices
+  var voiceList = [];
+  var vsel = document.getElementById('jcVoice');
+  function loadVoices(){
+    voiceList = window.speechSynthesis.getVoices() || [];
+    if (!vsel) return;
+    vsel.innerHTML = '';
+    voiceList.forEach(function(v, i){
+      var o = document.createElement('option');
+      o.value = i;
+      o.textContent = v.name + ' (' + v.lang + ')';
+      vsel.appendChild(o);
+    });
+    var saved = localStorage.getItem('bsh_voice');
+    if (saved && voiceList[saved]) vsel.value = saved;
+  }
+  if (window.speechSynthesis) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  if (vsel) vsel.addEventListener('change', function(){
+    try { localStorage.setItem('bsh_voice', vsel.value); } catch(e){}
   });
-
   document.addEventListener('click', function(e){
     if (e.target.classList.contains('pg-next') || e.target.classList.contains('pg-prev')) stopReading();
   });
