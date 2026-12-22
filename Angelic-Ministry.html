@@ -122,6 +122,9 @@ footer a{color:var(--highlight);text-decoration:none}
   .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
   .am-msg-closer::before { display: none !important; }
 }
+.jc-tts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:12px 0 4px;}
+.jc-tts button,.jc-tts select{background:var(--surface);color:var(--highlight);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-family:system-ui,sans-serif;font-size:.82rem;cursor:pointer;}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight);}
 </style>
 </head>
 <body>
@@ -142,6 +145,12 @@ footer a{color:var(--highlight);text-decoration:none}
       <span class="am-search-wrap"><input id="amSearch" type="search" placeholder="Search…" autocomplete="off" class="am-search-input"><span id="amSearchCount" class="am-search-count"></span></span>
     </div>
   </header>
+  <div class="jc-tts" id="jcTtsRow">
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
+    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
+    <select id="jcVoice" title="Choose voice"></select>
+  </div>
 
   <div class="am-hero">
     <div class="img">
@@ -486,6 +495,61 @@ footer a{color:var(--highlight);text-decoration:none}
       amSearchCount.textContent = ql ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
     });
   }
+})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0;
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function bodyText(){
+    var c=document.body.cloneNode(true);
+    c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function makeUtter(chunk){
+    var u=new SpeechSynthesisUtterance(chunk);
+    u.volume=1;
+    if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[];
+    if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value];
+    u.rate=1; u.pitch=1; return u;
+  }
+  function nextChunk(){
+    if (qi >= queue.length) { setReading(false); resetPause(); return; }
+    var u = makeUtter(queue[qi]);
+    u.onend = function(){ qi++; nextChunk(); };
+    u.onerror = function(){ qi++; nextChunk(); };
+    window.speechSynthesis.speak(u);
+  }
+  function speak(text){
+    if(!text) return; lastText=text; resetPause();
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+    var chunks=[], cur='';
+    queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; });
+    if (cur) chunks.push(cur);
+    queue = chunks; qi = 0; setReading(true); nextChunk();
+  }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', stopReading);
+  pauseBtn.addEventListener('click', function(){
+    if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
+    if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+    else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; }
+  });
+  function loadVoices(){
+    voiceList=window.speechSynthesis.getVoices()||[];
+    if(!vsel) return;
+    vsel.innerHTML='';
+    voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); });
+    var saved=localStorage.getItem('bsh_voice');
+    if(saved && voiceList[saved]) vsel.value=saved;
+  }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 </body>
