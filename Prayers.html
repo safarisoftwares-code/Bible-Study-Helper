@@ -27,6 +27,8 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Time
 .jc-sub2{color:var(--gold);}
 .jc-byline{font-size:.9rem;color:var(--purple);margin:8px 0 0;letter-spacing:.03em;}
 .jc-toolbar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;justify-content:center;margin:16px 0 22px;position:relative;}
+.jc-vol{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;color:var(--purple);}
+.jc-vol input[type=range]{width:80px;accent-color:var(--purple);}
 .jc-toolbar a,.jc-toolbar button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(30,42,94,.15);transition:border-color .15s,box-shadow .15s;}
 .jc-toolbar a:hover,.jc-toolbar button:hover,.jc-searchbox input:hover,.jc-searchbox input:focus{border-color:var(--gold);box-shadow:0 2px 6px rgba(201,162,39,.25);outline:none;}
 .jc-searchbox{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;margin:0;position:relative;height:32px;}
@@ -92,6 +94,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       <input type="search" id="jcSearch" placeholder="Search these prayers…" aria-label="Search">
       <div class="jc-count" id="jcSearchCount"></div>
     </div>
+    <button id="jcRead" class="alt" title="Read this page aloud">▶ Read</button>
+    <button id="jcStop" class="alt" title="Stop reading" style="display:none;">■ Stop</button>
+    <label class="jc-vol" title="Volume">🔊 <input type="range" id="jcVol" min="0" max="100" value="80"></label>
   </div>
   <main id="jcMain">
     <section class="pg on" data-page="1">
@@ -425,6 +430,52 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
 
   input.addEventListener('input', doSearch);
   if (clearBtn) clearBtn.addEventListener('click', function(){ input.value = ''; doSearch(); input.focus(); });
+})();
+</script>
+<script>
+(function(){
+  var readBtn = document.getElementById('jcRead');
+  var stopBtn = document.getElementById('jcStop');
+  var vol = document.getElementById('jcVol');
+  if (!readBtn || !window.speechSynthesis) return;
+
+  function currentPage(){
+    var p = document.querySelector('.pg.on');
+    if (!p) p = document.querySelector('.pg');
+    return p;
+  }
+  function pageText(){
+    var p = currentPage();
+    if (!p) return '';
+    var clone = p.cloneNode(true);
+    clone.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote').forEach(function(el){ el.remove(); });
+    return clone.textContent.replace(/\s+/g,' ').trim();
+  }
+  function setReading(on){
+    readBtn.style.display = on ? 'none' : '';
+    stopBtn.style.display = on ? '' : 'none';
+  }
+  function stopReading(){ try { window.speechSynthesis.cancel(); } catch(e){} setReading(false); }
+
+  readBtn.addEventListener('click', function(){
+    var text = pageText();
+    if (!text) return;
+    stopReading();
+    var u = new SpeechSynthesisUtterance(text);
+    u.volume = (parseInt(vol.value,10) || 80) / 100;
+    u.rate = 1;
+    u.pitch = 1;
+    u.onend = function(){ setReading(false); };
+    u.onerror = function(){ setReading(false); };
+    window.speechSynthesis.speak(u);
+    setReading(true);
+  });
+  stopBtn.addEventListener('click', stopReading);
+
+  // stop when the page changes (prev/next) — the page-flip buttons
+  document.addEventListener('click', function(e){
+    if (e.target.classList.contains('pg-next') || e.target.classList.contains('pg-prev')) stopReading();
+  });
 })();
 </script>
 </body>
