@@ -19,7 +19,7 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Time
 .jc-top button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:14px;cursor:pointer;}
 .jc-hero{text-align:center;padding:10px 0 18px;border-bottom:2px solid var(--gold);}
 .jc-emblem{display:block;width:110px;height:110px;margin:0 auto 8px;border-radius:50%;object-fit:cover;}
-.jc-bible-top{display:block;height:90px;width:auto;filter:drop-shadow(0 3px 8px rgba(30,42,94,.28));}
+.jc-bible-top{display:block;height:120px;width:auto;filter:drop-shadow(0 4px 10px rgba(30,42,94,.3));}
 
 
 .jc-name{font-size:2.1rem;letter-spacing:.04em;color:var(--purple);margin:0;font-weight:700;}
@@ -31,6 +31,8 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Time
 .jc-toolbar a:hover,.jc-toolbar button:hover,.jc-searchbox input:hover,.jc-searchbox input:focus{border-color:var(--gold);box-shadow:0 2px 6px rgba(201,162,39,.25);outline:none;}
 .jc-searchbox{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;margin:0;position:relative;height:32px;}
 .jc-searchbox input{width:220px;max-width:220px;min-width:0;flex:0 1 220px;height:32px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem;border:1px solid var(--purple);box-sizing:border-box;box-shadow:0 1px 3px rgba(30,42,94,.15);transition:border-color .15s,box-shadow .15s;}
+.jc-searchbox input::placeholder{color:var(--ink);opacity:.7;}
+.jc-searchbox input:focus::placeholder{opacity:.4;}
 .jc-count{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:.82rem;color:var(--muted);white-space:nowrap;}
 .jc-intro{margin:18px 0 6px;font-size:1.02rem;}
 .jc-intro p{margin:0 0 12px;}
