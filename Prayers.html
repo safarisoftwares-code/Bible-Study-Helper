@@ -459,7 +459,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   function nextChunk(){
     if (qi >= queue.length) {
       if (repeatOn) { qi=0; nextChunk(); return; }
-      var nx=document.querySelector('.pg.on .pg-next');
+      var nx=Array.prototype.slice.call(document.querySelectorAll('.pg-next')).filter(function(b){return b.offsetParent!==null;})[0];
       if (nx && !nx.disabled) {
         nx.click();
         setTimeout(function(){ var t=pageText(); if(t){ try{ window.speechSynthesis.cancel(); }catch(e){} speak(t); } }, 500);
