@@ -88,6 +88,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     <button id="jcPause" class="alt" title="Pause / Resume" style="display:none;">⏸ Pause</button>
     <button id="jcStop" class="alt" title="Stop reading" style="display:none;">■ Stop</button>
     <select id="jcVoice" title="Choose voice"></select>
+    <button id="jcRepeat" title="Repeat this page">↻ Repeat: off</button>
   </div>
   <header class="jc-hero" id="jcHero">
     <img class="jc-emblem" src="img/helper.png" alt="Heavenly Wonders Ministry">
@@ -492,6 +493,8 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     setReading(true);
   }
 
+  var repBtn = document.getElementById('jcRepeat');
+  if (repBtn) repBtn.addEventListener('click', function(){ repeatOn = !repeatOn; repBtn.textContent = '↻ Repeat: ' + (repeatOn ? 'on' : 'off'); });
   readBtn.addEventListener('click', function(){
     var text = pageText();
     if (!text) return;
