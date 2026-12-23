@@ -480,7 +480,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   function speak(text){
     if(!text) return; lastText=text; resetPause();
     try{ window.speechSynthesis.cancel(); }catch(e){}
-    if(window.__bshBand){ window.__bshBand.mkBand(); window.__bshBand.wrapWords(); }
+    if(window.__bshBand){ window.__bshBand.wrapWords(); window.__bshBand.mkBand(); }
     queue=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
     var chunks=[], cur='';
     queue.forEach(function(s){ if((cur+s).length>220){ if(cur) chunks.push(cur); cur=s; } else cur+=s; });
