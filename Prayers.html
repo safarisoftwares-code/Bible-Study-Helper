@@ -595,7 +595,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     var nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
     nodes.forEach(function(node){
       var t=node.nodeValue; if(!t || !/\S/.test(t)) return;
-      var par=node.parentNode; if(!par || par.closest('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote')) return;
+      var par=node.parentNode; if(!par || par.closest('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2')) return;
       var frag=document.createDocumentFragment();
       t.split(/(\s+)/).forEach(function(part){
         if(!part) return;
