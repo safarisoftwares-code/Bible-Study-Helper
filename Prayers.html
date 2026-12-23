@@ -448,7 +448,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   function pageText(){ var p=currentPage(); if(!p) return ''; var c=p.cloneNode(true); c.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2,ul.am-points').forEach(function(el){ el.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
   function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
   function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
-  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); plainUnwrap(); }
   function makeUtter(chunk){
     var u=new SpeechSynthesisUtterance(chunk);
     u.volume=1;
@@ -457,6 +457,41 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     if (vn && vn.name) u.voice=vn;
     else { var sn=localStorage.getItem('bsh_voice_name'); if(sn){ for(var z=0;z<voiceList.length;z++){ if(voiceList[z].name===sn){ u.voice=voiceList[z]; break; } } } }
     u.rate=1; u.pitch=1; return u;
+  }
+  var _wEls=[], _wBase=0, _wGotB=false, _wFallback=null;
+  function plainWrap(){
+    plainUnwrap();
+    var p=document.querySelector('.pg.on'); if(!p) p=document.querySelector('.pg'); if(!p) return;
+    var walk=document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null, false);
+    var nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(function(node){
+      var t=node.nodeValue; if(!t || !/\S/.test(t)) return;
+      var par=node.parentNode; if(!par || par.closest('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote')) return;
+      var frag=document.createDocumentFragment();
+      t.split(/(\s+)/).forEach(function(part){
+        if(!part) return;
+        if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+        var s=document.createElement('span'); s.className='bsh-w'; s.textContent=part; frag.appendChild(s); _wEls.push(s);
+      });
+      par.replaceChild(frag, node);
+    });
+  }
+  function plainUnwrap(){
+    if(_wFallback){ clearInterval(_wFallback); _wFallback=null; }
+    document.querySelectorAll('.bsh-w').forEach(function(s){ var tx=document.createTextNode(s.textContent); s.parentNode.replaceChild(tx,s); });
+    _wEls=[]; _wBase=0;
+  }
+  function scrollToWord(globalIdx){
+    if(!_wEls.length) return;
+    var el=_wEls[Math.max(0,Math.min(_wEls.length-1,globalIdx))];
+    if(!el) return;
+    var r=el.getBoundingClientRect();
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    if(r.top<70 || r.bottom>vh-70) el.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  function startFallbackScroll(){
+    if(_wFallback){ clearInterval(_wFallback); _wFallback=null; }
+    _wFallback=setInterval(function(){ window.scrollBy(0, Math.round((window.innerHeight||600)*0.25)); }, 9000);
   }
   function nextChunk(){
     if (qi >= queue.length) {
@@ -467,16 +502,22 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
         setTimeout(function(){ var t=pageText(); if(t){ try{ window.speechSynthesis.cancel(); }catch(e){} speak(t); } }, 500);
         return;
       }
-      setReading(false); resetPause(); return;
+      setReading(false); resetPause(); plainUnwrap(); return;
     }
     var u=makeUtter(queue[qi]);
+    var chunk=queue[qi];
+    var base=0; for(var k=0;k<qi;k++){ base += queue[k].split(/\s+/).filter(Boolean).length; }
+    _wGotB=false;
+    u.onboundary=function(ev){ if(ev && ev.name==='word'){ _wGotB=true; var before=chunk.slice(0, ev.charIndex).split(/\s+/).filter(Boolean).length; scrollToWord(base+before); } };
     u.onend=function(){ qi++; nextChunk(); };
     u.onerror=function(){ qi++; nextChunk(); };
     window.speechSynthesis.speak(u);
+    setTimeout(function(){ if(!_wGotB) startFallbackScroll(); }, 400);
   }
   function speak(text){
     if(!text) return; lastText=text; resetPause();
     try{ window.speechSynthesis.cancel(); }catch(e){}
+    plainWrap();
     queue=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
     var chunks=[], cur='';
     queue.forEach(function(s){ if((cur+s).length>220){ if(cur) chunks.push(cur); cur=s; } else cur+=s; });
