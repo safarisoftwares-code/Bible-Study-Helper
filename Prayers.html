@@ -17,6 +17,7 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Time
 .jc-wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px;}
 .jc-top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px;}
 .jc-tts{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:14px 0 6px;flex-wrap:wrap;}
+.jc-tts select{max-width:170px;margin-left:auto;}
 .jc-tts button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(30,42,94,.15);}
 .jc-tts button:hover{border-color:var(--gold);}
 .jc-top button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:14px;cursor:pointer;}
@@ -67,10 +68,10 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 .pg{display:none;}
 .pg.on{display:block;}
 .pg-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);}
-.pg-nav button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:36px;padding:0 18px;font-size:.9rem;font-family:inherit;cursor:pointer;}
+.pg-nav button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;height:28px;padding:0 14px;font-size:.84rem;font-family:inherit;cursor:pointer;}
 .pg-nav button:disabled{opacity:.35;cursor:not-allowed;}
 .pg-num{font-size:.85rem;color:var(--muted);}
-.pg-jump{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:36px;padding:0 10px;font-size:.9rem;font-family:inherit;cursor:pointer;max-width:150px;}
+.pg-jump{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;height:28px;padding:0 8px;font-size:.84rem;font-family:inherit;cursor:pointer;max-width:110px;}
 @media (max-width:520px){.jc-toolbar{flex-wrap:wrap;gap:6px;}.jc-searchbox{flex:1 1 100%;height:auto;}.jc-searchbox input{width:85%;max-width:85%;flex:0 1 85%;height:32px;font-size:.86rem;}}
 @media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.pg-nav{display:none !important;}.pg{display:block !important;page-break-after:always;}}
 .jc-hit{background:#bfe3ff;color:#0d2340;padding:0 .15em;border-radius:3px;font-weight:600;}
@@ -119,8 +120,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev" disabled>← Previous</button>
-        <span class="pg-num">Page 1 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 1 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -141,8 +143,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 2 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 2 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -163,8 +166,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 3 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 3 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -185,8 +189,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 4 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 4 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -207,8 +212,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 5 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 5 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -229,8 +235,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 6 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 6 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -251,8 +258,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 7 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 7 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -273,8 +281,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 8 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 8 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -295,8 +304,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 9 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 9 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -317,8 +327,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 10 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 10 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -339,8 +350,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 11 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-         disabled>Next →</button>
+        <span class="pg-num">Page 11 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -354,8 +366,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 12 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 12 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -369,8 +382,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 13 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 13 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -384,8 +398,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 14 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 14 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -399,8 +414,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 15 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 15 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -414,8 +430,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 16 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 16 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -429,8 +446,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 17 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 17 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -444,8 +462,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       </div>
       <div class="pg-nav">
         <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 18 of 18</span>18<select class="pg-jump" title="Jump to page"></select>18
-        >Next →</button>
+        <span class="pg-num">Page 18 of 18</span>
+        <select class="pg-jump" title="Jump to page"></select>
+        <button class="pg-next">Next →</button>
       </div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
@@ -467,7 +486,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     var sj=pages[n-1] && pages[n-1].querySelector('.pg-jump'); if(sj) sj.value=String(n);
   }
   document.querySelectorAll('.pg-jump').forEach(function(sj){
-    for(var z=1; z<=total; z++){ var o2=document.createElement('option'); o2.value=z; o2.textContent='Jump: '+z; sj.appendChild(o2); }
+    for(var z=1; z<=total; z++){ var o2=document.createElement('option'); o2.value=z; o2.textContent='Page '+z; sj.appendChild(o2); }
     sj.addEventListener('change', function(){ var v=parseInt(this.value,10); if(v>=1 && v<=total) show(v); });
   });
   document.addEventListener('click',function(e){
