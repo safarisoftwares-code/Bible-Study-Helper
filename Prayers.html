@@ -67,6 +67,11 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 .tts-band{position:absolute;z-index:3;background:rgba(201,162,39,.28);border-radius:4px;pointer-events:none;transition:left .14s ease-out,top .14s ease-out,width .14s ease-out,height .14s ease-out;opacity:0;}
 .tts-band.on{opacity:1;}
 .tts-w{position:relative;}
+/* TTS floating pill */
+.jc-float{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:none;gap:10px;background:rgba(30,42,94,.96);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.28);}
+.jc-float.on{display:flex;}
+.jc-float button{background:transparent;color:#f5f3ea;border:1px solid rgba(245,243,234,.35);border-radius:999px;height:34px;padding:0 14px;font-size:.9rem;cursor:pointer;}
+.jc-float button:hover{background:rgba(201,162,39,.25);}
 /* pager */
 .pg{display:none;}
 .pg.on{display:block;}
@@ -94,6 +99,11 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     <select id="jcVoice" title="Choose voice"></select>
     <button id="jcRepeat" title="Repeat this page">↻ Repeat: off</button>
   </div>
+  <div class="jc-float" id="jcFloat">
+    <button id="jcPause2" type="button">⏸ Pause</button>
+    <button id="jcStop2" type="button">■ Stop</button>
+  </div>
+
   <header class="jc-hero" id="jcHero">
     <img class="jc-emblem" src="img/helper.png" alt="Heavenly Wonders Ministry">
     
@@ -450,7 +460,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, repeatOn=false;
   function currentPage(){ var p=document.querySelector('.pg.on'); if(!p) p=document.querySelector('.pg'); return p; }
   function pageText(){ var p=currentPage(); if(!p) return ''; var c=p.cloneNode(true); c.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2,ul.am-points').forEach(function(el){ el.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
-  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; var fl=document.getElementById('jcFloat'); if(fl) fl.className='jc-float'+(on?' on':''); }
   function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
   function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); if(window.__bshBand) window.__bshBand.unwrap(); }
   function makeUtter(chunk){
@@ -489,6 +499,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   }
   readBtn.addEventListener('click', function(){ var t=pageText(); if(!t) return; stopReading(); speak(t); });
   stopBtn.addEventListener('click', stopReading);
+  var p2=document.getElementById('jcPause2'), s2=document.getElementById('jcStop2');
+  if(p2) p2.addEventListener('click', function(){ pauseBtn.click(); p2.textContent=(isPaused?'▶ Resume':'⏸ Pause'); });
+  if(s2) s2.addEventListener('click', function(){ stopBtn.click(); });
   pauseBtn.addEventListener('click', function(){
     if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
     if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
