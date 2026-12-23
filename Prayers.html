@@ -68,9 +68,9 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 .tts-band.on{opacity:1;}
 .tts-w{position:relative;}
 /* TTS floating pill */
-.jc-float{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:none;gap:10px;background:rgba(30,42,94,.96);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.28);}
+.jc-float{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;display:none;gap:8px;background:rgba(201,162,39,.12);backdrop-filter:blur(2px);border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:3px 10px;box-shadow:0 3px 10px rgba(0,0,0,.15);}
 .jc-float.on{display:flex;}
-.jc-float button{background:transparent;color:#f5f3ea;border:1px solid rgba(245,243,234,.35);border-radius:999px;height:34px;padding:0 14px;font-size:.9rem;cursor:pointer;}
+.jc-float button{background:transparent;color:#c9a227;border:1px solid rgba(201,162,39,.5);border-radius:999px;height:28px;padding:0 12px;font-size:.82rem;cursor:pointer;}
 .jc-float button:hover{background:rgba(201,162,39,.25);}
 /* pager */
 .pg{display:none;}
@@ -482,10 +482,27 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       setReading(false); resetPause(); if(window.__bshBand) window.__bshBand.unwrap(); return;
     }
     var u=makeUtter(queue[qi]);
+    var chunk=queue[qi];
+    var base=0; for(var k=0;k<qi;k++){ base += queue[k].split(/\s+/).filter(Boolean).length; }
+    var gotB=false;
+    u.onboundary=function(ev){
+      if(ev && ev.name==='word'){
+        gotB=true;
+        var before=chunk.slice(0, ev.charIndex).split(/\s+/).filter(Boolean).length;
+        if(window.__bshBand) window.__bshBand.moveTo(base+before);
+      }
+    };
     u.onend=function(){ qi++; nextChunk(); };
     u.onerror=function(){ qi++; nextChunk(); };
     window.speechSynthesis.speak(u);
-    if(window.__bshBand){ window.__bshBand.startTimer(queue[qi].length); }
+    if(window.__bshBand){
+      var t0=base;
+      setTimeout(function(){
+        if(!gotB){
+          window.__bshBand.startTimer(chunk.length);
+        }
+      }, 400);
+    }
   }
   function speak(text){
     if(!text) return; lastText=text; resetPause();
