@@ -441,110 +441,65 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
 </script>
 <script>
 (function(){
-  var readBtn  = document.getElementById('jcRead');
-  var stopBtn  = document.getElementById('jcStop');
-  var pauseBtn = document.getElementById('jcPause');
-  if (!readBtn || !window.speechSynthesis) return;
-
-  var lastText = '';
-  var isPaused = false;
-
-  function currentPage(){
-    var p = document.querySelector('.pg.on');
-    if (!p) p = document.querySelector('.pg');
-    return p;
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, repeatOn=false;
+  function currentPage(){ var p=document.querySelector('.pg.on'); if(!p) p=document.querySelector('.pg'); return p; }
+  function pageText(){ var p=currentPage(); if(!p) return ''; var c=p.cloneNode(true); c.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2,ul.am-points').forEach(function(el){ el.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function makeUtter(chunk){
+    var u=new SpeechSynthesisUtterance(chunk);
+    u.volume=1;
+    if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[];
+    if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value];
+    u.rate=1; u.pitch=1; return u;
   }
-  function pageText(){
-    var p = currentPage();
-    if (!p) return '';
-    var clone = p.cloneNode(true);
-    clone.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2,ul.am-points').forEach(function(el){ el.remove(); });
-    return clone.textContent.replace(/\s+/g,' ').trim();
-  }
-  function setReading(on){
-    readBtn.style.display  = on ? 'none' : '';
-    stopBtn.style.display  = on ? '' : 'none';
-    if (pauseBtn) pauseBtn.style.display = on ? '' : 'none';
-  }
-  function resetPause(){
-    isPaused = false;
-    if (pauseBtn) pauseBtn.textContent = '⏸ Pause';
-  }
-  function stopReading(){
-    try { window.speechSynthesis.cancel(); } catch(e){}
-    setReading(false);
-    resetPause();
-  }
-
-  function speak(text){
-    if (!text) return;
-    lastText = text;
-    resetPause();
-    var u = new SpeechSynthesisUtterance(text);
-    u.volume = 1;
-    var vsel = document.getElementById('jcVoice');
-    if (vsel && vsel.selectedIndex >= 0 && voiceList[vsel.value]) u.voice = voiceList[vsel.value];
-    u.rate = 1;
-    u.pitch = 1;
-    u.onend = function(){ setReading(false); resetPause(); };
-    u.onerror = function(){ setReading(false); resetPause(); };
-      
-    window.speechSynthesis.speak(u);
-    setReading(true);
-  }
-
-  var repBtn = document.getElementById('jcRepeat');
-  if (repBtn) repBtn.addEventListener('click', function(){ repeatOn = !repeatOn; repBtn.textContent = '↻ Repeat: ' + (repeatOn ? 'on' : 'off'); });
-  readBtn.addEventListener('click', function(){
-    var text = pageText();
-    if (!text) return;
-    stopReading();
-    speak(text);
-  });
-  stopBtn.addEventListener('click', stopReading);
-
-  if (pauseBtn) {
-    pauseBtn.addEventListener('click', function(){
-      if (!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
-      if (isPaused) {
-        window.speechSynthesis.resume();
-        isPaused = false;
-        pauseBtn.textContent = '⏸ Pause';
-      } else {
-        window.speechSynthesis.pause();
-        isPaused = true;
-        pauseBtn.textContent = '▶ Resume';
+  function nextChunk(){
+    if (qi >= queue.length) {
+      if (repeatOn) { qi=0; nextChunk(); return; }
+      var nx=document.querySelector('.pg.on .pg-next');
+      if (nx && !nx.disabled) {
+        nx.click();
+        setTimeout(function(){ var t=pageText(); if(t){ try{ window.speechSynthesis.cancel(); }catch(e){} speak(t); } }, 500);
+        return;
       }
-    });
+      setReading(false); resetPause(); return;
+    }
+    var u=makeUtter(queue[qi]);
+    u.onend=function(){ qi++; nextChunk(); };
+    u.onerror=function(){ qi++; nextChunk(); };
+    window.speechSynthesis.speak(u);
   }
-
-  // volume — debounced restart (500ms after the last slider tick)
-// voices
-  var voiceList = [];
-  var vsel = document.getElementById('jcVoice');
+  function speak(text){
+    if(!text) return; lastText=text; resetPause();
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    queue=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+    var chunks=[], cur='';
+    queue.forEach(function(s){ if((cur+s).length>220){ if(cur) chunks.push(cur); cur=s; } else cur+=s; });
+    if(cur) chunks.push(cur);
+    queue=chunks; qi=0; setReading(true); nextChunk();
+  }
+  readBtn.addEventListener('click', function(){ var t=pageText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', stopReading);
+  pauseBtn.addEventListener('click', function(){
+    if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
+    if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+    else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; }
+  });
   function loadVoices(){
-    voiceList = window.speechSynthesis.getVoices() || [];
-    if (!vsel) return;
-    vsel.innerHTML = '';
-    voiceList.forEach(function(v, i){
-      var o = document.createElement('option');
-      o.value = i;
-      o.textContent = v.name + ' (' + v.lang + ')';
-      vsel.appendChild(o);
-    });
-    var saved = localStorage.getItem('bsh_voice');
-    if (saved && voiceList[saved]) vsel.value = saved;
+    voiceList=window.speechSynthesis.getVoices()||[];
+    if(!vsel) return;
+    vsel.innerHTML='';
+    voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); });
+    var saved=localStorage.getItem('bsh_voice');
+    if(saved && voiceList[saved]) vsel.value=saved;
   }
-  if (window.speechSynthesis) {
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }
-  if (vsel) vsel.addEventListener('change', function(){
-    try { localStorage.setItem('bsh_voice', vsel.value); } catch(e){}
-  });
-  document.addEventListener('click', function(e){
-    if (e.target.classList.contains('pg-next') || e.target.classList.contains('pg-prev')) stopReading();
-  });
+  var repBtn=document.getElementById('jcRepeat');
+  if(repBtn) repBtn.addEventListener('click', function(){ repeatOn=!repeatOn; repBtn.textContent='↻ Repeat: '+(repeatOn?'on':'off'); });
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 </body>
