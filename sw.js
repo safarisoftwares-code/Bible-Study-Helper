@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bsh-v45';
+const CACHE_NAME = 'bsh-v46';
 const PRECACHE = [
   './index.html',
   './bible.html',
@@ -88,7 +88,11 @@ const PRECACHE = [
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE))
+    caches.open(CACHE_NAME).then(cache => {
+      return Promise.all(PRECACHE.map(url =>
+        cache.add(url).catch(err => console.warn('precache skip', url, err))
+      ));
+    })
   );
 });
 
