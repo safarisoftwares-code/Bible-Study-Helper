@@ -51,9 +51,10 @@
   }
   function init(){
     build();
-    fetch('get-music-public.php').then(function(r){return r.json();}).then(function(j){
+    fetch('get-music-public.php').then(function(r){ try{ if(window.caches){ var cl=r.clone(); caches.open('bsh-audio').then(function(c){ c.put('get-music-public.php', cl).catch(function(){}); }); } }catch(e){} return r.json(); }).then(function(j){
       state.cur=j.current||''; state.vol=(j.volume===undefined?40:j.volume); state.auto=!!j.autoplay;
       if(state.slider){ state.slider.value=state.vol; state.volLab.textContent=state.vol+'%'; }
+      if(state.cur){ try{ if(window.caches){ caches.open('bsh-audio').then(function(c){ c.add('audio/'+encodeURIComponent(state.cur)).catch(function(){}); }); } }catch(e){} }
       if(state.cur && state.auto){ setAudioSrc(state.cur); state.audio.volume=state.vol/100; state.audio.play().then(function(){state.playing=true;updateBtn();}).catch(function(){}); }
       else if(state.cur){ setAudioSrc(state.cur); }
     }).catch(function(){});

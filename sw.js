@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bsh-v57';
+const CACHE_NAME = 'bsh-v58';
 const PRECACHE = [
   './index.html',
   './bible.html',
@@ -118,13 +118,16 @@ self.addEventListener('fetch', event => {
       const u = new URL(event.request.url);
       return caches.match(u.origin + u.pathname).then(noQuery => {
         if (noQuery) return noQuery;
-        return fetch(event.request).then(response => {
+        return caches.open('bsh-audio').then(ac => ac.match(event.request)).then(acached => {
+          if (acached) return acached;
+          return fetch(event.request).then(response => {
           if (response && response.status === 200 && response.type === 'basic') {
             const copy = response.clone();
             caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
           }
           return response;
         }).catch(() => caches.match('./index.html'));
+        });
       });
     })
   );
