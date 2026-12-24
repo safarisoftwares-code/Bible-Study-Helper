@@ -21,8 +21,8 @@
     var lab=document.createElement('span'); lab.textContent=state.vol+'%';
     vol.appendChild(rng); vol.appendChild(lab);
     wrap.appendChild(btn); wrap.appendChild(vol);
-    var tb=document.querySelector('.jc-top,.header-btns,.jc-tts,.header-actions');
-    if(tb){ btn.style.width='auto'; btn.style.height='32px'; btn.style.borderRadius='12px'; btn.style.padding='0 12px'; btn.style.fontSize='.9rem'; tb.insertBefore(btn, tb.firstChild); wrap.appendChild(vol); wrap.style.position='static'; wrap.style.margin='0'; wrap.style.gap='4px'; wrap.style.flexDirection='row'; tb.insertBefore(wrap, btn.nextSibling); }
+    var tb=document.querySelector('.jc-tts,.jc-top,.header-btns,.header-actions');
+    if(tb){ btn.style.width='auto'; btn.style.height='32px'; btn.style.borderRadius='12px'; btn.style.padding='0 12px'; btn.style.fontSize='.9rem'; wrap.style.position='static'; wrap.style.margin='0'; wrap.style.gap='4px'; wrap.style.display='inline-flex'; wrap.style.flexDirection='row'; wrap.style.alignItems='center'; wrap.style.flexWrap='nowrap'; wrap.appendChild(btn); wrap.appendChild(vol); tb.insertBefore(wrap, tb.firstChild); }
     else { wrap.style.position='fixed'; wrap.style.top='12px'; wrap.style.left='12px'; wrap.style.zIndex='80'; document.body.appendChild(wrap); }
     state.ui=btn; state.slider=rng; state.volBox=vol; state.volLab=lab;
     btn.addEventListener('click', function(){ toggle(); });
