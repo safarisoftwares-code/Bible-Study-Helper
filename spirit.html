@@ -56,7 +56,7 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 @media (max-width:520px){.jc-image-float{float:none;width:100%;max-width:260px;margin:0 auto 12px;}.jc-toolbar{flex-wrap:wrap;gap:6px;}.jc-searchbox{flex:1 1 100%;height:auto;}.jc-searchbox input{width:100%;max-width:100%;flex:1 1 100%;}}
 @media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.jc-return{display:none !important;}.jc-wrap{max-width:none;}.jc-section{page-break-inside:avoid;}}
 .jc-tts{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:14px 0 4px;}
-.jc-tts button,.jc-tts select{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
+.jc-tts button,.jc-tts select{max-width:170px;width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:0 0 auto;background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
 .jc-tts button:hover,.jc-tts select:hover{border-color:var(--gold);}
 </style>
 </head>
@@ -69,10 +69,10 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
   </div>
   <div class="jc-tts" id="jcTtsRow">
     <button id="jcRead" title="Read this page aloud">▶ Read</button>
-    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
-    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
     <select id="jcVoice" title="Choose voice"></select>
-  </div>
+  <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
+    </div>
   <header class="jc-hero" id="jcHero">
     <img class="jc-emblem" src="img/gbg.png" alt="Heavenly Wonders Ministry">
     <h1 class="jc-name">Holy Spirit</h1>

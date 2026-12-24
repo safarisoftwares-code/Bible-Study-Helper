@@ -129,7 +129,7 @@ footer a{color:var(--highlight);text-decoration:none}
   .am-msg-closer::before { display: none !important; }
 }
 .jc-tts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:12px 0 4px;}
-.jc-tts button,.jc-tts select{background:var(--surface);color:var(--highlight);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-family:system-ui,sans-serif;font-size:.82rem;cursor:pointer;}
+.jc-tts button,.jc-tts select{max-width:170px;width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:0 0 auto;background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
 .jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight);}
 </style>
 </head>
@@ -153,10 +153,10 @@ footer a{color:var(--highlight);text-decoration:none}
   </header>
   <div class="jc-tts" id="jcTtsRow">
     <button id="jcRead" title="Read this page aloud">▶ Read</button>
-    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
-    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
     <select id="jcVoice" title="Choose voice"></select>
-  </div>
+  <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
+    </div>
 
   <div class="am-hero">
     <div class="img">

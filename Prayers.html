@@ -17,7 +17,7 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Time
 .jc-wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px;}
 .jc-top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px;}
 .jc-tts{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:14px 0 6px;flex-wrap:wrap;}
-.jc-tts select{max-width:none;width:auto;margin-left:auto;}
+.jc-tts select{max-width:170px;width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:0 0 auto;background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
 .jc-tts button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(30,42,94,.15);}
 .jc-tts button:hover{border-color:var(--gold);}
 .jc-top button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:14px;cursor:pointer;}
@@ -87,9 +87,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   </div>
   <div class="jc-tts" id="jcTtsRow">
     <button id="jcRead" class="alt" title="Read this page aloud">▶ Read</button>
+    <select id="jcVoice" title="Choose voice"></select>
     <button id="jcPause" class="alt" title="Pause / Resume" style="display:none;">⏸ Pause</button>
     <button id="jcStop" class="alt" title="Stop reading" style="display:none;">■ Stop</button>
-    <select id="jcVoice" title="Choose voice"></select>
     <button id="jcRepeat" title="Repeat this page">↻ Repeat: off</button>
   </div>
   <header class="jc-hero" id="jcHero">
