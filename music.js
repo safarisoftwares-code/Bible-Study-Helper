@@ -3,13 +3,13 @@
   var state={cur:'',vol:40,auto:false,audio:null,playing:false,duck:false,ui:null,slider:null};
   function css(){
     var st=document.createElement('style');
-    st.textContent='.bsh-music{position:fixed;top:12px;right:12px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:system-ui,sans-serif;}'+
-    '.bsh-music-btn{width:44px;height:44px;border-radius:50%;border:2px solid #c9a227;background:rgba(30,42,94,.92);color:#f5f3ea;font-size:1.15rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;}'+
-    '.bsh-music-btn:hover{background:rgba(201,162,39,.35);}'+
-    '.bsh-music-vol{display:flex;background:rgba(30,42,94,.95);border:1px solid rgba(201,162,39,.6);border-radius:10px;padding:6px 10px;align-items:center;gap:8px;}'+
+    st.textContent='.bsh-music{position:fixed;top:12px;left:12px;z-index:80;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-family:system-ui,sans-serif;}'+
+    '.bsh-music-btn{width:40px;height:40px;border-radius:50%;border:2px solid #c9a227;background:rgba(201,162,39,.15);color:#c9a227;font-size:1.15rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;}'+
+    '.bsh-music-btn:hover{background:rgba(201,162,39,.35);color:#f5f3ea;}'+
+    '.bsh-music-vol{display:flex;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.6);border-radius:10px;padding:6px 10px;align-items:center;gap:8px;}'+
     ''+
     '.bsh-music-vol input{width:90px;}'+
-    '.bsh-music-vol span{color:#f5f3ea;font-size:.75rem;min-width:28px;text-align:right;}';
+    '.bsh-music-vol span{color:#c9a227;font-size:.75rem;min-width:28px;text-align:right;}';
     document.head.appendChild(st);
   }
   function build(){
@@ -21,7 +21,7 @@
     var lab=document.createElement('span'); lab.textContent=state.vol+'%';
     vol.appendChild(rng); vol.appendChild(lab);
     wrap.appendChild(btn); wrap.appendChild(vol);
-    document.body.appendChild(wrap);
+    var tb=document.querySelector('.jc-top,.header-btns'); if(tb){ tb.insertBefore(btn, tb.firstChild); tb.insertBefore(vol, btn.nextSibling); } else { document.body.appendChild(wrap); }
     state.ui=btn; state.slider=rng; state.volBox=vol; state.volLab=lab;
     btn.addEventListener('click', function(){ toggle(); });
     rng.addEventListener('input', function(){
