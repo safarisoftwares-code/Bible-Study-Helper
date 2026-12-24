@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Bible Study Helper</title>
+<style>
+:root{--indigo:#1e2a5e;--gold:#c9a227;--cream:#f5f3ea;--ink:#1e2a5e;--muted:#6b7280;--card:#fff;--line:#e5e1d3;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);}
+header.dash{background:var(--indigo);color:var(--cream);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+header.dash h1{font-size:1.1rem;margin:0;font-weight:600;letter-spacing:.3px;}
+header.dash .who{font-size:.8rem;opacity:.85;}
+button{font-family:inherit;cursor:pointer;}
+.btn{background:var(--gold);color:var(--indigo);border:1px solid var(--gold);border-radius:10px;height:40px;padding:0 18px;font-size:.95rem;font-weight:600;}
+.btn.alt{background:transparent;color:var(--cream);border:1px solid rgba(245,243,234,.5);height:32px;padding:0 12px;font-size:.82rem;font-weight:500;}
+.wrap{max-width:860px;margin:26px auto;padding:0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(30,42,94,.06);}
+.login-card{max-width:380px;margin:40px auto;}
+.login-card h2{margin:0 0 4px;color:var(--indigo);font-size:1.2rem;}
+.login-card p.sub{margin:0 0 16px;color:var(--muted);font-size:.86rem;}
+label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 4px;}
+input[type=password],input[type=email],input[type=text],select{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.check{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--ink);}
+.link{color:var(--indigo);font-size:.84rem;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;}
+.err{color:#b00020;font-size:.84rem;margin-top:10px;min-height:18px;}
+.tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line);}
+.tabs button{background:transparent;border:none;border-bottom:3px solid transparent;padding:10px 16px;font-size:.95rem;color:var(--muted);font-weight:600;}
+.tabs button.on{color:var(--indigo);border-bottom-color:var(--gold);}
+.panel{display:none;}
+.panel.on{display:block;}
+h3{color:var(--indigo);font-size:1.02rem;margin:0 0 10px;}
+.hint{color:var(--muted);font-size:.86rem;}
+.msg-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;}
+.msg-item.unread{border-left:4px solid var(--gold);}
+.msg-item .mh{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted);}
+.msg-item .mbody{margin:6px 0;font-size:.92rem;white-space:pre-wrap;word-break:break-word;}
+.msg-actions{display:flex;gap:8px;margin-top:8px;}
+.small{height:30px;padding:0 10px;font-size:.8rem;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--indigo);}
+.small.danger{color:#b00020;border-color:#f0c9cf;}
+.music-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff;}
+.music-item .name{font-size:.92rem;word-break:break-word;}
+.music-item .meta{font-size:.78rem;color:var(--muted);}
+.vol{display:flex;align-items:center;gap:10px;margin:10px 0;}
+.vol input[type=range]{flex:1;}
+.hide{display:none !important;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff;}
+.pwwrap{position:relative;}
+.pwwrap input{padding-right:44px;}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.05rem;color:var(--muted);padding:6px 8px;cursor:pointer;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff;}
+.pwwrap{position:relative;}
+.pwwrap input{padding-right:44px;}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.05rem;color:var(--muted);padding:6px 8px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header class="dash">
+  <span class="brand"><img src="icon-192.png" alt="Heavenly Wonders Ministry" class="logo"> <h1>Dashboard</h1></span>
+  <span class="who" id="whoAmI"></span>
+  <button class="btn alt hide" id="logoutBtn">Log out</button>
+</header>
+
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <div class="card login-card" id="loginView">
+    <div class="brand" style="margin-bottom:14px;"><img src="icon-192.png" alt="Heavenly Wonders Ministry" class="logo"> <span style="font-weight:600;color:var(--indigo);">Heavenly Wonders Ministry</span></div>
+    <h2>Sign in</h2>
+    <p class="sub">Bible Study Helper admin</p>
+    <label for="pw">Password</label>
+    <div class="pwwrap"><div class="pwwrap"><input type="password" id="pw" autocomplete="current-password" placeholder="Enter admin password"><button type="button" class="eye" id="eyePw" title="Show/hide password" style="width:auto;font-size:.75rem;font-weight:600;">Show</button></div><button type="button" class="eye" id="eyePw" title="Show/hide password" style="width:auto;font-size:.75rem;font-weight:600;">Show</button></div>
+    <div class="row">
+      <span class="check"><input type="checkbox" id="keep"> Keep me logged in</span>
+      <button class="link" id="forgotLink">Forgot password?</button>
+    </div>
+    <div class="err" id="loginErr"></div>
+    <div style="margin-top:14px;"><button class="btn" id="loginBtn" style="width:100%;">Sign in</button></div>
+  </div>
+
+  <!-- RESET PANEL -->
+  <div class="card login-card hide" id="resetView">
+    <div class="brand" style="margin-bottom:14px;"><img src="icon-192.png" alt="Heavenly Wonders Ministry" class="logo"> <span style="font-weight:600;color:var(--indigo);">Heavenly Wonders Ministry</span></div>
+    <h2>Reset password</h2>
+    <p class="sub">A 6-digit code will be emailed to biblestudyprograme@gmail.com</p>
+    <label for="rqEmail">Admin email</label>
+    <input type="email" id="rqEmail" placeholder="biblestudyprograme@gmail.com" value="biblestudyprograme@gmail.com">
+    <div style="margin-top:12px;"><button class="btn" id="reqCodeBtn">Send code</button></div>
+    <label for="rqCode">6-digit code</label>
+    <input type="text" id="rqCode" inputmode="numeric" maxlength="6" placeholder="123456">
+    <label for="rqPass">New password</label>
+    <input type="password" id="rqPass" placeholder="New password">
+    <div class="err" id="resetErr"></div>
+    <div class="row" style="margin-top:12px;">
+      <button class="btn" id="resetBtn">Reset password</button>
+      <button class="link" id="backLogin">← Back to sign in</button>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="appView" class="hide">
+    <div class="tabs">
+      <button class="on" data-tab="messages">Messages</button>
+      <button data-tab="music">Music</button>
+    </div>
+
+    <div class="panel on" id="panel-messages">
+      <div class="card">
+        <h3>Messages</h3>
+        <p class="hint" id="msgHint">Loading messages…</p>
+        <div id="msgList"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-music">
+      <div class="card">
+        <h3>Music</h3>
+        <p class="hint">Upload MP3 (max 25 MB). The current track plays on the website; volume + autoplay are saved there.</p>
+        <input type="file" id="musicFile" accept="audio/mpeg,audio/mp3">
+        <div style="margin-top:10px;"><button class="btn" id="uploadBtn">Upload</button></div>
+        <div class="err" id="musicErr"></div>
+        <div style="margin-top:16px;"><h3 style="font-size:.95rem;">Tracks</h3><div id="musicList"><p class="hint">Loading…</p></div></div>
+        <div style="margin-top:16px;">
+          <label>Website music volume</label>
+          <div class="vol"><input type="range" id="volRange" min="0" max="100" value="40"><span id="volVal">40%</span></div>
+          <label class="check"><input type="checkbox" id="autoplay"> Auto-play music on the website</label>
+          <div style="margin-top:10px;"><button class="btn" id="saveSettings">Save settings</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY='bsh_admin_pass', KEEP='bsh_admin_keep';
+  var loginView=document.getElementById('loginView'), resetView=document.getElementById('resetView'), appView=document.getElementById('appView');
+  var pw=document.getElementById('pw'), keep=document.getElementById('keep'), loginErr=document.getElementById('loginErr');
+  var logoutBtn=document.getElementById('logoutBtn'), whoAmI=document.getElementById('whoAmI');
+  var idleTimer=null;
+
+  function token(){ return sessionStorage.getItem(KEY) || localStorage.getItem(KEEP) || ''; }
+  function setToken(t, k){ sessionStorage.setItem(KEY,t); if(k) localStorage.setItem(KEEP,t); }
+  function clearToken(){ sessionStorage.removeItem(KEY); localStorage.removeItem(KEEP); }
+
+  function showLogin(){ appView.classList.add('hide'); resetView.classList.add('hide'); loginView.classList.remove('hide'); logoutBtn.classList.add('hide'); whoAmI.textContent=''; }
+  function showReset(){ loginView.classList.add('hide'); appView.classList.add('hide'); resetView.classList.remove('hide'); }
+  function showApp(){ loginView.classList.add('hide'); resetView.classList.add('hide'); appView.classList.remove('hide'); logoutBtn.classList.remove('hide'); whoAmI.textContent='admin'; resetIdle(); if(window.dashMessages) window.dashMessages(); }
+
+  function resetIdle(){
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(function(){ clearToken(); showLogin(); }, 15*60*1000);
+  }
+  ['click','keydown','mousemove','touchstart'].forEach(function(ev){ document.addEventListener(ev, function(){ if(!appView.classList.contains('hide')) resetIdle(); }, {passive:true}); });
+
+  function doLogin(){
+    loginErr.textContent='';
+    var p=pw.value;
+    if(!p){ loginErr.textContent='Enter the password.'; return; }
+    fetch('dashboard-login.php', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'password='+encodeURIComponent(p)})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if(res.j && res.j.ok){ setToken(p, keep.checked); pw.value=''; showApp(); }
+        else { loginErr.textContent=(res.j && res.j.error) || 'Wrong password'; }
+      })
+      .catch(function(){ loginErr.textContent='Network error. Try again.'; });
+  }
+  document.getElementById('eyePw').onclick=function(e){ e.preventDefault(); var f=document.getElementById('pw'); var show=(f.type==='password'); f.type=show?'text':'password'; this.textContent=show?'Hide':'Show'; };
+  document.getElementById('eyePw').onclick=function(e){ e.preventDefault(); var f=document.getElementById('pw'); var show=(f.type==='password'); f.type=show?'text':'password'; this.textContent=show?'Hide':'Show'; };
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  pw.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+  document.getElementById('forgotLink').addEventListener('click', showReset);
+  document.getElementById('backLogin').addEventListener('click', showLogin);
+  logoutBtn.addEventListener('click', function(){ clearToken(); showLogin(); });
+
+  // tabs
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
+      document.getElementById('panel-'+b.dataset.tab).classList.add('on');
+      if(b.dataset.tab==='messages' && window.dashMessages) window.dashMessages();
+      if(b.dataset.tab==='music' && window.dashMusic) window.dashMusic();
+    });
+  });
+
+  // reset (endpoints added later)
+  document.getElementById('reqCodeBtn').addEventListener('click', function(){
+    var em=document.getElementById('rqEmail').value.trim(); document.getElementById('resetErr').textContent='';
+    fetch('dashboard-reset-request.php', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'email='+encodeURIComponent(em)})
+      .then(function(r){ return r.json(); }).then(function(j){ document.getElementById('resetErr').textContent = j && j.ok ? 'Code sent. Check the email.' : ((j && j.error) || 'Could not send code.'); })
+      .catch(function(){ document.getElementById('resetErr').textContent='Network error.'; });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    var em=document.getElementById('rqEmail').value.trim(), code=document.getElementById('rqCode').value.trim(), np=document.getElementById('rqPass').value;
+    document.getElementById('resetErr').textContent='';
+    fetch('dashboard-reset-verify.php', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'email='+encodeURIComponent(em)+'&code='+encodeURIComponent(code)})
+      .then(function(r){ return r.json(); }).then(function(j){
+        if(!j || !j.ok){ document.getElementById('resetErr').textContent=(j && j.error) || 'Invalid code.'; return; }
+        return fetch('dashboard-reset-update.php', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'token='+encodeURIComponent(j.token)+'&password='+encodeURIComponent(np)})
+          .then(function(r2){ return r2.json(); }).then(function(j2){
+            if(j2 && j2.ok){ document.getElementById('resetErr').textContent='Password updated. Sign in.'; setTimeout(showLogin, 900); }
+            else { document.getElementById('resetErr').textContent=(j2 && j2.error) || 'Could not update.'; }
+          });
+      }).catch(function(){ document.getElementById('resetErr').textContent='Network error.'; });
+  });
+
+  window.dashMessages = function(){
+    var list=document.getElementById('msgList'), hint=document.getElementById('msgHint');
+    var t=token(); if(!t){ hint.textContent='Not signed in.'; return; }
+    hint.textContent='Loading messages…'; list.innerHTML='';
+    var fd=new FormData(); fd.append('password', t);
+    fetch('get-messages.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+      if(!j || !j.ok){ hint.textContent=(j && j.error) || 'Could not load messages.'; return; }
+      var msgs=j.messages||[]; if(!msgs.length){ hint.textContent='No messages yet.'; return; }
+      hint.textContent=msgs.length+' message(s). Unread highlighted.';
+      msgs.forEach(function(m){
+        var d=document.createElement('div'); d.className='msg-item'+(m.read?'':' unread');
+        d.innerHTML='<div class="mh"><span>'+esc(m.name||'(no name)')+' &lt;'+esc(m.email||'')+'&gt;</span><span>'+esc((m.date||'').replace('T',' ').slice(0,16))+'</span></div>'+
+                    '<div class="mbody">'+esc(m.message||'')+'</div>'+
+                    '<div class="msg-actions"></div>';
+        var act=d.querySelector('.msg-actions');
+        var b1=document.createElement('button'); b1.className='small'; b1.textContent=m.read?'Mark unread':'Mark read';
+        b1.onclick=function(){ actMsg(m.id, m.read?'unread':'read'); };
+        var b2=document.createElement('button'); b2.className='small danger'; b2.textContent='Delete';
+        b2.onclick=function(){ if(confirm('Delete this message?')) actMsg(m.id,'delete'); };
+        act.appendChild(b1); act.appendChild(b2);
+        list.appendChild(d);
+      });
+    }).catch(function(){ hint.textContent='Network error.'; });
+  };
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function actMsg(id, action){
+    var t=token(); var fd=new FormData(); fd.append('password',t); fd.append('id',id); fd.append('action',action);
+    fetch('mark-message.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(){ window.dashMessages(); });
+  }
+  if(token()){ showApp(); } else { showLogin(); }
+})();
+</script>
+</body>
+</html>
