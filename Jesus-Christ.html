@@ -14,8 +14,8 @@ html[data-theme="dark"]{--ivory:#140d1f;--ink:#efe6ff;--muted:#b9a8d0;--purple:#
 *{box-sizing:border-box;}
 body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65;}
 .jc-wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px;}
-.jc-top{display:flex;justify-content:center;gap:.6rem;margin-bottom:10px;flex-wrap:wrap;align-items:center}
-.jc-top button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 7px;font-size:14px;cursor:pointer;}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-bottom:10px;flex-wrap:nowrap;align-items:center;overflow-x:auto}
+.header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
 .jc-hero{text-align:center;padding:10px 0 18px;border-bottom:2px solid var(--gold);}
 .jc-emblem{display:block;width:140px;height:140px;margin:0 auto 10px;border-radius:16px;object-fit:cover;}
 .jc-name{font-size:2.1rem;letter-spacing:.04em;color:var(--purple);margin:0;font-weight:700;}
@@ -63,7 +63,7 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 <body>
 <div class="jc-wrap">
 
-  <div class="jc-top">
+  <div class="header-btns">
     <button id="darkToggle" title="Dark mode">🌙</button>
     <button id="fontDec" title="Smaller text">A−</button>
     <button id="fontInc" title="Larger text">A+</button>
