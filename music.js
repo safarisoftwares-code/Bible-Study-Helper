@@ -3,7 +3,7 @@
   var state={cur:'',vol:40,auto:false,audio:null,playing:false,duck:false,ui:null,slider:null};
   function css(){
     var st=document.createElement('style');
-    st.textContent='.bsh-music{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-family:system-ui,sans-serif;margin:4px 0;}'+
+    st.textContent='.bsh-music{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-family:system-ui,sans-serif;}'+
     '.bsh-music-btn{width:40px;height:40px;border-radius:50%;border:2px solid #c9a227;background:rgba(201,162,39,.15);color:#c9a227;font-size:1.15rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;}'+
     '.bsh-music-btn:hover{background:rgba(201,162,39,.35);color:#f5f3ea;}'+
     '.bsh-music-vol{display:flex;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.6);border-radius:10px;padding:6px 10px;align-items:center;gap:8px;}'+
@@ -21,7 +21,9 @@
     var lab=document.createElement('span'); lab.textContent=state.vol+'%';
     vol.appendChild(rng); vol.appendChild(lab);
     wrap.appendChild(btn); wrap.appendChild(vol);
-    var tb=document.querySelector('.jc-top,.header-btns'); if(tb){ tb.insertBefore(btn, tb.firstChild); wrap.appendChild(vol); var pr=tb.parentNode; if(pr){ pr.insertBefore(wrap, tb.nextSibling); } else { document.body.appendChild(wrap); } } else { document.body.appendChild(wrap); }
+    var tb=document.querySelector('.jc-top,.header-btns');
+    if(tb){ btn.style.width='auto'; btn.style.height='32px'; btn.style.borderRadius='12px'; btn.style.padding='0 12px'; btn.style.fontSize='.9rem'; tb.insertBefore(btn, tb.firstChild); wrap.appendChild(vol); wrap.style.position='static'; wrap.style.margin='4px 0'; var pr=tb.parentNode; if(pr){ pr.insertBefore(wrap, tb.nextSibling); } else { document.body.appendChild(wrap); } }
+    else { wrap.style.position='fixed'; wrap.style.top='12px'; wrap.style.left='12px'; wrap.style.zIndex='80'; document.body.appendChild(wrap); }
     state.ui=btn; state.slider=rng; state.volBox=vol; state.volLab=lab;
     btn.addEventListener('click', function(){ toggle(); });
     rng.addEventListener('input', function(){
