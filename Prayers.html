@@ -76,14 +76,20 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 @media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.pg-nav{display:none !important;}.pg{display:block !important;page-break-after:always;}}
 .jc-hit{background:#bfe3ff;color:#0d2340;padding:0 .15em;border-radius:3px;font-weight:600;}
 html[data-theme="dark"] .jc-hit{color:#0d1024;}
+.am-search-wrap{display:inline-flex;align-items:center;gap:4px;}
+.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:140px;}
+.am-search-count{font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);}
 </style>
 </head>
 <body>
 <div class="jc-wrap">
   <div class="header-btns">
-    <button id="darkToggle" title="Dark mode">🌙</button>
+    <button id="darkToggle" title="Toggle dark mode">🌙</button>
     <button id="fontDec" title="Smaller text">A−</button>
     <button id="fontInc" title="Larger text">A+</button>
+    <a href="index.html">← Helper</a>
+    <a href="bible.html">Open the Bible →</a>
+    <span class="am-search-wrap"><input id="jcSearch" type="search" placeholder="Search…" class="am-search-input"><button id="jcClear" title="Clear search" style="padding:.4rem .7rem;">✕</button><span id="jcSearchCount" class="am-search-count"></span></span>
   </div>
   <div class="jc-tts" id="jcTtsRow">
     <button id="jcRead" class="alt" title="Read this page aloud">▶ Read</button>
@@ -99,14 +105,6 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     <p class="jc-sub">Scriptural prayers: <span class="jc-sub2">Authority, Victory, Breakthrough, Light, Boldness</span></p>
     <p class="jc-byline">Pastor John Ndolo · Heavenly Wonders Ministry</p>
   </header>
-  <div class="jc-toolbar" id="jcControls">
-    <a href="index.html#scripture-library" class="alt">← Publications Library</a>
-    <button id="jcClear" class="alt">Clear search</button>
-    <div class="jc-searchbox" id="jcSearchBox">
-      <input type="search" id="jcSearch" placeholder="Search these prayers…" aria-label="Search">
-      <div class="jc-count" id="jcSearchCount"></div>
-    </div>
-  </div>
   <main id="jcMain">
     <section class="pg on" data-page="1">
       <div class="jc-intro">
