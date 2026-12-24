@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,236 +7,145 @@
 <meta name="description" content="Scriptural prayers of Authority, Victory, Breakthrough, Light, and Boldness. Pastor John Ndolo · Heavenly Wonders Ministry.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-71G815BG79');</script>
-<script>(function(){try{var t=localStorage.getItem('bsh_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('bsh_theme');if(t==='dark')document.documentElement.classList.add('dark-mode');}catch(e){}})();</script>
 <style>
-:root{--ivory:#f5f3ea;--ink:#1a1a2e;--muted:#5a5a72;--purple:#1e2a5e;--purple-deep:#101a3a;--gold:#c9a227;--gold-soft:#e8cf7a;--lilac:#dfe3f2;--card:#fdfcf7;--line:#c9c4b4;--mark:#ffe58a;}
-html[data-theme="dark"]{--ivory:#0d1024;--ink:#e8e6f5;--muted:#a0a0bc;--purple:#7a8fe0;--purple-deep:#c9a227;--gold:#e8cf7a;--gold-soft:#c9a227;--lilac:#1a1f3a;--card:#141830;--line:#2e3558;--mark:#7a5a12;}
-*{box-sizing:border-box;}
-body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65;}
-.pg p{line-height:1.95;margin:0 0 1.1em;max-width:64ch;letter-spacing:.005em;}
-.jc-wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px;}
-.header-btns{display:flex;justify-content:center;gap:.6rem;margin-bottom:10px;flex-wrap:nowrap;align-items:center;overflow-x:auto}
-.jc-tts{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:14px 0 6px;flex-wrap:nowrap;overflow-x:auto;}
-.jc-tts select{max-width:170px;width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:0 0 auto;background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
-.jc-tts button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(30,42,94,.15);}
-.jc-tts button:hover{border-color:var(--gold);}
+:root{--bg:#f5f3ea;--surface:#fdfcf7;--text:#1a1a2e;--muted:#5a5a72;--highlight:#1e2a5e;--highlight-light:#dfe3f2;--border:#c9c4b4;--sky:#1e2a5e;--sky-light:#dfe3f2;--gold:#c9a227;--mark:#ffe58a;}
+html.dark-mode{--bg:#0d1024;--surface:#141830;--text:#e8e6f5;--muted:#a0a0bc;--highlight:#7a8fe0;--highlight-light:#1a1f3a;--border:#2e3558;--sky:#7a8fe0;--sky-light:#1a1f3a;--gold:#e8cf7a;--mark:#7a5a12;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+.wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.am-head{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--gold);margin-bottom:1rem}
+header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
+header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
+header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
+.header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
+.header-btns a:hover{background:var(--highlight-light)}
 .header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
-.jc-hero{text-align:center;padding:10px 0 18px;border-bottom:2px solid var(--gold);}
-.jc-emblem{display:block;width:120px;height:120px;margin:0 auto 8px;border-radius:16px;object-fit:cover;}
-.jc-bible-top{display:block;height:120px;width:auto;filter:drop-shadow(0 4px 10px rgba(30,42,94,.3));}
-
-
-.jc-name{font-size:2.1rem;letter-spacing:.04em;color:var(--purple);margin:0;font-weight:700;}
-.jc-sub{font-size:1rem;color:var(--purple);margin:10px 0 0;opacity:1;font-weight:600;letter-spacing:.01em;}
-.jc-sub2{color:var(--gold);}
-.jc-byline{font-size:.9rem;color:var(--purple);margin:8px 0 0;letter-spacing:.03em;}
-.jc-toolbar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;justify-content:center;margin:16px 0 22px;position:relative;}
-
-.jc-vol input[type=range]{width:80px;accent-color:var(--purple);}
-.jc-toolbar a,.jc-toolbar button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(30,42,94,.15);transition:border-color .15s,box-shadow .15s;}
-.jc-toolbar a:hover,.jc-toolbar button:hover,.jc-searchbox input:hover,.jc-searchbox input:focus{border-color:var(--gold);box-shadow:0 2px 6px rgba(201,162,39,.25);outline:none;}
-.jc-searchbox{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;margin:0;position:relative;height:32px;}
-.jc-searchbox input{width:220px;max-width:220px;min-width:0;flex:0 1 220px;height:32px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem;border:1px solid var(--purple);box-sizing:border-box;box-shadow:0 1px 3px rgba(30,42,94,.15);transition:border-color .15s,box-shadow .15s;}
-.jc-searchbox input::placeholder{color:var(--ink);opacity:.7;}
-.jc-searchbox input:focus::placeholder{opacity:.4;}
-.jc-count{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:.82rem;color:var(--muted);white-space:nowrap;}
-.jc-intro{margin:18px 0 6px;font-size:1.02rem;}
-.jc-intro p{margin:0 0 12px;}
-.jc-section{margin:30px 0 0;padding:14px 0 0;}
-.jc-section h2{font-size:1.28rem;color:var(--purple);margin:0 0 4px;display:flex;align-items:center;gap:8px;}
-.jc-section h2 .jc-crown{width:22px;height:22px;flex:0 0 22px;}
-.jc-refs{font-size:.85rem;color:var(--gold);margin:0 0 10px;font-style:italic;}
-.jc-section p{margin:0 0 12px;}
-ul.am-points{list-style:none;padding:0;margin:0 0 12px;}
-ul.am-points li{position:relative;padding-left:22px;margin:0 0 8px;}
-ul.am-points li::before{content:"\2726";color:var(--gold);position:absolute;left:0;top:0;}
-.jc-chip{display:inline-block;background:var(--card);border:1px solid var(--gold);color:var(--purple);border-radius:999px;padding:3px 10px;font-size:.82rem;text-decoration:none;margin:2px 4px 2px 0;}
-.jc-inline{color:inherit;text-decoration:none;border-bottom:1px dotted var(--gold);padding-bottom:1px;transition:border-color .15s,color .15s;}
-.jc-inline:hover{color:var(--gold);border-bottom-style:solid;border-bottom-color:var(--purple);}
-.prayer-key{color:var(--gold);font-weight:600;}
-.prayer-amen{color:var(--gold);font-weight:700;}
-.jc-inline:hover{color:var(--gold);text-decoration-style:solid;}
-.jc-footnote{font-size:.82rem;color:var(--muted);border-left:3px solid var(--gold);padding:6px 10px;margin:1.5cm 0 0;background:var(--card);border-radius:0 8px 8px 0;}
-.jc-footnote strong{color:var(--purple);}
-.jc-footnote ul{column-count:2;column-gap:18px;margin:6px 0 0;padding-left:18px;}
-mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:3px;}
-.jc-colophon{margin-top:30px;padding-top:14px;border-top:2px solid var(--gold);font-size:.82rem;color:var(--muted);text-align:center;}
-.jc-colophon a{color:var(--purple);}
-.jc-footer{margin-top:10px;text-align:center;font-size:.78rem;color:var(--muted);}
-.jc-hidden{display:none !important;}
-/* pager */
-.pg{display:none;}
-.pg.on{display:block;}
-.pg-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);}
-.pg-nav button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;height:28px;padding:0 14px;font-size:.84rem;font-family:inherit;cursor:pointer;}
-.pg-nav button:disabled{opacity:.35;cursor:not-allowed;}
-.pg-num{font-size:.85rem;color:var(--muted);}
-.pg-jump{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;height:28px;padding:0 8px;font-size:.84rem;font-family:inherit;cursor:pointer;max-width:110px;}
-@media (max-width:520px){.jc-toolbar{flex-wrap:wrap;gap:6px;}.jc-searchbox{flex:1 1 100%;height:auto;}.jc-searchbox input{width:85%;max-width:85%;flex:0 1 85%;height:32px;font-size:.86rem;}}
-@media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.pg-nav{display:none !important;}.pg{display:block !important;page-break-after:always;}}
-.jc-hit{background:#bfe3ff;color:#0d2340;padding:0 .15em;border-radius:3px;font-weight:600;}
-html[data-theme="dark"] .jc-hit{color:#0d1024;}
-.am-search-wrap{display:inline-flex;align-items:center;gap:4px;}
-.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:140px;}
-.am-search-count{font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);}
+.header-btns button:hover{background:var(--highlight);color:#fff}
+.am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
+.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:180px}
+.am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
+.am-search-count{position:absolute;top:100%;right:0;margin-top:.25rem;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.am-byline{font-size:.95rem;color:var(--text);margin:.5rem 0 0;line-height:1.5}
+.am-byline span{font-size:.82rem;color:var(--muted)}
+.jc-tts{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:14px 0 6px;flex-wrap:nowrap;overflow-x:auto}
+.jc-tts button,.jc-tts select{max-width:170px;width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:0 0 auto;background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--gold)}
+.pg{display:none}.pg.on{display:block}
+.jc-section{margin:30px 0 0;padding:14px 0 0}
+.jc-section h2{font-size:1.28rem;color:var(--highlight);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.jc-section h2 .jc-crown{width:22px;height:22px;flex:0 0 22px}
+.jc-section p{margin:0 0 12px;line-height:1.95;max-width:64ch;letter-spacing:.005em}
+.jc-intro{margin:18px 0 6px;font-size:1.02rem}
+.jc-intro p{margin:0 0 12px}
+.jc-inline{color:inherit;text-decoration:none;border-bottom:1px dotted var(--gold);padding-bottom:1px;transition:border-color .15s,color .15s}
+.jc-inline:hover{color:var(--gold);border-bottom-style:solid;border-bottom-color:var(--highlight)}
+.prayer-key{color:var(--gold);font-weight:600}
+.prayer-amen{color:var(--gold);font-weight:700}
+.jc-footnote{font-size:.82rem;color:var(--muted);border-left:3px solid var(--gold);padding:6px 10px;margin:1.5cm 0 0;background:var(--surface);border-radius:0 8px 8px 0}
+.jc-footnote strong{color:var(--highlight)}
+.jc-footnote ul{column-count:2;column-gap:18px;margin:6px 0 0;padding-left:18px}
+mark.am-hit{background:var(--mark);color:var(--text);padding:0 2px;border-radius:3px}
+.jc-colophon{margin-top:30px;padding-top:14px;border-top:2px solid var(--gold);font-size:.82rem;color:var(--muted);text-align:center}
+.jc-colophon a{color:var(--highlight)}
+.jc-footer{margin-top:10px;text-align:center;font-size:.78rem;color:var(--muted)}
+.pg-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:14px;border-top:1px solid var(--border)}
+.pg-nav button{background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;height:28px;padding:0 14px;font-size:.84rem;font-family:inherit;cursor:pointer}
+.pg-nav button:disabled{opacity:.35;cursor:not-allowed}
+.pg-num{font-size:.85rem;color:var(--muted)}
+.pg-jump{background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;height:28px;padding:0 8px;font-size:.84rem;font-family:inherit;cursor:pointer;max-width:110px}
+.return-lib{display:block;text-align:center;margin:2.5rem 0 1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.return-lib a{color:var(--highlight);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;background:var(--surface)}
+@media (max-width:520px){.jc-toolbar{flex-wrap:wrap;gap:6px}.am-search-input{min-width:140px}}
+@media print{:root,html.dark-mode{--bg:#fff!important;--surface:#fff!important;--text:#000!important;--muted:#444!important;--border:#ccc!important;--highlight:#000!important;--highlight-light:#fff!important;--gold:#000!important;--mark:#ffe58a!important}html,body{background:#fff!important;color:#000!important}.header-btns,.jc-tts,.pg-nav,.am-search-wrap,.return-lib{display:none!important}.pg{display:block!important;page-break-after:always}.jc-colophon,.jc-footer{display:none!important}a{color:#000!important;text-decoration:none!important}a[href]::after{content:""!important}body{font-size:11.5pt;line-height:1.45}@page{size:A4;margin:18mm 16mm}h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}.jc-section,li,blockquote,figure{break-inside:avoid;page-break-inside:avoid}}
 </style>
 </head>
 <body>
-<div class="jc-wrap">
-  <div class="header-btns">
-    <button id="darkToggle" title="Toggle dark mode">🌙</button>
-    <button id="fontDec" title="Smaller text">A−</button>
-    <button id="fontInc" title="Larger text">A+</button>
-    <a href="index.html">← Helper</a>
-    <a href="bible.html">Open the Bible →</a>
-    <span class="am-search-wrap"><input id="jcSearch" type="search" placeholder="Search…" class="am-search-input"><button id="jcClear" title="Clear search" style="padding:.4rem .7rem;">✕</button><span id="jcSearchCount" class="am-search-count"></span></span>
-  </div>
+<div class="wrap">
+  <header class="am-head">
+    <img src="img/helper.png" alt="Heavenly Wonders Ministry" class="am-header-img">
+    <div class="kicker">A Publication · Bible Study Helper</div>
+    <h1>Prayers</h1>
+    <p class="sub">Scriptural prayers: Authority, Victory, Breakthrough, Light, Boldness</p>
+    <p class="am-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+    <div class="header-btns">
+      <button id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button id="fontDec" title="Smaller text">A−</button>
+      <button id="fontInc" title="Larger text">A+</button>
+      <a href="index.html">← Helper</a>
+      <a href="bible.html">Open the Bible →</a>
+      <span class="am-search-wrap"><input id="jcSearch" type="search" placeholder="Search…" autocomplete="off" class="am-search-input"><span id="jcSearchCount" class="am-search-count"></span></span>
+    </div>
+  </header>
   <div class="jc-tts" id="jcTtsRow">
-    <button id="jcRead" class="alt" title="Read this page aloud">▶ Read</button>
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
     <select id="jcVoice" title="Choose voice"></select>
-    <button id="jcPause" class="alt" title="Pause / Resume" style="display:none;">⏸ Pause</button>
-    <button id="jcStop" class="alt" title="Stop reading" style="display:none;">■ Stop</button>
+    <button id="jcPause" style="display:none" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none" title="Stop reading">■ Stop</button>
     <button id="jcRepeat" title="Repeat this page">↻ Repeat: off</button>
   </div>
-  <header class="jc-hero" id="jcHero">
-    <img class="jc-emblem" src="img/helper.png" alt="Heavenly Wonders Ministry">
-    
-    <h1 class="jc-name">Prayers</h1>
-    <p class="jc-sub">Scriptural prayers: <span class="jc-sub2">Authority, Victory, Breakthrough, Light, Boldness</span></p>
-    <p class="jc-byline">Pastor John Ndolo · Heavenly Wonders Ministry</p>
-  </header>
   <main id="jcMain">
     <section class="pg on" data-page="1">
       <div class="jc-intro">
-        <h2 style="font-size:1.28rem;color:var(--purple);display:flex;align-items:center;gap:10px;"><img class="jc-bible-top" src="img/prayers-bible.png" alt="The Bible — Global Study Bible">What the Bible Says About Prayer</h2>
-        
-        
+        <h2 style="font-size:1.28rem;color:var(--highlight);display:flex;align-items:center;gap:10px"><img src="img/prayers-bible.png" alt="The Bible — Global Study Bible" style="height:120px;width:auto">What the Bible Says About Prayer</h2>
         <p>Prayer is not a technique. It is an invitation — <em>&ldquo;Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not&rdquo;</em> (Jeremiah 33:3). The disciples, who had watched Jesus pray, said only this: <em>&ldquo;Lord, teach us to pray&rdquo;</em> (Luke 11:1).</p>
         <p>And here is the first thing He teaches: <strong>we do not know how to pray as we ought.</strong> <em>&ldquo;Likewise the Spirit also helpeth our infirmities: for we know not what we should pray for as we ought: but the Spirit itself maketh intercession for us with groanings which cannot be uttered&rdquo;</em> (Romans 8:26–27). The Holy Spirit is our teacher in prayer — He <em>&ldquo;teacheth you all things&rdquo;</em> (John 14:26), He prays in us and through us, and He brings us into the will of God.</p>
         <p>Pray <em>&ldquo;in the Holy Ghost&rdquo;</em> (Jude 20); <em>&ldquo;praying always with all prayer and supplication in the Spirit&rdquo;</em> (Ephesians 6:18); <em>&ldquo;pray without ceasing&rdquo;</em> (1 Thessalonians 5:17). Our Lord gave the model: <em>&ldquo;Our Father which art in heaven, Hallowed be thy name…&rdquo;</em> (Matthew 6:9–13).</p>
         <p>These prayers that follow are not words to recite. They are Scripture placed on your lips — the authority of Christ's name, the victory of His blood, the fire of His word, the light that the darkness has not overcome. Read them slowly. Pray them in faith. Let the Spirit who prays within you take them up.</p>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev" disabled>← Previous</button>
-        <span class="pg-num">Page 1 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev" disabled>← Previous</button><span class="pg-num">Page 1 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-        <section class="pg" data-page="2">
+    <section class="pg" data-page="2">
       <div class="jc-section">
-        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>1 Authority, Spiritual Armor & Deliverance</h2>
+        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>1 Authority, Spiritual Armor &amp; Deliverance</h2>
         <p>Heavenly Father, I come boldly before Your throne of grace in the mighty name of Jesus—the name above every name, at which every knee in heaven, on earth, and under the earth must bow according to <a class="jc-inline" href="bible.html?ref=Philippians+2%3A9-11">Philippians 2:9–11</a>. <strong class="prayer-key">Standing</strong> firmly on the authority You delegated in <a class="jc-inline" href="bible.html?ref=Luke+10%3A17-19">Luke 10:17–19</a>, <strong class="prayer-key">I declare</strong> that all the power of the enemy is subject to the name of Christ, and nothing shall by any means hurt me. By the Spirit of the living God, <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Matthew+12%3A28-29">Matthew 12:28–29</a> and <a class="jc-inline" href="bible.html?ref=Matthew+18%3A18">Matthew 18:18</a> to bind every strongman, dismantle every hidden plan of darkness, and loose God’s peace, clarity, and victory over my life and household. With the divine weapons of 2 <a class="jc-inline" href="bible.html?ref=Corinthians+10%3A4">Corinthians 10:4</a>, which are mighty through God, I pull down every spiritual stronghold, every lofty argument, and every mental or spiritual obstacle raised against the knowledge of God. <strong class="prayer-key">Clothed</strong> from head to toe in the full armor of God as written in <a class="jc-inline" href="bible.html?ref=Ephesians+6%3A10-12">Ephesians 6:10–12</a>—girded with truth, guarded by the breastplate of righteousness, shod with the gospel of peace, holding the shield of faith, wearing the helmet of salvation, and wielding the sword of the Spirit—<strong class="prayer-key">I stand</strong> firm against every scheme of the enemy, knowing that my battle is not against flesh and blood. <strong class="prayer-key">Submitting myself</strong> completely to God through <a class="jc-inline" href="bible.html?ref=James+4%3A7">James 4:7</a>, <strong class="prayer-key">I resist</strong> the devil and command him to flee far from me in Jesus' name. <strong class="prayer-key">Not by my own might</strong> nor by human power, but by the Spirit of the Lord of hosts in <a class="jc-inline" href="bible.html?ref=Zechariah+4%3A6">Zechariah 4:6</a>, <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Isaiah+54%3A17">Isaiah 54:17</a> and decree that no weapon fashioned against me shall succeed, and every tongue that rises against me in judgment is refuted and silenced. <strong class="prayer-key">Because You have raised me up</strong> and seated me with Christ in heavenly places through <a class="jc-inline" href="bible.html?ref=Ephesians+2%3A6">Ephesians 2:6</a>, <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Mark+16%3A17">Mark 16:17</a> and <a class="jc-inline" href="bible.html?ref=Acts+16%3A18">Acts 16:18</a>, commanding every unclean spirit, heaviness, and oppressive force to depart right now in the mighty name of Jesus. <strong class="prayer-key">Yet even more than spiritual victory</strong>, <strong class="prayer-key">I rejoice</strong> with <a class="jc-inline" href="bible.html?ref=Luke+10%3A20">Luke 10:20</a> that my name is written in heaven, and <strong class="prayer-key">I seal</strong> this prayer in unwavering faith and thanksgiving. In Jesus' mighty name, <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>The name of Jesus is above every name</li>
-            <li>I stand on the authority of Luke 10:17-19</li>
-            <li>I put on the whole armour of God</li>
-            <li>I resist the devil and he flees</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>The name of Jesus is above every name</li><li>I stand on the authority of Luke 10:17-19</li><li>I put on the whole armour of God</li><li>I resist the devil and he flees</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 2 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 2 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
     <section class="pg" data-page="3">
       <div class="jc-section">
-        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>2 Victory, Overcomer's Blood & Divine Protection</h2>
+        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>2 Victory, Overcomer's Blood &amp; Divine Protection</h2>
         <p>Almighty God, <strong class="prayer-key">I stand</strong> before You today covered from crown to sole by the precious blood of the Lamb and the word of my testimony according to <a class="jc-inline" href="bible.html?ref=Revelation+12%3A11">Revelation 12:11</a>, declaring that through Jesus Christ I have already overcome every accusation and assault of the enemy. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Romans+8%3A37-39">Romans 8:37–39</a>, <strong class="prayer-key">I declare</strong> that in all these things I am more than a conqueror through Him who loved me, and neither death nor life, nor angels nor rulers, nor things present nor things to come, nor powers, nor height nor depth, nor anything else in all creation will ever be able to separate me from the love of God in Christ Jesus. Because greater is He that is in me than he that is in the world according to 1 <a class="jc-inline" href="bible.html?ref=John+4%3A4">John 4:4</a>, <strong class="prayer-key">I reject</strong> every spirit of fear, anxiety, and intimidation, and I embrace the spirit of power, love, and a sound, disciplined mind written in 2 <a class="jc-inline" href="bible.html?ref=Timothy+1%3A7">Timothy 1:7</a>. <strong class="prayer-key">Taking my stand</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+91%3A1-11">Psalm 91:1–11</a>, <strong class="prayer-key">I dwell in the secret place</strong> of the Most High and abide under the shadow of the Almighty, trusting that You deliver me from every hidden trap and deadly pestilence, that You cover me with Your feathers, and that though a thousand may fall at my side and ten thousand at my right hand, no harm shall come near my dwelling because You have commanded Your angels to guard me in all my ways. With the unshakable promise of <a class="jc-inline" href="bible.html?ref=Psalm+27%3A1-3">Psalm 27:1–3</a>, the Lord is my light and my salvation—whom shall I fear? The Lord is the stronghold of my life—of whom shall I be afraid? Even if an army encamps against me, my heart will not fear, and though war arise against me, yet I will be confident. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Colossians+2%3A15">Colossians 2:15</a>, <strong class="prayer-key">I declare</strong> that Christ has already disarmed every spiritual ruler and authority and put them to open shame by triumphing over them in the cross, and through 1 <a class="jc-inline" href="bible.html?ref=Corinthians+15%3A57">Corinthians 15:57</a>, I give continual thanks to God who gives me the victory through our Lord Jesus Christ. <strong class="prayer-key">I seal</strong> this declaration in deep faith, rest, and confidence in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>I am covered by the blood and the word of my testimony</li>
-            <li>I am more than a conqueror</li>
-            <li>Greater is He in me than he in the world</li>
-            <li>I dwell in the secret place of the Most High</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>I am covered by the blood and the word of my testimony</li><li>I am more than a conqueror</li><li>Greater is He in me than he in the world</li><li>I dwell in the secret place of the Most High</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 3 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 3 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
     <section class="pg" data-page="4">
       <div class="jc-section">
-        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>3 Breakthrough, Spiritual Fire & Angelic Encampment</h2>
+        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>3 Breakthrough, Spiritual Fire &amp; Angelic Encampment</h2>
         <p>Lord God Almighty, <strong class="prayer-key">I rise</strong> today in the resurrecting power and authority of Jesus Christ, standing on <a class="jc-inline" href="bible.html?ref=Jeremiah+23%3A29">Jeremiah 23:29</a> and declaring that Your Word is like a consuming fire and like a heavy hammer that breaks the hardest rock in pieces, shattering every barrier, delay, and spiritual obstacle standing in my path. <strong class="prayer-key">Taking my stand</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+18%3A29-34">Psalm 18:29–34</a>, by my God I can run against a troop, and by my God I can leap over any wall, because You gird me with strength, make my way blameless, set my feet like the feet of a deer on high places, and train my hands for spiritual battle according to <a class="jc-inline" href="bible.html?ref=Psalm+144%3A1">Psalm 144:1</a>. <strong class="prayer-key">Standing</strong> on 2 <a class="jc-inline" href="bible.html?ref=Kings+6%3A16-17">Kings 6:16–17</a>, <strong class="prayer-key">I declare</strong> with spiritual eyes wide open that those who are with me are far more than those who are against me, and I thank You for surrounding my life, my work, and my home with Your heavenly host, horses, and chariots of fire. By the unfailing promise of <a class="jc-inline" href="bible.html?ref=Psalm+34%3A7">Psalm 34:7</a>, the angel of the Lord encamps all around those who fear Him and delivers them from every snare and ambush. <strong class="prayer-key">Standing</strong> boldly on <a class="jc-inline" href="bible.html?ref=Nahum+1%3A9">Nahum 1:9</a>, <strong class="prayer-key">I declare</strong> that affliction, sorrow, and oppression will not rise up a second time, and through <a class="jc-inline" href="bible.html?ref=Isaiah+45%3A2-3">Isaiah 45:2–3</a>, I trust You to go before me, level every exalted place, break in pieces the doors of bronze, cut through the bars of iron, and give me the treasures of darkness and hidden riches of secret places. <strong class="prayer-key">Clothed</strong> in the righteousness of Christ and standing on <a class="jc-inline" href="bible.html?ref=Romans+16%3A20">Romans 16:20</a>, <strong class="prayer-key">I declare</strong> that the God of peace will soon crush Satan under my feet, and the abundant grace of our Lord Jesus Christ is with me now and always. <strong class="prayer-key">I seal</strong> this breakthrough in total faith, triumph, and thanksgiving in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>The word of God is a fire and a hammer</li>
-            <li>Those with me are more than those against me</li>
-            <li>The angel of the Lord encamps around me</li>
-            <li>The God of peace will crush Satan under my feet</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>The word of God is a fire and a hammer</li><li>Those with me are more than those against me</li><li>The angel of the Lord encamps around me</li><li>The God of peace will crush Satan under my feet</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 4 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 4 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
     <section class="pg" data-page="5">
       <div class="jc-section">
-        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>4 Light Over Darkness, Restoration & Unshakable Peace</h2>
+        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>4 Light Over Darkness, Restoration &amp; Unshakable Peace</h2>
         <p>Eternal Father, I enter Your holy presence with boldness and confidence through <a class="jc-inline" href="bible.html?ref=Hebrews+4%3A16">Hebrews 4:16</a>, standing on the eternal truth of <a class="jc-inline" href="bible.html?ref=John+1%3A5">John 1:5</a> that the light of Christ shines brightly in the darkness, and the darkness has never overcome it and never will. Because You have rescued me from the domain of darkness and transferred me into the kingdom of Your beloved Son according to <a class="jc-inline" href="bible.html?ref=Colossians+1%3A13">Colossians 1:13</a>, <strong class="prayer-key">I renounce</strong> every hidden work of night, every root of confusion, and every shadow of discouragement, choosing to walk boldly as a child of light through <a class="jc-inline" href="bible.html?ref=Ephesians+5%3A8-11">Ephesians 5:8–11</a>. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+118%3A17">Psalm 118:17</a>, <strong class="prayer-key">I declare</strong> with certainty that I shall not die, but live, and recount the wonderful deeds of the Lord in the land of the living, while through <a class="jc-inline" href="bible.html?ref=Joel+2%3A25-26">Joel 2:25–26</a>, I trust You to restore every lost year, every wasted season, and every blessing the enemy attempted to steal, so that I shall eat in plenty and be satisfied and praise the name of the Lord my God who has dealt wondrously with me. <strong class="prayer-key">Anchored</strong> firmly in <a class="jc-inline" href="bible.html?ref=Isaiah+26%3A3">Isaiah 26:3</a>, You keep in perfect, constant peace those whose minds are steadfast because they trust in You, and by <a class="jc-inline" href="bible.html?ref=Philippians+4%3A6-7">Philippians 4:6–7</a>, I cast every anxiety onto You in prayer and thanksgiving, receiving the peace of God that surpasses all human understanding to guard my heart and my mind in Christ Jesus. <strong class="prayer-key">Standing</strong> on 1 <a class="jc-inline" href="bible.html?ref=Peter+5%3A8-9">Peter 5:8–9</a>, I remain sober-minded, alert, and watchful, resisting every adversary while standing firm in my faith, and declaring with <a class="jc-inline" href="bible.html?ref=Jude+1%3A24-25">Jude 1:24–25</a> that You alone are able to keep me from stumbling and present me blameless before Your glorious presence with great joy. <strong class="prayer-key">I seal</strong> this prayer in unshakable peace, complete restoration, and victory in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>The light shines in darkness and the darkness has not overcome it</li>
-            <li>I am transferred from darkness to the kingdom of the Son</li>
-            <li>He restores the years the locust has eaten</li>
-            <li>His peace guards my heart and mind</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>The light shines in darkness and the darkness has not overcome it</li><li>I am transferred from darkness to the kingdom of the Son</li><li>He restores the years the locust has eaten</li><li>His peace guards my heart and mind</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 5 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 5 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
     <section class="pg" data-page="6">
       <div class="jc-section">
-        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>5 Midnight Victory, Open Doors & Divine Boldness</h2>
+        <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>5 Midnight Victory, Open Doors &amp; Divine Boldness</h2>
         <p>Sovereign Lord, <strong class="prayer-key">I lift up</strong> my voice to You in unwavering faith, standing on <a class="jc-inline" href="bible.html?ref=Acts+16%3A25-26">Acts 16:25–26</a> and declaring that even in the midnight hour, as I pray and sing praises to God, every spiritual foundation is shaken to its core, every prison door is flung wide open, and every chain and limitation is unfastened in the mighty name of Jesus. <strong class="prayer-key">Taking my stand</strong> on <a class="jc-inline" href="bible.html?ref=Isaiah+43%3A18-19">Isaiah 43:18–19</a>, <strong class="prayer-key">I refuse</strong> to dwell on former failures or past battles, trusting that You are doing a brand-new thing right now—making a clear way in the wilderness and bringing forth fresh rivers in the desert. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Revelation+3%3A7-8">Revelation 3:7–8</a>, <strong class="prayer-key">I declare</strong> that You who hold the key of David, who open and no one shuts, have set before me an open door of favor, purpose, and advancement that no human or spiritual force is able to shut. Through <a class="jc-inline" href="bible.html?ref=Psalm+24%3A7-10">Psalm 24:7–10</a>, <strong class="prayer-key">I command</strong> every ancient gate to lift up its head and every everlasting door to be lifted up so that the King of glory—the Lord strong and mighty, the Lord mighty in battle—may enter in and take full dominion. <strong class="prayer-key">Clothed</strong> with holy courage according to <a class="jc-inline" href="bible.html?ref=Proverbs+28%3A1">Proverbs 28:1</a>, <strong class="prayer-key">I stand</strong> as righteous and bold as a lion, refusing every spirit of timidity, hesitation, or retreat. <strong class="prayer-key">Anchored</strong> in <a class="jc-inline" href="bible.html?ref=Jeremiah+1%3A19">Jeremiah 1:19</a>, though adversaries may fight against me, they shall never prevail over me, for You are with me to deliver me, declares the Lord. By the faithful promise of 2 <a class="jc-inline" href="bible.html?ref=Thessalonians+3%3A3">Thessalonians 3:3</a>, I trust that You are faithful to establish me, strengthen me, and guard me from the evil one, and <strong class="prayer-key">I seal</strong> this entire prayer in breakthrough, liberty, and overflowing thanksgiving in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>In the midnight hour the chains are loosed</li>
-            <li>I refuse to dwell on former things</li>
-            <li>The door is opened that no one can shut</li>
-            <li>I stand as bold as a lion</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>In the midnight hour the chains are loosed</li><li>I refuse to dwell on former things</li><li>The door is opened that no one can shut</li><li>I stand as bold as a lion</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 6 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 6 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
@@ -244,22 +153,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>6 Scriptural Warfare Prayer — The Name and the Armor</h2>
         <p>Heavenly Father, I come before You in the mighty name of Jesus—the name above every name, at which every knee in heaven, on earth, and under the earth must bow according to <a class="jc-inline" href="bible.html?ref=Philippians+2%3A9-11">Philippians 2:9–11</a>. <strong class="prayer-key">Standing</strong> on the authority of <a class="jc-inline" href="bible.html?ref=Luke+10%3A17-19">Luke 10:17–19</a>, <strong class="prayer-key">I declare</strong> that all the power of the enemy is subject to the name of Christ, and nothing shall by any means hurt me. By the Spirit of God, <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Matthew+12%3A28-29">Matthew 12:28–29</a> and <a class="jc-inline" href="bible.html?ref=Matthew+18%3A18">Matthew 18:18</a> to bind every strongman, dismantle every plan of darkness, and loose God’s peace and victory over my life. With the divine weapons of 2 <a class="jc-inline" href="bible.html?ref=Corinthians+10%3A4">Corinthians 10:4</a>, I pull down every spiritual stronghold, argument, and obstacle raised against the knowledge of God. <strong class="prayer-key">Clothed</strong> in the full armor of God as written in <a class="jc-inline" href="bible.html?ref=Ephesians+6%3A10-12">Ephesians 6:10–12</a>, <strong class="prayer-key">I stand</strong> firm against every scheme of the enemy, knowing that my battle is not against flesh and blood, and by submitting to God through <a class="jc-inline" href="bible.html?ref=James+4%3A7">James 4:7</a>, <strong class="prayer-key">I resist</strong> the devil and command him to flee in Jesus' name. <strong class="prayer-key">Not by my own might</strong> nor by human power, but by the Spirit of the Lord of hosts in <a class="jc-inline" href="bible.html?ref=Zechariah+4%3A6">Zechariah 4:6</a>, <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Isaiah+54%3A17">Isaiah 54:17</a> and decree that no weapon fashioned against me shall succeed, and every tongue that rises against me in judgment is refuted. <strong class="prayer-key">Because You have raised me up</strong> and seated me with Christ in heavenly places through <a class="jc-inline" href="bible.html?ref=Ephesians+2%3A6">Ephesians 2:6</a>, <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Mark+16%3A17">Mark 16:17</a> and <a class="jc-inline" href="bible.html?ref=Acts+16%3A18">Acts 16:18</a>, commanding every unclean spirit and oppressive force to depart right now in the mighty name of Jesus. <strong class="prayer-key">Yet even more than spiritual victory</strong>, <strong class="prayer-key">I rejoice</strong> with <a class="jc-inline" href="bible.html?ref=Luke+10%3A20">Luke 10:20</a> that my name is written in heaven, and <strong class="prayer-key">I seal</strong> this prayer in faith and thanksgiving. In Jesus' mighty name, <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>The name above every name</li>
-            <li>The armour of God</li>
-            <li>Authority over every unclean spirit</li>
-            <li>My name is written in heaven</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>The name above every name</li><li>The armour of God</li><li>Authority over every unclean spirit</li><li>My name is written in heaven</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 7 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 7 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
@@ -267,22 +163,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>7 Scriptural Warfare Prayer — The Blood and the Victory</h2>
         <p>Almighty God, <strong class="prayer-key">I stand</strong> before You today covered by the blood of the Lamb and the word of my testimony according to <a class="jc-inline" href="bible.html?ref=Revelation+12%3A11">Revelation 12:11</a>, declaring that through Christ I have already overcome. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Romans+8%3A37">Romans 8:37</a>, <strong class="prayer-key">I declare</strong> that in all these things I am more than a conqueror through Him who loved me, and no trouble, hardship, or spiritual attack can separate me from Your love. Because greater is He that is in me than he that is in the world according to 1 <a class="jc-inline" href="bible.html?ref=John+4%3A4">John 4:4</a>, <strong class="prayer-key">I refuse</strong> every spirit of fear and embrace the spirit of power, love, and a sound mind written in 2 <a class="jc-inline" href="bible.html?ref=Timothy+1%3A7">Timothy 1:7</a>. <strong class="prayer-key">Taking my stand</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+91%3A1-7">Psalm 91:1–7</a>, I dwell in the shelter of the Most High, trusting that You deliver me from every hidden trap and that though a thousand may fall at my side and ten thousand at my right hand, no harm shall come near my dwelling. With the promise of <a class="jc-inline" href="bible.html?ref=Psalm+27%3A1-3">Psalm 27:1–3</a>, the Lord is my light and my salvation—whom shall I fear? Even if an army encamps against me, my heart will not fear, because You are the stronghold of my life. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Colossians+2%3A15">Colossians 2:15</a>, <strong class="prayer-key">I declare</strong> that Christ has already disarmed every spiritual ruler and authority, triumphing over them by the cross, and through 1 <a class="jc-inline" href="bible.html?ref=Corinthians+15%3A57">Corinthians 15:57</a>, I give thanks to God who gives me the victory through our Lord Jesus Christ. <strong class="prayer-key">I seal</strong> this declaration in faith, peace, and unwavering trust in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>The blood of the Lamb</li>
-            <li>More than a conqueror</li>
-            <li>Power, love, and a sound mind</li>
-            <li>Christ has disarmed every ruler</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>The blood of the Lamb</li><li>More than a conqueror</li><li>Power, love, and a sound mind</li><li>Christ has disarmed every ruler</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 8 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 8 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
@@ -290,22 +173,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>8 Scriptural Warfare Prayer — Fire and Angels</h2>
         <p>Lord God Almighty, <strong class="prayer-key">I rise today in the authority</strong> of Jesus Christ, standing on <a class="jc-inline" href="bible.html?ref=Jeremiah+23%3A29">Jeremiah 23:29</a> and declaring that Your Word is like a fire and like a hammer that breaks the rock in pieces, shattering every barrier and spiritual obstacle in my path. <strong class="prayer-key">Taking my stand</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+18%3A29">Psalm 18:29</a>, by my God I can run against a troop, and by my God I can leap over a wall, because You train my hands for spiritual battle and strengthen my arms according to <a class="jc-inline" href="bible.html?ref=Psalm+144%3A1">Psalm 144:1</a>. <strong class="prayer-key">Standing</strong> on 2 <a class="jc-inline" href="bible.html?ref=Kings+6%3A16-17">Kings 6:16–17</a>, <strong class="prayer-key">I declare</strong> that those who are with me are more than those who are against me, and I thank You for surrounding me with Your heavenly host and chariots of fire. By the promise of <a class="jc-inline" href="bible.html?ref=Psalm+34%3A7">Psalm 34:7</a>, the angel of the Lord encamps around those who fear Him and delivers them from every snare. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Nahum+1%3A9">Nahum 1:9</a>, <strong class="prayer-key">I declare</strong> that affliction will not rise up a second time, and through <a class="jc-inline" href="bible.html?ref=Isaiah+45%3A2">Isaiah 45:2</a>, I trust You to go before me, level the exalted places, break in pieces the doors of bronze, and cut through the bars of iron. <strong class="prayer-key">Clothed</strong> in the righteousness of Christ and standing on <a class="jc-inline" href="bible.html?ref=Romans+16%3A20">Romans 16:20</a>, <strong class="prayer-key">I declare</strong> that the God of peace will soon crush Satan under my feet, and the grace of our Lord Jesus Christ is with me. <strong class="prayer-key">I seal</strong> this breakthrough in total faith, victory, and thanksgiving in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>The word is fire and hammer</li>
-            <li>The heavenly host surrounds me</li>
-            <li>The angel encamps around those who fear Him</li>
-            <li>No affliction will rise a second time</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>The word is fire and hammer</li><li>The heavenly host surrounds me</li><li>The angel encamps around those who fear Him</li><li>No affliction will rise a second time</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 9 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 9 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
@@ -313,22 +183,9 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>9 Scriptural Warfare Prayer — Light and Peace</h2>
         <p>Eternal Father, I enter Your presence with boldness through <a class="jc-inline" href="bible.html?ref=Hebrews+4%3A16">Hebrews 4:16</a>, standing on the truth of <a class="jc-inline" href="bible.html?ref=John+1%3A5">John 1:5</a> that the light shines in the darkness, and the darkness has not overcome it. Because You have delivered me from the domain of darkness and transferred me into the kingdom of Your beloved Son according to <a class="jc-inline" href="bible.html?ref=Colossians+1%3A13">Colossians 1:13</a>, <strong class="prayer-key">I renounce</strong> every hidden work of night and walk as a child of light through <a class="jc-inline" href="bible.html?ref=Ephesians+5%3A8-11">Ephesians 5:8–11</a>. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+118%3A17">Psalm 118:17</a>, <strong class="prayer-key">I declare</strong> that I shall not die, but live, and recount the deeds of the Lord, while through <a class="jc-inline" href="bible.html?ref=Joel+2%3A25">Joel 2:25</a>, I trust You to restore every season and blessing the enemy attempted to steal. <strong class="prayer-key">Anchored</strong> in <a class="jc-inline" href="bible.html?ref=Isaiah+26%3A3">Isaiah 26:3</a>, You keep in perfect peace those whose minds are steadfast because they trust in You, and by <a class="jc-inline" href="bible.html?ref=Philippians+4%3A7">Philippians 4:7</a>, Your peace, which surpasses all understanding, guards my heart and my mind in Christ Jesus. <strong class="prayer-key">Standing</strong> on 1 <a class="jc-inline" href="bible.html?ref=Peter+5%3A8-9">Peter 5:8–9</a>, I remain sober-minded and watchful, resisting every adversary firm in my faith, and declaring with <a class="jc-inline" href="bible.html?ref=Jude+1%3A24-25">Jude 1:24–25</a> that You are able to keep me from stumbling and present me blameless before Your presence with great joy. <strong class="prayer-key">I seal</strong> this prayer in unshakable peace, restoration, and victory in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>The light shines in darkness</li>
-            <li>Restore the years the locusts have eaten</li>
-            <li>Perfect peace for the steadfast mind</li>
-            <li>He keeps me from stumbling</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>The light shines in darkness</li><li>Restore the years the locusts have eaten</li><li>Perfect peace for the steadfast mind</li><li>He keeps me from stumbling</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 10 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 10 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
@@ -336,179 +193,135 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>10 Scriptural Warfare Prayer — Midnight and Open Doors</h2>
         <p>Sovereign Lord, <strong class="prayer-key">I lift up</strong> my voice to You in faith, standing on <a class="jc-inline" href="bible.html?ref=Acts+16%3A25-26">Acts 16:25–26</a> and declaring that as I pray and sing praises to God, every spiritual foundation is shaken, every prison door is flung open, and every chain is unfastened in the mighty name of Jesus. <strong class="prayer-key">Taking my stand</strong> on <a class="jc-inline" href="bible.html?ref=Isaiah+43%3A18-19">Isaiah 43:18–19</a>, <strong class="prayer-key">I refuse</strong> to dwell on former things, trusting that You are doing a new thing—making a way in the wilderness and rivers in the desert. <strong class="prayer-key">Standing</strong> on <a class="jc-inline" href="bible.html?ref=Revelation+3%3A8">Revelation 3:8</a>, <strong class="prayer-key">I declare</strong> that You have set before me an open door that no one is able to shut, and through <a class="jc-inline" href="bible.html?ref=Psalm+24%3A7-8">Psalm 24:7–8</a>, <strong class="prayer-key">I command</strong> every ancient gate to lift up its head so the King of glory, the Lord strong and mighty in battle, may enter in. <strong class="prayer-key">Clothed</strong> with boldness according to <a class="jc-inline" href="bible.html?ref=Proverbs+28%3A1">Proverbs 28:1</a>, <strong class="prayer-key">I stand</strong> as righteous and bold as a lion, refusing every spirit of timidity or retreat. <strong class="prayer-key">Anchored</strong> in <a class="jc-inline" href="bible.html?ref=Jeremiah+1%3A19">Jeremiah 1:19</a>, though adversaries may fight against me, they shall not prevail over me, for You are with me to deliver me, declares the Lord. By the promise of 2 <a class="jc-inline" href="bible.html?ref=Thessalonians+3%3A3">Thessalonians 3:3</a>, I trust that You are faithful to establish me and guard me from the evil one, and <strong class="prayer-key">I seal</strong> this prayer in breakthrough, liberty, and thanksgiving in the mighty name of Jesus. <strong class="prayer-key">Amen</strong>.</p>
-        <div class="jc-footnote">
-          <strong>Author's note:</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            <li>Midnight praise shakes the foundations</li>
-            <li>A new thing in the wilderness</li>
-            <li>The open door no one can shut</li>
-            <li>He guards me from the evil one</li>
-          </ul>
-        </div>
+        <div class="jc-footnote"><strong>Author's note:</strong><ul><li>Midnight praise shakes the foundations</li><li>A new thing in the wilderness</li><li>The open door no one can shut</li><li>He guards me from the evil one</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 11 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 11 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-
-      <section class="pg" data-page="12">
+    <section class="pg" data-page="12">
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>11 Healing &amp; Wholeness — By His Stripes</h2>
         <p>Heavenly Father, <strong class="prayer-key">I come to You</strong> as Jehovah-Rapha, the Lord who heals, and I bow before You in the name of Jesus, the same yesterday, today, and forever (<a class="jc-inline" href="bible.html?ref=Hebrews+13%3A8">Hebrews 13:8</a>). <strong class="prayer-key">I declare</strong> that You are the God who forgives all my iniquity and heals all my diseases, who redeems my life from the pit and crowns me with love and compassion (<a class="jc-inline" href="bible.html?ref=Psalm+103%3A2-4">Psalm 103:2–4</a>). <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Isaiah+53%3A5">Isaiah 53:5</a> and <a class="jc-inline" href="bible.html?ref=1+Peter+2%3A24">1 Peter 2:24</a>—by His stripes I am healed, and by His wounds I am made whole; the punishment that brought me peace was on Him, and I receive that peace now. <strong class="prayer-key">I believe</strong> the report of the Lord according to <a class="jc-inline" href="bible.html?ref=Isaiah+53%3A1">Isaiah 53:1</a>, and <strong class="prayer-key">I refuse</strong> the report of the enemy. <strong class="prayer-key">I declare</strong> that the same Spirit who raised Christ Jesus from the dead lives in me and gives life to my mortal body (<a class="jc-inline" href="bible.html?ref=Romans+8%3A11">Romans 8:11</a>). <strong class="prayer-key">I speak</strong> to every part of my body and command strength, wholeness, and soundness in Jesus’ name, for the tongue of the wise brings healing (<a class="jc-inline" href="bible.html?ref=Proverbs+12%3A18">Proverbs 12:18</a>) and the words of Jesus are spirit and life (<a class="jc-inline" href="bible.html?ref=John+6%3A63">John 6:63</a>). <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Exodus+15%3A26">Exodus 15:26</a>—I will walk in Your statutes and do what is right in Your eyes, for You have promised to put none of the diseases of Egypt upon me. <strong class="prayer-key">I trust</strong> You with all my heart and lean not on my own understanding; in all my ways I acknowledge You, and You make my paths straight (<a class="jc-inline" href="bible.html?ref=Proverbs+3%3A5-6">Proverbs 3:5–6</a>). <strong class="prayer-key">I do not fear</strong> the terror by night nor the arrow by day (<a class="jc-inline" href="bible.html?ref=Psalm+91%3A5">Psalm 91:5</a>), for You are my refuge and my fortress. <strong class="prayer-key">I rejoice</strong> with <a class="jc-inline" href="bible.html?ref=Jeremiah+17%3A14">Jeremiah 17:14</a>—heal me, O Lord, and I shall be healed; save me, and I shall be saved, for You are my praise. <strong class="prayer-key">I thank You</strong> in advance for the healing already purchased at Calvary, and I seal this prayer in unwavering faith. In Jesus’ mighty name, Amen.</p>
-        <p class="jc-footnote"><strong>Author’s note:</strong> Jehovah-Rapha heals all my diseases · By His stripes I am healed · The same Spirit who raised Jesus lives in me · Heal me, O Lord, and I shall be healed.</p>
+        <div class="jc-footnote"><strong>Author’s note:</strong><ul><li>Jehovah-Rapha heals all my diseases</li><li>By His stripes I am healed</li><li>The same Spirit who raised Jesus lives in me</li><li>Heal me, O Lord, and I shall be healed</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 12 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 12 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-
     <section class="pg" data-page="13">
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>12 Breakthrough — Overcoming Delay &amp; Every Barrier</h2>
         <p>Heavenly Father, <strong class="prayer-key">I come before Your throne</strong> of grace in the mighty name of Jesus, the One who goes before me and makes a way in the wilderness and rivers in the desert (<a class="jc-inline" href="bible.html?ref=Isaiah+43%3A19">Isaiah 43:19</a>). <strong class="prayer-key">I declare</strong> that You are the God who opens doors no man can shut and shuts doors no man can open (<a class="jc-inline" href="bible.html?ref=Revelation+3%3A7">Revelation 3:7</a>), and <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Micah+2%3A13">Micah 2:13</a>—the One who breaks open the way has gone up before me, and I follow Him through the breach. <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=1+Corinthians+16%3A9">1 Corinthians 16:9</a>—a great and effective door is opened to me, and there are many adversaries, but none shall prevail. <strong class="prayer-key">I declare</strong> that every wall of opposition falls before me as the walls of Jericho fell at Your command (<a class="jc-inline" href="bible.html?ref=Joshua+6%3A20">Joshua 6:20</a>), and every delay, every stall, every closed gate is broken in Jesus’ name. <strong class="prayer-key">I command</strong> every hindrance, every spirit of stagnation, and every force of delay to be removed from my path, for the weapons of my warfare are not carnal but mighty through God to the pulling down of strongholds (<a class="jc-inline" href="bible.html?ref=2+Corinthians+10%3A4">2 Corinthians 10:4</a>). <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Isaiah+45%3A2">Isaiah 45:2</a>—You go before me and level the mountains, You break in pieces the gates of bronze and cut the bars of iron. <strong class="prayer-key">I declare</strong> that I am more than a conqueror through Him who loved me (<a class="jc-inline" href="bible.html?ref=Romans+8%3A37">Romans 8:37</a>), and nothing shall separate me from the love of God (<a class="jc-inline" href="bible.html?ref=Romans+8%3A38-39">Romans 8:38–39</a>). <strong class="prayer-key">I refuse</strong> to faint in the day of adversity (<a class="jc-inline" href="bible.html?ref=Proverbs+24%3A10">Proverbs 24:10</a>), for those who wait on the Lord shall renew their strength and mount up with wings as eagles (<a class="jc-inline" href="bible.html?ref=Isaiah+40%3A31">Isaiah 40:31</a>). <strong class="prayer-key">I press</strong> toward the mark for the prize of the high calling of God in Christ Jesus (<a class="jc-inline" href="bible.html?ref=Philippians+3%3A14">Philippians 3:14</a>), forgetting the things behind and reaching forth to the things before. <strong class="prayer-key">I declare</strong> that my light has come and the glory of the Lord is risen upon me (<a class="jc-inline" href="bible.html?ref=Isaiah+60%3A1">Isaiah 60:1</a>), and the gates of hell shall not prevail against this breakthrough (<a class="jc-inline" href="bible.html?ref=Matthew+16%3A18">Matthew 16:18</a>). <strong class="prayer-key">I seal</strong> this prayer with thanksgiving, for the One who began a good work in me will complete it (<a class="jc-inline" href="bible.html?ref=Philippians+1%3A6">Philippians 1:6</a>). In Jesus’ mighty name, Amen.</p>
-        <p class="jc-footnote"><strong>Author’s note:</strong> God goes before me and makes a way · Every wall falls, every gate breaks · A great and effective door is opened to me · My light has come.</p>
+        <div class="jc-footnote"><strong>Author’s note:</strong><ul><li>God goes before me and makes a way</li><li>Every wall falls, every gate breaks</li><li>A great and effective door is opened to me</li><li>My light has come</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 13 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 13 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-
     <section class="pg" data-page="14">
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>13 The Blood of Jesus — Pleading, Protection &amp; Power</h2>
         <p>Heavenly Father, <strong class="prayer-key">I come boldly</strong> before Your throne of grace in the name of Jesus, and I plead the precious blood of the Lamb, which speaks better things than the blood of Abel (<a class="jc-inline" href="bible.html?ref=Hebrews+12%3A24">Hebrews 12:24</a>). <strong class="prayer-key">I declare</strong> that the blood of Jesus Christ Your Son cleanses me from all sin (<a class="jc-inline" href="bible.html?ref=1+John+1%3A7">1 John 1:7</a>), and <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Revelation+12%3A11">Revelation 12:11</a>—I overcome by the blood of the Lamb and the word of my testimony, and I love not my life unto death. <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Exodus+12%3A13">Exodus 12:13</a>—the blood is a token upon my house, and when You see the blood, You will pass over me, and the plague shall not be upon me to destroy me. <strong class="prayer-key">I declare</strong> that I have redemption through His blood, the forgiveness of sins, according to the riches of Your grace (<a class="jc-inline" href="bible.html?ref=Ephesians+1%3A7">Ephesians 1:7</a>), and that I am justified freely by Your grace through the redemption that is in Christ Jesus (<a class="jc-inline" href="bible.html?ref=Romans+3%3A24">Romans 3:24</a>). <strong class="prayer-key">I plead</strong> the blood over my mind, my heart, my body, my household, my home, my coming in and my going out, my words, my work, and my walk. <strong class="prayer-key">I declare</strong> that through the blood of His cross You have reconciled all things to Yourself (<a class="jc-inline" href="bible.html?ref=Colossians+1%3A20">Colossians 1:20</a>), and I stand on <a class="jc-inline" href="bible.html?ref=Hebrews+9%3A14">Hebrews 9:14</a>—how much more shall the blood of Christ, who through the eternal Spirit offered Himself without spot to God, purge my conscience from dead works to serve the living God. <strong class="prayer-key">I refuse</strong> every accusation of the enemy, for the blood has answered every charge and silenced every voice (<a class="jc-inline" href="bible.html?ref=Romans+8%3A33-34">Romans 8:33–34</a>). <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Hebrews+10%3A19">Hebrews 10:19</a>—I have boldness to enter into the holiest by the blood of Jesus, by a new and living way which He has consecrated for me. <strong class="prayer-key">I declare</strong> that I am bought with a price and I glorify God in my body and spirit (<a class="jc-inline" href="bible.html?ref=1+Corinthians+6%3A20">1 Corinthians 6:20</a>), and that the blood of Jesus is my protection, my plea, and my power. <strong class="prayer-key">I rejoice</strong> that I am washed, sanctified, and justified in the name of the Lord Jesus and by the Spirit of our God (<a class="jc-inline" href="bible.html?ref=1+Corinthians+6%3A11">1 Corinthians 6:11</a>), and I seal this prayer in faith and thanksgiving. In Jesus’ mighty name, Amen.</p>
-        <p class="jc-footnote"><strong>Author’s note:</strong> The blood of Jesus cleanses me from all sin · When You see the blood, You pass over me · I overcome by the blood of the Lamb · I enter the holiest by the blood.</p>
+        <div class="jc-footnote"><strong>Author’s note:</strong><ul><li>The blood of Jesus cleanses me from all sin</li><li>When You see the blood, You pass over me</li><li>I overcome by the blood of the Lamb</li><li>I enter the holiest by the blood</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 14 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 14 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-
     <section class="pg" data-page="15">
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>14 Marriage &amp; Family — A Cord of Three Strands</h2>
         <p>Heavenly Father, <strong class="prayer-key">I come before You</strong> in the name of Jesus, the Giver of every good and perfect gift (<a class="jc-inline" href="bible.html?ref=James+1%3A17">James 1:17</a>), and I thank You for the covenant of marriage and the family You have set in place. <strong class="prayer-key">I declare</strong> that a threefold cord is not quickly broken (<a class="jc-inline" href="bible.html?ref=Ecclesiastes+4%3A12">Ecclesiastes 4:12</a>), and <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Genesis+2%3A24">Genesis 2:24</a>—a man shall leave his father and mother and cleave to his wife, and they shall become one flesh. <strong class="prayer-key">I declare</strong> that what You have joined together, no man, no spirit, and no force can put asunder (<a class="jc-inline" href="bible.html?ref=Matthew+19%3A6">Matthew 19:6</a>). <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Joshua+24%3A15">Joshua 24:15</a>—as for me and my house, we will serve the Lord. <strong class="prayer-key">I declare</strong> that love is patient and kind, does not envy or boast, is not proud or rude, does not insist on its own way, is not easily angered, and keeps no record of wrongs (<a class="jc-inline" href="bible.html?ref=1+Corinthians+13%3A4-5">1 Corinthians 13:4–5</a>); and <strong class="prayer-key">I choose</strong> to walk in that love toward my spouse and family daily. <strong class="prayer-key">I command</strong> every spirit of division, strife, bitterness, unforgiveness, and every intrusion of the enemy to leave my marriage and my home in Jesus’ name. <strong class="prayer-key">I declare</strong> that my spouse and I are heirs together of the grace of life, and that our prayers are not hindered (<a class="jc-inline" href="bible.html?ref=1+Peter+3%3A7">1 Peter 3:7</a>). <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Ephesians+4%3A2-3">Ephesians 4:2–3</a>—with all lowliness and meekness, with longsuffering, forbearing one another in love, endeavoring to keep the unity of the Spirit in the bond of peace. <strong class="prayer-key">I declare</strong> that You bless our home as You blessed the house of Obed-edom (<a class="jc-inline" href="bible.html?ref=2+Samuel+6%3A11">2 Samuel 6:11</a>), and that Your peace dwells here. <strong class="prayer-key">I speak</strong> blessing over my spouse, my children, and every generation after us, that they may know You, love You, and serve You all their days (<a class="jc-inline" href="bible.html?ref=Deuteronomy+6%3A6-7">Deuteronomy 6:6–7</a>). <strong class="prayer-key">I rejoice</strong> in <a class="jc-inline" href="bible.html?ref=Proverbs+18%3A22">Proverbs 18:22</a> and <a class="jc-inline" href="bible.html?ref=Proverbs+19%3A14">Proverbs 19:14</a>—a prudent wife is from the Lord, and a good wife is a crown to her husband. <strong class="prayer-key">I seal</strong> this prayer in faith and thanksgiving, for You are faithful to keep covenant. In Jesus’ mighty name, Amen.</p>
-        <p class="jc-footnote"><strong>Author’s note:</strong> A threefold cord is not quickly broken · As for me and my house, we will serve the Lord · What God has joined, no force can separate · Our home is blessed and at peace.</p>
+        <div class="jc-footnote"><strong>Author’s note:</strong><ul><li>A threefold cord is not quickly broken</li><li>As for me and my house, we will serve the Lord</li><li>What God has joined, no force can separate</li><li>Our home is blessed and at peace</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 15 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 15 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-
     <section class="pg" data-page="16">
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>15 Children — Blessings &amp; Protection Against the Enemy</h2>
         <p>Heavenly Father, <strong class="prayer-key">I come before You</strong> in the mighty name of Jesus, and I bring my children before Your throne, for children are a heritage from the Lord and the fruit of the womb is His reward (<a class="jc-inline" href="bible.html?ref=Psalm+127%3A3">Psalm 127:3</a>). <strong class="prayer-key">I declare</strong> that You have blessed my children and made them as Ephraim and Manasseh (<a class="jc-inline" href="bible.html?ref=Genesis+48%3A20">Genesis 48:20</a>), and <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Numbers+6%3A24-26">Numbers 6:24–26</a>—the Lord bless them and keep them, the Lord make His face shine upon them and be gracious unto them, the Lord lift up His countenance upon them and give them peace. <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Isaiah+54%3A13">Isaiah 54:13</a>—all my children shall be taught of the Lord, and great shall be their peace. <strong class="prayer-key">I declare</strong> that no weapon formed against my children shall prosper, and every tongue that rises against them in judgment is condemned (<a class="jc-inline" href="bible.html?ref=Isaiah+54%3A17">Isaiah 54:17</a>). <strong class="prayer-key">I command</strong> every plan of the enemy against my children—every spirit of fear, sickness, harm, rebellion, deception, and destruction—to be broken and cast out in the mighty name of Jesus. <strong class="prayer-key">I plead</strong> the blood of Jesus over my children: over their minds, their bodies, their going out and their coming in, their schools, their friendships, their sleep, and their future. <strong class="prayer-key">I declare</strong> that the angel of the Lord encamps round about them that fear Him and delivers them (<a class="jc-inline" href="bible.html?ref=Psalm+34%3A7">Psalm 34:7</a>), and <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+91%3A11">Psalm 91:11</a>—You give Your angels charge over them to keep them in all their ways. <strong class="prayer-key">I declare</strong> that they are taught of the Lord and great is their peace (<a class="jc-inline" href="bible.html?ref=Isaiah+54%3A13">Isaiah 54:13</a>), and that the Spirit who raised Jesus from the dead will quicken their mortal bodies (<a class="jc-inline" href="bible.html?ref=Romans+8%3A11">Romans 8:11</a>). <strong class="prayer-key">I stand</strong> on <a class="jc-inline" href="bible.html?ref=Proverbs+22%3A6">Proverbs 22:6</a>—I train up my children in the way they should go, and when they are old they will not depart from it. <strong class="prayer-key">I declare</strong> that I and my house, my children included, will serve the Lord (<a class="jc-inline" href="bible.html?ref=Joshua+24%3A15">Joshua 24:15</a>), and that the promise is unto us and to our children (<a class="jc-inline" href="bible.html?ref=Acts+2%3A39">Acts 2:39</a>). <strong class="prayer-key">I rejoice</strong> that my children are the planting of the Lord, the work of His hands, for His glory (<a class="jc-inline" href="bible.html?ref=Isaiah+61%3A3">Isaiah 61:3</a>). <strong class="prayer-key">I seal</strong> this prayer in faith and thanksgiving, committing them into Your keeping. In Jesus’ mighty name, Amen.</p>
-        <p class="jc-footnote"><strong>Author’s note:</strong> My children are a heritage from the Lord · No weapon formed against them shall prosper · I plead the blood over them · I and my house, my children included, will serve the Lord.</p>
+        <div class="jc-footnote"><strong>Author’s note:</strong><ul><li>My children are a heritage from the Lord</li><li>No weapon formed against them shall prosper</li><li>I plead the blood over them</li><li>I and my house, my children included, will serve the Lord</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 16 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 16 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-
     <section class="pg" data-page="17">
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>16 Morning Prayer</h2>
         <p>Heavenly Father, <strong class="prayer-key">I come before You</strong> at the rising of the sun in the name of Jesus, and I thank You for keeping me through the night (<a class="jc-inline" href="bible.html?ref=Psalm+121%3A4">Psalm 121:4</a>). <strong class="prayer-key">I declare</strong> that Your mercies are new every morning and great is Your faithfulness (<a class="jc-inline" href="bible.html?ref=Lamentations+3%3A22-23">Lamentations 3:22–23</a>). <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+143%3A8">Psalm 143:8</a>—cause me to hear Your lovingkindness in the morning, for in You do I trust; cause me to know the way wherein I should walk, for I lift up my soul unto You. <strong class="prayer-key">I declare</strong> that Your word is a lamp unto my feet and a light unto my path (<a class="jc-inline" href="bible.html?ref=Psalm+119%3A105">Psalm 119:105</a>), and <strong class="prayer-key">I receive</strong> wisdom and direction for this day (<a class="jc-inline" href="bible.html?ref=Proverbs+3%3A5-6">Proverbs 3:5–6</a>). <strong class="prayer-key">I put on</strong> the whole armor of God (<a class="jc-inline" href="bible.html?ref=Ephesians+6%3A11">Ephesians 6:11</a>), and <strong class="prayer-key">I declare</strong> that no weapon formed against me this day shall prosper (<a class="jc-inline" href="bible.html?ref=Isaiah+54%3A17">Isaiah 54:17</a>). <strong class="prayer-key">I commit</strong> my going out and my coming in to You, for You are my keeper (<a class="jc-inline" href="bible.html?ref=Psalm+121%3A7-8">Psalm 121:7–8</a>). <strong class="prayer-key">I go</strong> in the strength of the Lord and in the power of His might (<a class="jc-inline" href="bible.html?ref=Ephesians+6%3A10">Ephesians 6:10</a>), and <strong class="prayer-key">I choose</strong> to rejoice and be glad in this day which You have made (<a class="jc-inline" href="bible.html?ref=Psalm+118%3A24">Psalm 118:24</a>). In Jesus’ mighty name, Amen.</p>
-        <p class="jc-footnote"><strong>Author’s note:</strong> Mercies are new every morning · Cause me to hear Your lovingkindness · Your word is a lamp to my feet · This is the day the Lord has made.</p>
+        <div class="jc-footnote"><strong>Author’s note:</strong><ul><li>Mercies are new every morning</li><li>Cause me to hear Your lovingkindness</li><li>Your word is a lamp to my feet</li><li>This is the day the Lord has made</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 17 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 17 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next">Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-
     <section class="pg" data-page="18">
       <div class="jc-section">
         <h2><svg class="jc-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 L5 7 L9 12 L12 4 L15 12 L19 7 L22 17 Z" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round"/></svg>17 Evening Prayer</h2>
         <p>Heavenly Father, <strong class="prayer-key">I come before You</strong> as this day comes to a close in the name of Jesus, and I thank You for Your faithfulness through it all (<a class="jc-inline" href="bible.html?ref=Psalm+92%3A2">Psalm 92:2</a>). <strong class="prayer-key">I declare</strong> that in peace I will both lie down and sleep, for You alone make me dwell in safety (<a class="jc-inline" href="bible.html?ref=Psalm+4%3A8">Psalm 4:8</a>). <strong class="prayer-key">I take my stand</strong> on <a class="jc-inline" href="bible.html?ref=Psalm+121%3A3-4">Psalm 121:3–4</a>—You will not slumber nor sleep, but You keep me through the night. <strong class="prayer-key">I declare</strong> that You give Your beloved sleep (<a class="jc-inline" href="bible.html?ref=Psalm+127%3A2">Psalm 127:2</a>), and <strong class="prayer-key">I receive</strong> Your peace that passes all understanding (<a class="jc-inline" href="bible.html?ref=Philippians+4%3A7">Philippians 4:7</a>). <strong class="prayer-key">I lay down</strong> every worry, every fear, every thought of tomorrow, casting all my care upon You, for You care for me (<a class="jc-inline" href="bible.html?ref=1+Peter+5%3A7">1 Peter 5:7</a>). <strong class="prayer-key">I command</strong> every disturbing spirit and every sleeplessness to depart in Jesus’ name, and <strong class="prayer-key">I declare</strong> that I will sleep and rise again because You sustain me (<a class="jc-inline" href="bible.html?ref=Psalm+3%3A5">Psalm 3:5</a>). <strong class="prayer-key">I commit</strong> this night to You, and <strong class="prayer-key">I rest</strong> under the shadow of Your wings (<a class="jc-inline" href="bible.html?ref=Psalm+91%3A1-2">Psalm 91:1–2</a>). In Jesus’ mighty name, Amen.</p>
-        <p class="jc-footnote"><strong>Author’s note:</strong> In peace I will lie down and sleep · The Lord gives His beloved sleep · Casting all my care upon Him · I rest under the shadow of His wings.</p>
+        <div class="jc-footnote"><strong>Author’s note:</strong><ul><li>In peace I will lie down and sleep</li><li>The Lord gives His beloved sleep</li><li>Casting all my care upon Him</li><li>I rest under the shadow of His wings</li></ul></div>
       </div>
-      <div class="pg-nav">
-        <button class="pg-prev">← Previous</button>
-        <span class="pg-num">Page 18 of 18</span>
-        <select class="pg-jump" title="Jump to page"></select>
-        <button class="pg-next">Next →</button>
-      </div>
+      <div class="pg-nav"><button class="pg-prev">← Previous</button><span class="pg-num">Page 18 of 18</span><select class="pg-jump" title="Jump to page"></select><button class="pg-next" disabled>Next →</button></div>
       <div class="jc-colophon">Pastor John Ndolo · Heavenly Wonders Ministry · <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> · <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a> · biblestudyprograme@gmail.com · WhatsApp +254112168732</div>
       <div class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers</div>
     </section>
-</main>
-  <a class="jc-return" href="index.html#scripture-library" style="display:inline-block;margin-top:26px;color:var(--purple);text-decoration:none;font-size:.9rem;">← Back to Publications Library</a>
+  </main>
+  <!-- BSH-RETURN-LIB-START -->
+  <div class="return-lib"><a href="index.html#scripture-library">← Back to Publications Library</a></div>
+  <!-- BSH-RETURN-LIB-END -->
+  <footer class="jc-footer">© 2026 Safari Softwares — Bible Study Helper — Prayers<br>This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a></footer>
 </div>
 <script>
-(function(){var root=document.documentElement;document.getElementById('darkToggle').onclick=function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('bsh_theme',t);}catch(e){}};var fs=100;function setFs(){document.body.style.fontSize=fs+'%';}document.getElementById('fontDec').onclick=function(){fs=Math.max(85,fs-5);setFs();};document.getElementById('fontInc').onclick=function(){fs=Math.min(130,fs+5);setFs();};})();
+(function () {
+  var root = document.documentElement;
+  var darkBtn = document.getElementById('darkToggle');
+  if (darkBtn) darkBtn.addEventListener('click', function () {
+    root.classList.toggle('dark-mode');
+    try { localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light'); } catch (e) {}
+  });
+  var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
+  function applySize() { root.style.fontSize = size + '%'; try { localStorage.setItem('bsh_fontsize', String(size)); } catch (e) {} }
+  applySize();
+  var inc = document.getElementById('fontInc'), dec = document.getElementById('fontDec');
+  if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
+  if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
+})();
 </script>
 <script>
 (function(){
-  var pages=Array.prototype.slice.call(document.querySelectorAll('.pg'));
-  var total=pages.length;
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.pg'));
+  var total = pages.length;
   function show(n){
-    pages.forEach(function(p,i){p.classList.toggle('on', i===n-1);});
-    window.scrollTo(0,0);
-    try{history.replaceState(null,'','#p'+n);}catch(e){}
-    var sj=pages[n-1] && pages[n-1].querySelector('.pg-jump'); if(sj) sj.value=String(n);
+    pages.forEach(function(p,i){ p.classList.toggle('on', i === n - 1); });
+    window.scrollTo(0, 0);
+    try { history.replaceState(null, '', '#p' + n); } catch(e) {}
+    var sj = pages[n-1] && pages[n-1].querySelector('.pg-jump'); if (sj) sj.value = String(n);
   }
   document.querySelectorAll('.pg-jump').forEach(function(sj){
-    for(var z=1; z<=total; z++){ var o2=document.createElement('option'); o2.value=z; o2.textContent='Page '+z; sj.appendChild(o2); }
-    sj.addEventListener('change', function(){ var v=parseInt(this.value,10); if(v>=1 && v<=total) show(v); });
+    for (var z = 1; z <= total; z++) { var o = document.createElement('option'); o.value = z; o.textContent = 'Page ' + z; sj.appendChild(o); }
+    sj.addEventListener('change', function(){ var v = parseInt(this.value, 10); if (v >= 1 && v <= total) show(v); });
   });
-  document.addEventListener('click',function(e){
-    var t=e.target;
-    if(t.classList.contains('pg-next')){ var cur=pages.findIndex(function(p){return p.classList.contains('on');}); show(Math.min(total,cur+2)); }
-    if(t.classList.contains('pg-prev')){ var cur2=pages.findIndex(function(p){return p.classList.contains('on');}); show(Math.max(1,cur2)); }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t.classList.contains('pg-next')) { var cur = pages.findIndex(function(p){ return p.classList.contains('on'); }); show(Math.min(total, cur + 2)); }
+    if (t.classList.contains('pg-prev')) { var cur2 = pages.findIndex(function(p){ return p.classList.contains('on'); }); show(Math.max(1, cur2)); }
   });
-  var h=(location.hash||'').match(/^#p(\d+)$/);
-  if(h){ show(Math.min(total, Math.max(1, parseInt(h[1],10)))); }
+  var h = (location.hash || '').match(/^#p(\d+)$/);
+  if (h) show(Math.min(total, Math.max(1, parseInt(h[1], 10))));
 })();
 </script>
 <script>
 (function(){
   var input = document.getElementById('jcSearch');
   var count = document.getElementById('jcSearchCount');
-  var clearBtn = document.getElementById('jcClear');
   if (!input) return;
-
   var pages = Array.prototype.slice.call(document.querySelectorAll('.pg'));
-  var savedDisplay = [];
-  pages.forEach(function(p){ savedDisplay.push(p.style.display); });
-
   function clearMarks(root){
-    root.querySelectorAll('mark.jc-hit').forEach(function(m){
+    root.querySelectorAll('mark.am-hit').forEach(function(m){
       var t = document.createTextNode(m.textContent);
       m.parentNode.replaceChild(t, m);
     });
@@ -519,162 +332,98 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     var re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var nodes = [], n;
-    while ((n = walker.nextNode())) {
-      if (n.nodeValue && n.nodeValue.trim() && re.test(n.nodeValue)) nodes.push(n);
-    }
+    while ((n = walker.nextNode())) { if (n.nodeValue && n.nodeValue.trim() && re.test(n.nodeValue)) nodes.push(n); }
     nodes.forEach(function(node){
-      var frag = document.createDocumentFragment();
-      var text = node.nodeValue, last = 0, m;
+      var frag = document.createDocumentFragment(), text = node.nodeValue, last = 0, m;
       re.lastIndex = 0;
       while ((m = re.exec(text)) !== null) {
         if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
-        var mark = document.createElement('mark');
-        mark.className = 'jc-hit';
-        mark.textContent = m[0];
-        frag.appendChild(mark);
-        last = m.index + m[0].length;
+        var mark = document.createElement('mark'); mark.className = 'am-hit'; mark.textContent = m[0];
+        frag.appendChild(mark); last = m.index + m[0].length;
       }
       if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
       node.parentNode.replaceChild(frag, node);
     });
     return nodes.length;
   }
-
   function doSearch(){
     var q = input.value.trim();
     clearMarks(document.body);
     if (!q) {
-      pages.forEach(function(p,i){ p.classList.toggle('on', i === 0); p.style.display = savedDisplay[i] || ''; });
+      pages.forEach(function(p,i){ p.classList.toggle('on', i === 0); p.style.display = ''; });
       count.textContent = '';
       return;
     }
-    var hits = 0;
     var matched = [];
-    pages.forEach(function(p,i){
-      if (p.textContent.toLowerCase().indexOf(q.toLowerCase()) !== -1) { matched.push(i); }
-    });
+    pages.forEach(function(p,i){ if (p.textContent.toLowerCase().indexOf(q.toLowerCase()) !== -1) matched.push(i); });
     pages.forEach(function(p,i){
       var inMatch = matched.indexOf(i) !== -1;
       p.style.display = inMatch ? 'block' : 'none';
       p.classList.toggle('on', inMatch);
     });
-    hits = markMatches(document.body, q);
-    count.textContent = q ? (matched.length + ' page' + (matched.length === 1 ? '' : 's') + ', ' + hits + ' hit' + (hits === 1 ? '' : 's')) : '';
+    markMatches(document.body, q);
+    count.textContent = q ? (matched.length + ' match' + (matched.length === 1 ? '' : 'es')) : '';
   }
-
   input.addEventListener('input', doSearch);
-  if (clearBtn) clearBtn.addEventListener('click', function(){ input.value = ''; doSearch(); input.focus(); });
 })();
 </script>
 <script>
 (function(){
   if (!window.speechSynthesis) return;
-  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
-  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, repeatOn=false;
-  function currentPage(){ var p=document.querySelector('.pg.on'); if(!p) p=document.querySelector('.pg'); return p; }
-  function pageText(){ var p=currentPage(); if(!p) return ''; var c=p.cloneNode(true); c.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2,ul.am-points').forEach(function(el){ el.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
-  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
-  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
-  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); plainUnwrap(); wlRel(); }
+  var readBtn = document.getElementById('jcRead'), pauseBtn = document.getElementById('jcPause'), stopBtn = document.getElementById('jcStop'), vsel = document.getElementById('jcVoice');
+  var isPaused = false, voiceList = [], queue = [], qi = 0, repeatOn = false;
+  function currentPage(){ var p = document.querySelector('.pg.on'); if (!p) p = document.querySelector('.pg'); return p; }
+  function pageText(){ var p = currentPage(); if (!p) return ''; var c = p.cloneNode(true); c.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2').forEach(function(el){ el.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
+  function setReading(on){ readBtn.style.display = on ? 'none' : ''; stopBtn.style.display = on ? '' : 'none'; pauseBtn.style.display = on ? '' : 'none'; }
+  function resetPause(){ isPaused = false; pauseBtn.textContent = '⏸ Pause'; }
+  function stopReading(){ try { window.speechSynthesis.cancel(); } catch (e) {} queue = []; qi = 0; setReading(false); resetPause(); }
   function makeUtter(chunk){
-    var u=new SpeechSynthesisUtterance(chunk);
-    u.volume=1;
-    if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[];
-    var vn=(vsel && vsel.value!=='') ? voiceList[vsel.value] : null;
-    if (vn && vn.name) u.voice=vn;
-    else { var sn=localStorage.getItem('bsh_voice_name'); if(sn){ for(var z=0;z<voiceList.length;z++){ if(voiceList[z].name===sn){ u.voice=voiceList[z]; break; } } } }
-    u.rate=1; u.pitch=1; return u;
-  }
-  var _wEls=[], _wBase=0, _wGotB=false, _wFallback=null;
-  function plainWrap(){
-    plainUnwrap();
-    var p=document.querySelector('.pg.on'); if(!p) p=document.querySelector('.pg'); if(!p) return;
-    var walk=document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null, false);
-    var nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
-    nodes.forEach(function(node){
-      var t=node.nodeValue; if(!t || !/\S/.test(t)) return;
-      var par=node.parentNode; if(!par || par.closest('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2')) return;
-      var frag=document.createDocumentFragment();
-      t.split(/(\s+)/).forEach(function(part){
-        if(!part) return;
-        if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
-        var s=document.createElement('span'); s.className='bsh-w'; s.textContent=part; frag.appendChild(s); _wEls.push(s);
-      });
-      par.replaceChild(frag, node);
-    });
-  }
-  function plainUnwrap(){
-    if(_wFallback){ clearInterval(_wFallback); _wFallback=null; }
-    document.querySelectorAll('.bsh-w').forEach(function(s){ var tx=document.createTextNode(s.textContent); s.parentNode.replaceChild(tx,s); });
-    _wEls=[]; _wBase=0;
-  }
-  function scrollToWord(globalIdx){
-    if(!_wEls.length) return;
-    var el=_wEls[Math.max(0,Math.min(_wEls.length-1,globalIdx))];
-    if(!el) return;
-    var r=el.getBoundingClientRect();
-    var vh=window.innerHeight||document.documentElement.clientHeight;
-    if(r.top<70 || r.bottom>vh-70) el.scrollIntoView({block:'center',behavior:'smooth'});
-  }
-  function startFallbackScroll(){
-    if(_wFallback){ clearInterval(_wFallback); _wFallback=null; }
-    _wFallback=setInterval(function(){ window.scrollBy(0, Math.round((window.innerHeight||600)*0.25)); }, 9000);
+    var u = new SpeechSynthesisUtterance(chunk); u.volume = 1;
+    if (!voiceList.length) voiceList = window.speechSynthesis.getVoices() || [];
+    if (vsel && vsel.selectedIndex >= 0 && voiceList[vsel.value]) u.voice = voiceList[vsel.value];
+    u.rate = 1; u.pitch = 1; return u;
   }
   function nextChunk(){
     if (qi >= queue.length) {
-      if (repeatOn) { qi=0; nextChunk(); return; }
-      var nx=Array.prototype.slice.call(document.querySelectorAll('.pg-next')).filter(function(b){return b.offsetParent!==null;})[0];
-      if (nx && !nx.disabled) {
-        nx.click();
-        setTimeout(function(){ var t=pageText(); if(t){ try{ window.speechSynthesis.cancel(); }catch(e){} speak(t); } }, 500);
-        return;
-      }
-      setReading(false); resetPause(); plainUnwrap(); wlRel(); return;
+      if (repeatOn) { qi = 0; nextChunk(); return; }
+      var nx = Array.prototype.slice.call(document.querySelectorAll('.pg-next')).filter(function(b){ return b.offsetParent !== null && !b.disabled; })[0];
+      if (nx) { nx.click(); setTimeout(function(){ var t = pageText(); if (t) { try { window.speechSynthesis.cancel(); } catch (e) {} speak(t); } }, 500); return; }
+      setReading(false); resetPause(); return;
     }
-    var u=makeUtter(queue[qi]);
-    var chunk=queue[qi];
-    var base=0; for(var k=0;k<qi;k++){ base += queue[k].split(/\s+/).filter(Boolean).length; }
-    _wGotB=false;
-    u.onboundary=function(ev){ if(ev && ev.name==='word'){ _wGotB=true; var before=chunk.slice(0, ev.charIndex).split(/\s+/).filter(Boolean).length; scrollToWord(base+before); } };
-    u.onend=function(){ qi++; nextChunk(); };
-    u.onerror=function(){ qi++; nextChunk(); };
+    var u = makeUtter(queue[qi]);
+    u.onend = function(){ qi++; nextChunk(); };
+    u.onerror = function(){ qi++; nextChunk(); };
     window.speechSynthesis.speak(u);
-    setTimeout(function(){ if(!_wGotB) startFallbackScroll(); }, 400);
   }
-  var _wl=null;
-  function wlReq(){ try{ if(navigator.wakeLock && !_wl){ navigator.wakeLock.request('screen').then(function(s){ _wl=s; s.addEventListener('release',function(){ _wl=null; }); }).catch(function(){}); } }catch(e){} }
-  function wlRel(){ try{ if(_wl){ _wl.release(); _wl=null; } }catch(e){} }
-  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible' && window.speechSynthesis && window.speechSynthesis.speaking) wlReq(); });
   function speak(text){
-    if(!text) return; lastText=text; resetPause();
-    try{ window.speechSynthesis.cancel(); }catch(e){}
-    wlReq();
-    plainWrap();
-    queue=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
-    var chunks=[], cur='';
-    queue.forEach(function(s){ if((cur+s).length>220){ if(cur) chunks.push(cur); cur=s; } else cur+=s; });
-    if(cur) chunks.push(cur);
-    queue=chunks; qi=0; setReading(true); nextChunk();
+    if (!text) return;
+    resetPause();
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+    var chunks = [], cur = '';
+    queue.forEach(function(s){ if ((cur + s).length > 220) { if (cur) chunks.push(cur); cur = s; } else cur += s; });
+    if (cur) chunks.push(cur);
+    queue = chunks; qi = 0; setReading(true); nextChunk();
   }
-  readBtn.addEventListener('click', function(){ var t=pageText(); if(!t) return; stopReading(); speak(t); });
+  readBtn.addEventListener('click', function(){ var t = pageText(); if (!t) return; stopReading(); speak(t); });
   stopBtn.addEventListener('click', stopReading);
   pauseBtn.addEventListener('click', function(){
-    if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
-    if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
-    else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; }
+    if (!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
+    if (isPaused) { window.speechSynthesis.resume(); isPaused = false; pauseBtn.textContent = '⏸ Pause'; }
+    else { window.speechSynthesis.pause(); isPaused = true; pauseBtn.textContent = '▶ Resume'; }
   });
   function loadVoices(){
-    voiceList=window.speechSynthesis.getVoices()||[];
-    if(!vsel) return;
-    vsel.innerHTML='';
-    voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); });
-    var savedName=localStorage.getItem('bsh_voice_name');
-    if(savedName){ for(var q=0;q<voiceList.length;q++){ if(voiceList[q].name===savedName){ vsel.value=String(q); break; } } }
+    voiceList = window.speechSynthesis.getVoices() || [];
+    if (!vsel) return;
+    vsel.innerHTML = '';
+    voiceList.forEach(function(v,i){ var o = document.createElement('option'); o.value = i; o.textContent = v.name + ' (' + v.lang + ')'; vsel.appendChild(o); });
+    var saved = localStorage.getItem('bsh_voice');
+    if (saved && voiceList[saved]) vsel.value = saved;
   }
-  var repBtn=document.getElementById('jcRepeat');
-  if(repBtn) repBtn.addEventListener('click', function(){ repeatOn=!repeatOn; repBtn.textContent='↻ Repeat: '+(repeatOn?'on':'off'); });
-  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
-  if(vsel) vsel.addEventListener('change', function(){ try{ var vv=voiceList[vsel.value]; localStorage.setItem('bsh_voice', vsel.value); localStorage.setItem('bsh_voice_name', vv?vv.name:''); }catch(e){} });
+  var repBtn = document.getElementById('jcRepeat');
+  if (repBtn) repBtn.addEventListener('click', function(){ repeatOn = !repeatOn; repBtn.textContent = '↻ Repeat: ' + (repeatOn ? 'on' : 'off'); });
+  loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; setTimeout(loadVoices, 500);
+  if (vsel) vsel.addEventListener('change', function(){ try { localStorage.setItem('bsh_voice', vsel.value); } catch (e) {} });
 })();
 </script>
 <script src="music.js" defer></script>
