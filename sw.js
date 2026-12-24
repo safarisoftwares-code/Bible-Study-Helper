@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bsh-v49';
+const CACHE_NAME = 'bsh-v50';
 const PRECACHE = [
   './index.html',
   './bible.html',
