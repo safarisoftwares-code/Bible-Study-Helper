@@ -577,7 +577,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
   function pageText(){ var p=currentPage(); if(!p) return ''; var c=p.cloneNode(true); c.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2,ul.am-points').forEach(function(el){ el.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
   function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
   function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
-  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); plainUnwrap(); }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); plainUnwrap(); wlRel(); }
   function makeUtter(chunk){
     var u=new SpeechSynthesisUtterance(chunk);
     u.volume=1;
@@ -631,7 +631,7 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
         setTimeout(function(){ var t=pageText(); if(t){ try{ window.speechSynthesis.cancel(); }catch(e){} speak(t); } }, 500);
         return;
       }
-      setReading(false); resetPause(); plainUnwrap(); return;
+      setReading(false); resetPause(); plainUnwrap(); wlRel(); return;
     }
     var u=makeUtter(queue[qi]);
     var chunk=queue[qi];
@@ -643,9 +643,14 @@ html[data-theme="dark"] .jc-hit{color:#0d1024;}
     window.speechSynthesis.speak(u);
     setTimeout(function(){ if(!_wGotB) startFallbackScroll(); }, 400);
   }
+  var _wl=null;
+  function wlReq(){ try{ if(navigator.wakeLock && !_wl){ navigator.wakeLock.request('screen').then(function(s){ _wl=s; s.addEventListener('release',function(){ _wl=null; }); }).catch(function(){}); } }catch(e){} }
+  function wlRel(){ try{ if(_wl){ _wl.release(); _wl=null; } }catch(e){} }
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible' && window.speechSynthesis && window.speechSynthesis.speaking) wlReq(); });
   function speak(text){
     if(!text) return; lastText=text; resetPause();
     try{ window.speechSynthesis.cancel(); }catch(e){}
+    wlReq();
     plainWrap();
     queue=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
     var chunks=[], cur='';
