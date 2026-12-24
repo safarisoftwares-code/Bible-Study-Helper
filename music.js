@@ -21,7 +21,7 @@
     var lab=document.createElement('span'); lab.textContent=state.vol+'%';
     vol.appendChild(rng); vol.appendChild(lab);
     wrap.appendChild(btn); wrap.appendChild(vol);
-    var tb=document.querySelector('.jc-top,.header-btns');
+    var tb=document.querySelector('.header-actions,.jc-top,.header-btns');
     if(tb){ btn.style.width='auto'; btn.style.height='32px'; btn.style.borderRadius='12px'; btn.style.padding='0 12px'; btn.style.fontSize='.9rem'; tb.insertBefore(btn, tb.firstChild); wrap.appendChild(vol); wrap.style.position='static'; wrap.style.margin='4px 0'; var pr=tb.parentNode; if(pr){ pr.insertBefore(wrap, tb.nextSibling); } else { document.body.appendChild(wrap); } }
     else { wrap.style.position='fixed'; wrap.style.top='12px'; wrap.style.left='12px'; wrap.style.zIndex='80'; document.body.appendChild(wrap); }
     state.ui=btn; state.slider=rng; state.volBox=vol; state.volLab=lab;
