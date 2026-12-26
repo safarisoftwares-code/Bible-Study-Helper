@@ -146,7 +146,7 @@ mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-r
     <p class="am-msg">Job was a righteous man, blameless and upright, one who feared God and turned away from evil (Job 1:1)&mdash;and that is exactly why the book of Job exists: to show that faithfulness is not always rewarded with comfort in this life, and that suffering is not always a sign of sin. In a single day he lost his oxen, his sheep, his camels, his servants, and all ten of his children (Job 1:13-19). He tore his robe and shaved his head and fell to the ground and worshiped, saying that the Lord gave and the Lord has taken away; blessed be the name of the Lord (Job 1:21). He was covered with sores, his wife told him to curse God and die (Job 2:9), and his friends spent chapters accusing him of hidden sin. He argued with God, complained to God, and refused to let go of God. And when God finally answered him out of the whirlwind, he said that he had heard of God by the hearing of the ear, but now his eye saw him (Job 42:5). He was faithful through trial, and his faithfulness was not a formula for getting his life back&mdash;it was worship in the middle of the ruins.</p>
     <div class="am-card">
       <ul class="chips">
-        <li><a href="bible.html?ref=Job%201:1" target="_blank" rel="noopener">Job 1:1-2:13</a><span class="chip-note">Supporting references: Job 1:21; Job 42:1-6</span></li>
+        <li><a href="bible.html?ref=Job%201:1" target="_blank" rel="noopener">Job 1:1–2:13</a><span class="chip-note">Supporting references: Job 1:21; Job 42:1-6</span></li>
       </ul>
       <div class="am-note"><h3>Application</h3><p>Worship God in the ruins&mdash;faithfulness is not a formula, it is a trust.</p></div>
     </div>
@@ -329,7 +329,11 @@ mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-r
     c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
     return c.textContent.replace(/\s+/g,' ').trim();
   }
-  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function makeUtter(chunk){
+  chunk = chunk
+    .replace(/(\d+):(\d+)–(\d+):(\d+)/g, function(m,c1,v1,c2,v2){return c1===c2?c1+' verse '+v1+' to '+v2:c1+' verse '+v1+' to '+c2+' verse '+v2;})
+    .replace(/(\d):(\d+)–(\d+)/g, '$1 verse $2 to $3')
+    .replace(/(\d):(\d+)/g, '$1 verse $2'); var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
   function highlightAndScroll(chunkText){
     try{
       document.querySelectorAll('mark.jc-read').forEach(function(mk){

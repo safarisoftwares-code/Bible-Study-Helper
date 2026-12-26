@@ -648,7 +648,10 @@ mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-r
     c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
     return c.textContent.replace(/\s+/g,' ').trim();
   }
-  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function makeUtter(chunk){
+  chunk = chunk
+    .replace(/(\d):(\d+)–(\d+)/g, '$1 verse $2 to $3')
+    .replace(/(\d):(\d+)/g, '$1 verse $2'); var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
   function highlightAndScroll(chunkText){
     try{
       document.querySelectorAll('mark.jc-read').forEach(function(mk){
