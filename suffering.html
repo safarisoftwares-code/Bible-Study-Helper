@@ -1,259 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suffering, Grief &amp; Loss &mdash; Bible Study Helper</title>
+<title>Suffering, Grief &amp; Loss — Bible Study Helper</title>
 <style>
-  :root { --bg:#f7f4ef; --card:#ffffff; --text:#2c2c2c; --btn-bg:#f0ece4; --btn-text:#3a3a3a; --border:#d8d1c4; --highlight:#6b4a2f; --highlight-light:#f0e6d8; --shadow:0 4px 14px rgba(0,0,0,.08); }
-  .dark-mode { --bg:#1a1a1a; --card:#242424; --text:#e8e8e8; --btn-bg:#2e2e2e; --btn-text:#d0d0d0; --border:#3a3a3a; --highlight:#d4a574; --highlight-light:#3a2e22; --shadow:0 4px 14px rgba(0,0,0,.4); }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.65; transition: background .2s, color .2s; }
-  .container { max-width: 920px; margin: 0 auto; padding: 0 18px 60px; }
-  header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:18px 0 14px; border-bottom:1px solid var(--border); margin-bottom:22px; }
-  header h1 { margin:0; font-size:1.15rem; font-weight:700; color:var(--highlight); }
-  .bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
-  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
-  .header-btns { display:flex; gap:6px; flex-wrap:wrap; }
-  .header-btns button { background:var(--btn-bg); color:var(--btn-text); border:1px solid var(--border); border-radius:8px; padding:6px 11px; cursor:pointer; font-size:.9rem; font-family:inherit; }
-  .header-btns button:hover { background:var(--highlight); color:#fff; }
-  .sf-disclaimer { background:var(--highlight-light); border-left:4px solid var(--highlight); border-radius:10px; padding:16px 20px; margin-bottom:22px; font-size:.95rem; }
-  .sf-disclaimer strong { color:var(--highlight); display:block; margin-bottom:6px; font-size:1rem; }
-  .sf-scope { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 24px; margin-bottom:30px; box-shadow:var(--shadow); }
-  .sf-scope h2 { margin:0 0 12px; font-size:1.1rem; color:var(--highlight); text-transform:uppercase; letter-spacing:.04em; }
-  .sf-scope p { margin:0; font-size:.93rem; }
-  h2.section-h { margin:36px 0 14px; font-size:1.2rem; color:var(--highlight); border-bottom:2px solid var(--highlight-light); padding-bottom:6px; }
-  h3.group-h { margin:30px 0 12px; font-size:1.02rem; color:var(--text); text-transform:uppercase; letter-spacing:.05em; border-left:4px solid var(--highlight); padding-left:10px; }
-  .sf-entry { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:12px; box-shadow:var(--shadow); }
-  .sf-entry .sf-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
-  .sf-entry .sf-name { font-weight:700; font-size:1.04rem; color:var(--highlight); }
-  .sf-entry .sf-ref { display:inline-block; background:var(--highlight-light); color:var(--highlight); padding:2px 10px; border-radius:12px; font-size:.78rem; font-weight:600; text-decoration:none; border:1px solid var(--highlight-light); }
-  .sf-entry .sf-ref:hover { background:var(--highlight); color:#fff; border-color:var(--highlight); }
-  .sf-entry .sf-body { font-size:.94rem; line-height:1.7; }
-  .sf-entry .sf-body p { margin:0 0 8px; }
-  .sf-entry .sf-app { margin-top:10px; padding:10px 14px; background:var(--highlight-light); border-left:3px solid var(--highlight); border-radius:6px; font-size:.9rem; font-style:italic; }
-  .sf-entry .sf-app strong { font-style:normal; color:var(--highlight); }
-  .sf-entry .sf-sup { margin-top:10px; font-size:.8rem; opacity:.75; font-style:italic; }
-  footer { margin-top:50px; padding-top:20px; border-top:1px solid var(--border); text-align:center; font-size:.85rem; color:var(--text); opacity:.75; }
-  footer a { color:var(--highlight); }
-@media print {
-  :root, html.dark-mode {
-    --bg: #fff !important;
-    --surface: #fff !important;
-    --card: #fff !important;
-    --card-bg: #fff !important;
-    --text: #000 !important;
-    --muted: #444 !important;
-    --border: #ccc !important;
-    --highlight: #000 !important;
-    --highlight-light: #fff !important;
-    --sky: #333 !important;
-    --sky-light: #fff !important;
-    --btn-bg: #fff !important;
-    --btn-text: #000 !important;
-    --shadow: none !important;
-  }
-  html, body { background: #fff !important; color: #000 !important; }
-  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
-  .am-card, .am-hero .img, .verse-img, .chips a {
-    background: #fff !important;
-    border-color: #ccc !important;
-    color: #000 !important;
-    box-shadow: none !important;
-  }
-  a { color: #000 !important; text-decoration: none !important; }
-  a[href]::after { content: "" !important; }
-  body { font-size: 11.5pt; line-height: 1.45; }
-  @page { size: A4; margin: 18mm 16mm; }
-  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
-  .am-msg-closer::before { display: none !important; }
-}
+:root{--bg:#f6f1e6;--surface:#ffffff;--highlight:#8a6a2f;--highlight-light:#f3e3bf;--sky:#2e4a6b;--sky-light:#c9d6e8;--border:#d8cdb8;--text:#3a3630;--muted:#7a7266}
+.dark-mode{--bg:#15171c;--surface:#1e2128;--highlight:#d9b56a;--highlight-light:#2a2620;--sky:#8fb0d4;--sky-light:#2a3442;--border:#3a3740;--text:#e8e3d6;--muted:#a59f92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:1.02rem}
+.wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.am-head{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--highlight);margin-bottom:1rem}
+header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
+header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
+header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
+.am-byline{font-size:.95rem;color:var(--text);margin:.5rem 0 0;line-height:1.5}
+.am-byline span{font-size:.82rem;color:var(--muted)}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
+.header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
+.header-btns a:hover{background:var(--highlight-light)}
+.header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
+.header-btns button:hover{background:var(--highlight);color:#fff}
+.am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
+.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:180px}
+.am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
+.am-search-count{position:absolute;top:100%;right:0;margin-top:.25rem;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);white-space:nowrap}
+mark.am-hit{background:#e8b84b;color:#0b1a33;padding:0 .18em;border-radius:3px;font-weight:600}
+p{margin:0 0 1.15rem}
+.sf-group-h{font-size:1.15rem;color:var(--highlight);letter-spacing:.04em;text-transform:uppercase;margin:3rem 0 1.5rem;padding-bottom:.5rem;border-bottom:2px solid var(--highlight-light)}
+section.am-block{margin:0 0 3.5rem}
+.am-sec-head{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.am-num{font-family:system-ui,sans-serif;font-size:2.2rem;font-weight:200;color:var(--sky);line-height:1}
+.am-sec-head h2{font-size:1.3rem;margin:0;color:var(--text);font-weight:600}
+.am-sec-head .ico{width:22px;height:22px;color:var(--highlight);flex:none;align-self:center}
+.am-card{display:flow-root;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;margin:0 0 1.2rem}
+.chips{display:block;margin:.4rem 0 0;padding:0;list-style:none}
+.chips li{margin:0 0 1.1rem;padding:0}
+.chips a{font-family:system-ui,sans-serif;font-size:.8rem;text-decoration:none;color:var(--highlight);background:var(--highlight-light);border:1px solid var(--border);border-radius:999px;padding:.32rem .8rem;display:inline-block}
+.chips a:hover{filter:brightness(.96)}
+.chip-note{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.2rem}
+.am-msg{max-width:820px;margin:0 auto 1.1rem;line-height:1.75;color:var(--text);opacity:.95}
+.am-note{border:1px solid var(--highlight);background:var(--surface);border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 0}
+.am-note h3{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--highlight);font-family:system-ui,sans-serif}
+.am-quote{background:var(--highlight-light);border-left:4px solid var(--highlight);padding:1.6rem 1.6rem 1.4rem;border-radius:0 16px 16px 0;margin:0 0 2rem;position:relative}
+.am-quote:before{content:"\201C";font-size:4.5rem;line-height:1;color:var(--highlight);opacity:.35;position:absolute;top:.2rem;left:1rem;font-family:Georgia,serif}
+.am-quote p{margin:0;font-size:1.08rem;padding-left:2.4rem}
+.colophon{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.9}
+.colophon a{color:var(--highlight);text-decoration:none}
+.return-lib{display:block;text-align:center;margin:2.5rem 0 1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.return-lib a{color:var(--highlight);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;background:var(--surface)}
+footer{text-align:center;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.8}
+footer a{color:var(--highlight);text-decoration:none}
+@media print{:root,html.dark-mode{--bg:#fff!important;--surface:#fff!important;--text:#000!important;--muted:#444!important;--border:#ccc!important;--highlight:#000!important;--highlight-light:#fff!important;--sky:#333!important}html,body{background:#fff!important;color:#000!important}.header-btns,.jc-tts,footer a{display:none!important}.am-card,.chips a{background:#fff!important;border-color:#ccc!important;color:#000!important;box-shadow:none!important}a{color:#000!important;text-decoration:none!important}a[href]::after{content:""!important}body{font-size:11.5pt;line-height:1.45}@page{size:A4;margin:18mm 16mm}h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}.am-card,li,blockquote,figure{break-inside:avoid;page-break-inside:avoid}}
+.jc-tts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent}
+.jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight)}
+.jc-tts::-webkit-scrollbar{height:6px}
+.jc-tts::-webkit-scrollbar-track{background:transparent}
+.jc-tts::-webkit-scrollbar-thumb{background:var(--highlight);border-radius:3px}
+.jc-tts::-webkit-scrollbar-thumb:hover{background:var(--sky)}
+mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-radius:3px;transition:background .3s ease}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-  <h1>&#128330; Suffering, Grief &amp; Loss</h1>
-  <div class="header-btns">
-    <button id="darkToggle" type="button" title="Toggle dark mode">&#127769;</button>
-    <button id="fontDec" type="button" title="Smaller text">A&minus;</button>
-    <button id="fontInc" type="button" title="Larger text">A+</button>
-    <a href="index.html"><button type="button">&larr; Back</button></a>
-  </div>
-</header>
-<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
-<div class="sf-disclaimer">
-  <strong>&#128330; This is a study book, not the Bible.</strong>
-  This is a study aid, not the Bible. It is meant to help you notice patterns, ask better questions, and open the actual Scriptures for yourself. Every summary here is a signpost, not a substitute&mdash;read the verses, sit with them, and let the text speak in its own voice. Where my words fall short, the Word does not.
-  <br><a href="bible.html">&rarr; Open the Bible</a>
-</div>
-<section class="sf-scope">
-  <h2>A Note Before You Begin</h2>
-  <p>This page is a biblical study on suffering, grief, and loss. It does not pretend that pain is simple or that every question has an easy answer. It walks through what Scripture actually says: that suffering is real, that God is present in it, that lament is holy, that grief has a shape, and that the gospel speaks into every kind of loss. Read slowly. Sit with the verses. Bring your own pain to this page, and let the Word meet you there.</p>
-</section>
-<!-- BSH-SUFFERING-START -->
-<h2 class="section-h">Suffering, Grief &amp; Loss &mdash; A Biblical Study</h2>
-<h3 class="group-h">1. The Reality of Suffering</h3>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Suffering Is Real and Expected</span><a class="sf-ref" href="bible.html?ref=John%2016:33" target="_blank" rel="noopener">John 16:33 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Jesus does not promise His followers an easy life. He promises them Himself. On the night before His death, He says, I have said these things to you, that in me you may have peace. In the world you will have tribulation. But take heart; I have overcome the world (John 16:33). Notice: you will have tribulation. Not you might. Not if things go wrong. You will. Paul tells Timothy, all who desire to live a godly life in Christ Jesus will be persecuted (2 Timothy 3:12). Peter tells the church not to be surprised at the fiery trial when it comes upon you to test you, as though something strange were happening to you (1 Peter 4:12). This is one of the most freeing truths in Scripture: suffering is not a sign that God has abandoned you or that your faith is weak. It is part of life in a fallen world, and Jesus has overcome the world.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Stop being surprised by suffering&mdash;expect it, and trust the One who has overcome the world.</div>
-  <div class="sf-sup">Supporting references: 2 Timothy 3:12; 1 Peter 4:12-13; Acts 14:22</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">The Fall and the Curse</span><a class="sf-ref" href="bible.html?ref=Genesis%203:14" target="_blank" rel="noopener">Genesis 3:14-19 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Suffering entered the world through sin. In Genesis 2:16-17, God warned Adam that eating from the tree of the knowledge of good and evil would lead to death. When Adam and Eve disobeyed, the curse fell. The ground was cursed, work became toil, and the woman's pain in childbirth was multiplied (Genesis 3:16-19). Paul explains the cosmic scope of this: For the creation was subjected to futility, not willingly, but because of him who subjected it, in hope that the creation itself will be set free from its bondage to corruption and obtain the freedom of the glory of the children of God. For we know that the whole creation has been groaning together in the pains of childbirth until now (Romans 8:20-22). All suffering traces back to the fall&mdash;both the original sin and the ongoing sin of a broken world. This means suffering is not what God intended; it is what sin produced. And it will not last forever.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Remember that suffering is a symptom of a broken world&mdash;it is temporary, and God has promised to end it.</div>
-  <div class="sf-sup">Supporting references: Romans 8:20-22; Genesis 2:16-17; Revelation 21:3-4</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">The Mystery of Suffering</span><a class="sf-ref" href="bible.html?ref=Romans%2011:33" target="_blank" rel="noopener">Romans 11:33-36 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Not all suffering is explained. Paul ends the book of Romans with a doxology: Oh, the depth of the riches and wisdom and knowledge of God! How unsearchable are his judgments and how inscrutable his ways! For who has known the mind of the Lord, or who has been his counselor? Or who has given a gift to him that he might be repaid? For from him and through him and to him are all things. To him be glory forever. Amen (Romans 11:33-36). God's ways are not our ways. Isaiah says, For my thoughts are not your thoughts, neither are your ways my ways, declares the LORD. For as the heavens are higher than the earth, so are my ways higher than your ways and my thoughts than your thoughts (Isaiah 55:8-9). Moses tells Israel, The secret things belong to the LORD our God, but the things that are revealed belong to us and to our children forever (Deuteronomy 29:29). Job wrestles with God for chapters, and when God finally speaks, Job repents in dust and ashes (Job 42:1-6). The mystery of suffering is not a puzzle we solve; it is a Person we trust. We do not always know why, but we always know Who.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> When you cannot understand why, choose to trust the One who knows&mdash;even when He does not explain.</div>
-  <div class="sf-sup">Supporting references: Isaiah 55:8-9; Job 42:1-6; Deuteronomy 29:29</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">God Is Near to the Brokenhearted</span><a class="sf-ref" href="bible.html?ref=Psalm%2034:18" target="_blank" rel="noopener">Psalm 34:18 &nearr;</a></div>
-  <div class="sf-body">
-    <p>The Psalmist writes, The LORD is near to the brokenhearted and saves the crushed in spirit (Psalm 34:18). This is one of the most tender verses in the Bible. God is not distant from pain; He is present in it. Psalm 147:3 says, He heals the brokenhearted and binds up their wounds. Isaiah says that God dwells in the high and holy place, and also with him who is of a contrite and lowly spirit, to revive the spirit of the lowly, and to revive the heart of the contrite (Isaiah 57:15). Jesus says, Blessed are those who mourn, for they shall be comforted (Matthew 5:4). Notice the paradox: God dwells in the highest and holiest place, but He is also near to the lowest and most broken place. He is not embarrassed by your tears. He is not frustrated by your questions. He is not distant from your pain. He is near. The God of the universe moves toward the brokenhearted, not away from them.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> If you are brokenhearted today, know that God is not far off&mdash;He is near, and He hears.</div>
-  <div class="sf-sup">Supporting references: Psalm 147:3; Isaiah 57:15; Matthew 5:4</div>
-</div>
-<h3 class="group-h">2. Lament: The Bible's Language for Grief</h3>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Lament Is Holy</span><a class="sf-ref" href="bible.html?ref=Psalm%2013:1" target="_blank" rel="noopener">Psalm 13 &nearr;</a></div>
-  <div class="sf-body">
-    <p>The psalms of lament are some of the most honest prayers in the Bible. Psalm 13 begins, How long, O LORD? Will you forget me forever? How long will you hide your face from me? (Psalm 13:1). Psalm 22 begins, My God, my God, why have you forsaken me? (Psalm 22:1)&mdash;the words Jesus quotes from the cross. Psalm 42: How long must I take counsel in my soul and have sorrow in my heart all the day? (Psalm 42:9). Psalm 88 ends without resolution: You have caused my beloved and my friend to shun me; my companions have become darkness (Psalm 88:18). Lamentations 3:1: I am the man who has seen affliction (Lamentations 3:1). And yet the Bible includes these laments in its pages. This means lament is holy. You do not have to be polished to pray. You do not have to be cheerful. You do not have to have everything figured out. The Bible gives you words for your anger, your confusion, your grief, and your questions&mdash;and it calls them prayer.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Give yourself permission to lament&mdash;it is a form of prayer, not a failure of faith.</div>
-  <div class="sf-sup">Supporting references: Psalm 22; Psalm 42; Psalm 88; Lamentations 3</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Crying Out to God</span><a class="sf-ref" href="bible.html?ref=Psalm%2062:8" target="_blank" rel="noopener">Psalm 62:8 &nearr;</a></div>
-  <div class="sf-body">
-    <p>The Psalmist writes, Trust in him at all times, O people; pour out your heart before him; God is a refuge for us (Psalm 62:8). Pour out your heart&mdash;not a measured, edited, carefully-worded prayer, but a pouring. Hannah poured out her soul before the LORD at Shiloh (1 Samuel 1:15). David cried out, This poor man cried, and the LORD heard him and saved him out of all his troubles (Psalm 34:6). The people of Israel cried out in their slavery, and God heard their groaning (Exodus 2:23-25). Jesus Himself prayed with loud cries and tears in the days of His flesh (Hebrews 5:7). There is something about crying out that God welcomes and hears. Crying out is not a lack of faith; it is faith in the God who hears. The Psalms are full of people crying out&mdash;raw, unfiltered, sometimes angry, sometimes broken. And every cry is treated as a prayer.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Pour out your heart to God this week&mdash;no filters, no editing, just honesty.</div>
-  <div class="sf-sup">Supporting references: Psalm 34:6; Psalm 107:13; 1 Samuel 1:15-16</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Honest Emotions Are Not Sin</span><a class="sf-ref" href="bible.html?ref=Psalm%2088:1" target="_blank" rel="noopener">Psalm 88 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Psalm 88 is the darkest psalm in the Bible. It begins, O LORD, God of my salvation; I cry out day and night before you (Psalm 88:1). And it ends without a single ray of light: You have caused my beloved and my friend to shun me; my companions have become darkness (Psalm 88:18). No resolution, no thanksgiving, no praise at the end. And yet it is in the Bible. Job curses the day of his birth (Job 3:1). Jeremiah says, Cursed be the day on which I was born! (Jeremiah 20:14). Jesus says in Gethsemane, My soul is very sorrowful, even to death (Mark 14:34). And then He prays, Abba, Father, all things are possible for you. Remove this cup from me. Yet not what I will, but what you will (Mark 14:36). Honest emotions are not sin. The Bible does not sanitize the grief of its heroes; it lets them speak. This means you can speak too.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> God is not threatened by your darkest thoughts&mdash;bring them to Him, and let Him hold them.</div>
-  <div class="sf-sup">Supporting references: Job 3:1-26; Jeremiah 20:14-18; Mark 14:33-36</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">When God Is Silent</span><a class="sf-ref" href="bible.html?ref=Psalm%2022:1" target="_blank" rel="noopener">Psalm 22:1-2 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Psalm 22:1-2: My God, my God, why have you forsaken me? Why are you so far from saving me, from the words of my groaning? O my God, I cry by day, but you do not answer, and by night, but I find no rest. Jesus quoted these words from the cross (Matthew 27:46). The Son of God Himself experienced the silence of the Father. Habakkuk begins, O LORD, how long shall I cry for help, and you will not hear? (Habakkuk 1:2). Lamentations describes the silence: He has walled me about so that I cannot escape; he has made my chains heavy (Lamentations 3:7). The silence of God is one of the hardest experiences in the Christian life. But the Bible does not pretend it does not happen. It gives voice to the silence, and it holds on to the God who is silent. Even when God is silent, He has not left. Even when He does not answer, He is still there.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> When God seems silent, keep speaking to Him&mdash;the Psalms show us how to keep talking when we cannot hear His answer.</div>
-  <div class="sf-sup">Supporting references: Habakkuk 1:1-4; Lamentations 3:7-9; Matthew 27:46</div>
-</div>
-<h3 class="group-h">3. The Shape of Grief</h3>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Grief Has Its Own Timeline</span><a class="sf-ref" href="bible.html?ref=Ecclesiastes%203:1" target="_blank" rel="noopener">Ecclesiastes 3:1-8 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Ecclesiastes says, For everything there is a season, and a time for every matter under heaven: a time to be born, and a time to die... a time to weep, and a time to laugh; a time to mourn, and a time to dance (Ecclesiastes 3:1-4). Grief has its own timeline. It does not fit neatly into our schedules. Psalm 30:5 says, Weeping may tarry for the night, but joy comes with the morning. But it does not say how long the night will be. Psalm 126:5-6 says, Those who sow in tears shall reap with shouts of joy! He who goes out weeping, bearing the seed for sowing, shall come home with shouts of joy, bringing his sheaves with him. The sowing in tears comes before the reaping in joy. Grief is a season, not an event. It takes time. It comes in waves. It is unpredictable. And the promise of Scripture is not that you will not grieve, but that grief will not last forever&mdash;because one day, God will wipe away every tear (Revelation 21:4).</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Let grief take the time it needs&mdash;do not rush it, and do not apologize for it.</div>
-  <div class="sf-sup">Supporting references: Psalm 30:5; Psalm 126:5-6; Revelation 21:4</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">The Comfort of God</span><a class="sf-ref" href="bible.html?ref=2%20Corinthians%201:3" target="_blank" rel="noopener">2 Corinthians 1:3-5 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Paul writes, Blessed be the God and Father of our Lord Jesus Christ, the Father of mercies and God of all comfort, who comforts us in all our affliction, so that we may be able to comfort those who are in any affliction, with the comfort with which we ourselves are comforted by God. For as we share abundantly in Christ's sufferings, so through Christ we share abundantly in comfort too (2 Corinthians 1:3-5). The Greek word for comfort is paraklesis, which means to come alongside. The same word is used of the Holy Spirit, the Comforter, the Paraclete. God does not comfort us from a distance; He comes alongside us. Isaiah says, Comfort, comfort my people, says your God (Isaiah 40:1). Isaiah compares God's comfort to a mother's: As one whom his mother comforts, so I will comfort you (Isaiah 66:13). And the Shepherd of Psalm 23 walks with us through the valley of the shadow of death (Psalm 23:4). The comfort of God is not the removal of pain; it is the presence of God in the pain.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Do not face your grief alone&mdash;let God come alongside you, and let His people come alongside you too.</div>
-  <div class="sf-sup">Supporting references: Isaiah 40:1; Isaiah 66:13; Psalm 23:4</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">The Fellowship of Suffering</span><a class="sf-ref" href="bible.html?ref=Philippians%203:10" target="_blank" rel="noopener">Philippians 3:10 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Paul writes, that I may know him and the power of his resurrection, and may share his sufferings, becoming like him in his death (Philippians 3:10). Notice the progression: knowing Christ, the power of His resurrection, sharing His sufferings, becoming like Him in His death. Suffering is not an obstacle to knowing Christ; it is one of the ways we come to know Him. Paul tells the Romans that we are children of God, and if children, then heirs&mdash;heirs of God and fellow heirs with Christ, provided we suffer with him in order that we may also be glorified with him (Romans 8:17). Peter says, Rejoice insofar as you share Christ's sufferings, that you may also rejoice and be glad when his glory is revealed (1 Peter 4:13). And Paul says, I rejoice in my sufferings for your sake, and in my flesh I am filling up what is lacking in Christ's afflictions for the sake of his body, that is, the church (Colossians 1:24). We are united to Christ in His death and in His resurrection, and we are also united to Him in His sufferings. That union is real, and it is precious.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> When you suffer, remember that you are not alone&mdash;Christ suffers with you, and you are united to Him in it.</div>
-  <div class="sf-sup">Supporting references: Romans 8:17; 1 Peter 4:13; Colossians 1:24</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Groaning with Hope</span><a class="sf-ref" href="bible.html?ref=Romans%208:18" target="_blank" rel="noopener">Romans 8:18-25 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Paul writes, For I consider that the sufferings of this present time are not worth comparing with the glory that is to be revealed to us. For the creation waits with eager longing for the revealing of the sons of God... And not only the creation, but we ourselves, who have the firstfruits of the Spirit, groan inwardly as we wait eagerly for adoption as sons, the redemption of our bodies. For in this hope we were saved (Romans 8:18-24). Notice the word groan. Paul does not say we skip over suffering; he says we groan in it&mdash;but we groan with hope. We know the ending. 2 Corinthians 4:17 says, For this light momentary affliction is preparing for us an eternal weight of glory beyond all comparison. Peter says that our faith, though tested by fire, will result in praise and glory and honor at the revelation of Jesus Christ (1 Peter 1:7). The Christian can grieve with hope because we know that the story is not over. Revelation 21:4 promises that one day God will wipe away every tear from our eyes, and death shall be no more. That is what we groan toward.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Grieve with hope&mdash;not the hope that skips suffering, but the hope that looks through it to the glory that is coming.</div>
-  <div class="sf-sup">Supporting references: 2 Corinthians 4:16-18; 1 Peter 1:6-7; Revelation 21:4</div>
-</div>
-<h3 class="group-h">4. Walking Through Suffering</h3>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">God's Sufficient Grace</span><a class="sf-ref" href="bible.html?ref=2%20Corinthians%2012:7" target="_blank" rel="noopener">2 Corinthians 12:7-10 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Paul describes a thorn given to him in the flesh, a messenger of Satan to harass him, to keep him from becoming conceited. Three times he pleaded with the Lord about this, that it should leave him. But God said to him, My grace is sufficient for you, for my power is made perfect in weakness (2 Corinthians 12:7-9). Paul does not name the thorn&mdash;which means every one of us can pour our own thorn into the text. And Paul's response is remarkable: Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me. For the sake of Christ, then, I am content with weaknesses, insults, hardships, persecutions, and calamities. For when I am weak, then I am strong (2 Corinthians 12:9-10). The grace of God does not always remove the thorn. But it is sufficient for the thorn. It is enough.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> If God has not removed your thorn, ask Him for the grace that is sufficient&mdash;because it is.</div>
-  <div class="sf-sup">Supporting references: 2 Corinthians 11:23-28; Philippians 4:13; Hebrews 4:16</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">The God Who Weeps with Us</span><a class="sf-ref" href="bible.html?ref=John%2011:33" target="_blank" rel="noopener">John 11:33-37 &nearr;</a></div>
-  <div class="sf-body">
-    <p>When Lazarus died, Jesus went to the tomb. He saw Mary weeping, and the Jews who had come with her weeping, and He was deeply moved in his spirit and greatly troubled (John 11:33). And then the shortest and most powerful verse in the New Testament: Jesus wept (John 11:35). Notice what makes this astonishing. Jesus knew that in a few minutes He would raise Lazarus from the dead. He knew that the story was not over. And yet He wept. He wept with the sisters. He wept in grief. He wept even though He knew the ending. And He weeps with us too. Isaiah calls Him a man of sorrows and acquainted with grief (Isaiah 53:3). Hebrews says, For we do not have a high priest who is unable to sympathize with our weaknesses (Hebrews 4:15). When you weep, Jesus weeps with you. Not because He does not know the end; but because He loves you in the middle.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> When you weep, remember that Jesus weeps with you&mdash;the God of the universe grieves alongside you.</div>
-  <div class="sf-sup">Supporting references: Isaiah 53:3; Hebrews 4:15; Romans 12:15</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">The Comfort of Heaven</span><a class="sf-ref" href="bible.html?ref=Revelation%2021:1" target="_blank" rel="noopener">Revelation 21:1-5 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Revelation gives us the final picture: Then I saw a new heaven and a new earth, for the first heaven and the first earth had passed away, and the sea was no more. And I saw the holy city, new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband. And I heard a loud voice from the throne saying, Behold, the dwelling place of God is with man. He will dwell with them, and they will be his people, and God himself will be with them as their God. He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore, for the former things have passed away. And he who was seated on the throne said, Behold, I am making all things new (Revelation 21:1-5). This is the goal of the story. Revelation 7:17 promises that the Lamb in the midst of the throne will be their shepherd, and he will guide them to springs of living water, and God will wipe away every tear from their eyes. Isaiah says that death will be swallowed up forever (Isaiah 25:8). Paul says that death will be swallowed up in victory (1 Corinthians 15:54). Heaven is the answer to every question suffering has asked.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Fix your eyes on the promise of heaven&mdash;every tear wiped away, every grief ended, every pain healed.</div>
-  <div class="sf-sup">Supporting references: Revelation 7:16-17; 1 Corinthians 15:54-57; Isaiah 25:8</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Suffering Is Not Worth Comparing</span><a class="sf-ref" href="bible.html?ref=Romans%208:18" target="_blank" rel="noopener">Romans 8:18 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Romans 8:18 says, For I consider that the sufferings of this present time are not worth comparing with the glory that is to be revealed to us. This is not a promise that our suffering is small; it is a promise that the glory is bigger. 2 Corinthians 4:16-18 says, So we do not lose heart. Though our outer self is wasting away, our inner self is being renewed day by day. For this light momentary affliction is preparing for us an eternal weight of glory beyond all comparison, as we look not to the things that are seen but to the things that are unseen. For the things that are seen are transient, but the things that are unseen are eternal. Notice: light, momentary. And yet Paul is not minimizing our suffering; he is maximizing the glory. This affliction is preparing for us an eternal weight of glory beyond all comparison. The word weight is the Greek word baros, which means a burden&mdash;but here it is a burden of glory. Suffering is real. But glory is realer, and it is coming.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> When suffering feels overwhelming, remember that it is preparing for you a weight of glory that will make it look light.</div>
-  <div class="sf-sup">Supporting references: 2 Corinthians 4:16-18; 1 Peter 5:10; 2 Corinthians 4:17</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">God's Purpose in Suffering</span><a class="sf-ref" href="bible.html?ref=Genesis%2050:20" target="_blank" rel="noopener">Genesis 50:20 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Joseph says to his brothers, who had sold him into slavery and left him for dead: As for you, you meant evil against me, but God meant it for good, to bring it about that many people should be kept alive, as they are today (Genesis 50:20). This is one of the most important verses in the Bible about suffering. Notice: Joseph does not say that the brothers' evil was good. He says that God meant it for good. The evil was real; the good was real; and God was at work in both. Romans 8:28 says, And we know that for those who love God all things work together for good, for those who are called according to his purpose. Notice: all things. Not just the good things, not just the easy things&mdash;all things. God's purpose is not to make you comfortable; His purpose is to make you like Christ (Romans 8:29). And even the worst things can serve that purpose. God is not the author of evil, but He is the sovereign over it, and He can weave even the worst things into a good design.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Trust that God is at work even in what is meant for evil&mdash;His purposes are good.</div>
-  <div class="sf-sup">Supporting references: Romans 8:28; Jeremiah 29:11; 2 Corinthians 4:17</div>
-</div>
-<div class="sf-entry">
-  <div class="sf-head"><span class="sf-name">Suffering Produces Character</span><a class="sf-ref" href="bible.html?ref=Romans%205:3" target="_blank" rel="noopener">Romans 5:3-5 &nearr;</a></div>
-  <div class="sf-body">
-    <p>Paul writes, Not only that, but we rejoice in our sufferings, knowing that suffering produces endurance, and endurance produces character, and character produces hope, and hope does not put us to shame, because God's love has been poured into our hearts through the Holy Spirit who has been given to us (Romans 5:3-5). Notice the chain: suffering produces endurance, endurance produces character, character produces hope. Suffering is not an obstacle to the Christian life; it is part of how the Christian life is formed. James says, Count it all joy, my brothers, when you meet trials of various kinds, for you know that the testing of your faith produces steadfastness (James 1:2-3). Peter says that the tested genuineness of your faith&mdash;more precious than gold that perishes though it is tested by fire&mdash;may be found to result in praise and glory and honor at the revelation of Jesus Christ (1 Peter 1:7). Hebrews says that God disciplines His children for their good, so that they might share in His holiness (Hebrews 12:10). Suffering is not the point; it is the tool.</p>
-  </div>
-  <div class="sf-app"><strong>Application:</strong> Ask God to produce in you endurance, character, and hope&mdash;even if it takes suffering to do it.</div>
-  <div class="sf-sup">Supporting references: James 1:2-4; 1 Peter 1:6-7; Hebrews 12:10-11</div>
-</div>
-<!-- BSH-SUFFERING-END -->
-<!-- BSH-RETURN-LIB-START -->
-<div style="text-align:center;margin:32px 0 8px;">
-  <a href="index.html#scripture-library" class="bsh-return-library">📚 Return to Publications Library</a>
-</div>
-<style>.bsh-return-library{display:inline-block;padding:10px 22px;background:var(--highlight,#2c6e49);color:#fff;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;}.bsh-return-library:hover{opacity:.88;}</style>
-<!-- BSH-RETURN-LIB-END -->
+<div class="wrap">
 
-<footer>
-  &copy; 2026 Safari Softwares &mdash; Bible Study Helper &mdash; Suffering, Grief &amp; Loss<br>
-  This is a study aid, not the Bible. <a href="bible.html">Open the Bible &rarr;</a>
-</footer>
+  <header class="am-head">
+    <img src="img/helper.png" alt="Suffering, Grief &amp; Loss — Bible Study Helper" class="am-header-img">
+    <div class="kicker">A Publication · Bible Study Helper</div>
+    <h1>Suffering, Grief &amp; Loss</h1>
+    <p class="sub">A biblical study of suffering, grief, and loss — what Scripture actually says about pain, lament, and the God who meets us in it</p>
+    <p class="am-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+    <div class="header-btns">
+      <button id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button id="fontDec" title="Smaller text">A−</button>
+      <button id="fontInc" title="Larger text">A+</button>
+      <a href="index.html">← Helper</a>
+      <a href="bible.html">Open the Bible →</a>
+      <span class="am-search-wrap"><input id="amSearch" type="search" placeholder="Search…" autocomplete="off" class="am-search-input"><span id="amSearchCount" class="am-search-count"></span></span>
+    </div>
+  </header>
+  <div class="jc-tts" id="jcTtsRow">
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
+    <select id="jcVoice" title="Choose voice"></select>
+    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
+  </div>
+
+  <section class="am-block">
+    <p><strong>This is a study book, not the Bible.</strong> It is meant to help you notice patterns, ask better questions, and open the actual Scriptures for yourself. Every summary here is a signpost, not a substitute&mdash;read the verses, sit with them, and let the text speak in its own voice. Where my words fall short, the Word does not.</p>
+  </section>
+
+  <section class="am-block">
+    <p>This page is a biblical study on suffering, grief, and loss. It does not pretend that pain is simple or that every question has an easy answer. It walks through what Scripture actually says: that suffering is real, that God is present in it, that lament is holy, that grief has a shape, and that the gospel speaks into every kind of loss. Read slowly. Sit with the verses. Bring your own pain to this page, and let the Word meet you there.</p>
+  </section>
+
+  <h2 class="sf-group-h">The Reality of Suffering</h2>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">01</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Suffering Is Real and Expected</h2>
+    </div>
+    <p class="am-msg">Jesus does not promise His followers an easy life. He promises them Himself. On the night before His death, He says, &ldquo;I have said these things to you, that in me you may have peace. In the world you will have tribulation. But take heart; I have overcome the world&rdquo; (John 16:33). Notice: <em>you will</em> have tribulation. Not <em>you might</em>. Not <em>if things go wrong</em>. You will. Paul tells Timothy, &ldquo;all who desire to live a godly life in Christ Jesus will be persecuted&rdquo; (2 Timothy 3:12). Peter tells the church not to be surprised at the fiery trial when it comes upon you to test you, as though something strange were happening to you (1 Peter 4:12). This is one of the most freeing truths in Scripture: suffering is not a sign that God has abandoned you or that your faith is weak. It is part of life in a fallen world, and Jesus has overcome the world.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2016:33" target="_blank" rel="noopener">John 16:33</a><span class="chip-note">Supporting references: 2 Timothy 3:12; 1 Peter 4:12-13; Acts 14:22</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Stop being surprised by suffering&mdash;expect it, and trust the One who has overcome the world.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">02</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Fall and the Curse</h2>
+    </div>
+    <p class="am-msg">Suffering entered the world through sin. In Genesis 2:16-17, God warned Adam that eating from the tree of the knowledge of good and evil would lead to death. When Adam and Eve disobeyed, the curse fell. The ground was cursed, work became toil, and the woman&rsquo;s pain in childbirth was multiplied (Genesis 3:16-19). Paul explains the cosmic scope of this: &ldquo;For the creation was subjected to futility, not willingly, but because of him who subjected it, in hope that the creation itself will be set free from its bondage to corruption and obtain the freedom of the glory of the children of God. For we know that the whole creation has been groaning together in the pains of childbirth until now&rdquo; (Romans 8:20-22). All suffering traces back to the fall&mdash;both the original sin and the ongoing sin of a broken world. This means suffering is not what God intended; it is what sin produced. And it will not last forever.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%203:14" target="_blank" rel="noopener">Genesis 3:14-19</a><span class="chip-note">Supporting references: Romans 8:20-22; Genesis 2:16-17; Revelation 21:3-4</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Remember that suffering is a symptom of a broken world&mdash;it is temporary, and God has promised to end it.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">03</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Mystery of Suffering</h2>
+    </div>
+    <p class="am-msg">Not all suffering is explained. Paul ends the book of Romans with a doxology: &ldquo;Oh, the depth of the riches and wisdom and knowledge of God! How unsearchable are his judgments and how inscrutable his ways! For who has known the mind of the Lord, or who has been his counselor? Or who has given a gift to him that he might be repaid? For from him and through him and to him are all things. To him be glory forever. Amen&rdquo; (Romans 11:33-36). God&rsquo;s ways are not our ways. Isaiah says, &ldquo;For my thoughts are not your thoughts, neither are your ways my ways, declares the LORD. For as the heavens are higher than the earth, so are my ways higher than your ways and my thoughts than your thoughts&rdquo; (Isaiah 55:8-9). Moses tells Israel, &ldquo;The secret things belong to the LORD our God, but the things that are revealed belong to us and to our children forever&rdquo; (Deuteronomy 29:29). Job wrestles with God for chapters, and when God finally speaks, Job repents in dust and ashes (Job 42:1-6). The mystery of suffering is not a puzzle we solve; it is a Person we trust. We do not always know why, but we always know Who.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Romans%2011:33" target="_blank" rel="noopener">Romans 11:33-36</a><span class="chip-note">Supporting references: Isaiah 55:8-9; Job 42:1-6; Deuteronomy 29:29</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When you cannot understand why, choose to trust the One who knows&mdash;even when He does not explain.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">04</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>God Is Near to the Brokenhearted</h2>
+    </div>
+    <p class="am-msg">The Psalmist writes, &ldquo;The LORD is near to the brokenhearted and saves the crushed in spirit&rdquo; (Psalm 34:18). This is one of the most tender verses in the Bible. God is not distant from pain; He is present in it. Psalm 147:3 says, &ldquo;He heals the brokenhearted and binds up their wounds.&rdquo; Isaiah says that God dwells in the high and holy place, and also with him who is of a contrite and lowly spirit, to revive the spirit of the lowly, and to revive the heart of the contrite (Isaiah 57:15). Jesus says, &ldquo;Blessed are those who mourn, for they shall be comforted&rdquo; (Matthew 5:4). Notice the paradox: God dwells in the highest and holiest place, but He is also near to the lowest and most broken place. He is not embarrassed by your tears. He is not frustrated by your questions. He is not distant from your pain. He is near. The God of the universe moves toward the brokenhearted, not away from them.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Psalm%2034:18" target="_blank" rel="noopener">Psalm 34:18</a><span class="chip-note">Supporting references: Psalm 147:3; Isaiah 57:15; Matthew 5:4</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>If you are brokenhearted today, know that God is not far off&mdash;He is near, and He hears.</p></div>
+    </div>
+  </section>
+
+  <h2 class="sf-group-h">Lament: The Bible&rsquo;s Language for Grief</h2>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">05</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Lament Is Holy</h2>
+    </div>
+    <p class="am-msg">The psalms of lament are some of the most honest prayers in the Bible. Psalm 13 begins, &ldquo;How long, O LORD? Will you forget me forever? How long will you hide your face from me?&rdquo; (Psalm 13:1). Psalm 22 begins, &ldquo;My God, my God, why have you forsaken me?&rdquo; (Psalm 22:1)&mdash;the words Jesus quotes from the cross. Psalm 42: &ldquo;How long must I take counsel in my soul and have sorrow in my heart all the day?&rdquo; (Psalm 42:9). Psalm 88 ends without resolution: &ldquo;You have caused my beloved and my friend to shun me; my companions have become darkness&rdquo; (Psalm 88:18). Lamentations 3:1: &ldquo;I am the man who has seen affliction&rdquo; (Lamentations 3:1). And yet the Bible includes these laments in its pages. This means lament is holy. You do not have to be polished to pray. You do not have to be cheerful. You do not have to have everything figured out. The Bible gives you words for your anger, your confusion, your grief, and your questions&mdash;and it calls them prayer.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Psalm%2013:1" target="_blank" rel="noopener">Psalm 13</a><span class="chip-note">Supporting references: Psalm 22; Psalm 42; Psalm 88; Lamentations 3</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Give yourself permission to lament&mdash;it is a form of prayer, not a failure of faith.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">06</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Crying Out to God</h2>
+    </div>
+    <p class="am-msg">The Psalmist writes, &ldquo;Trust in him at all times, O people; pour out your heart before him; God is a refuge for us&rdquo; (Psalm 62:8). Pour out your heart&mdash;not a measured, edited, carefully-worded prayer, but a pouring. Hannah poured out her soul before the LORD at Shiloh (1 Samuel 1:15). David cried out, &ldquo;This poor man cried, and the LORD heard him and saved him out of all his troubles&rdquo; (Psalm 34:6). The people of Israel cried out in their slavery, and God heard their groaning (Exodus 2:23-25). Jesus Himself prayed with loud cries and tears in the days of His flesh (Hebrews 5:7). There is something about crying out that God welcomes and hears. Crying out is not a lack of faith; it is faith in the God who hears. The Psalms are full of people crying out&mdash;raw, unfiltered, sometimes angry, sometimes broken. And every cry is treated as a prayer.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Psalm%2062:8" target="_blank" rel="noopener">Psalm 62:8</a><span class="chip-note">Supporting references: Psalm 34:6; Psalm 107:13; 1 Samuel 1:15-16</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Pour out your heart to God this week&mdash;no filters, no editing, just honesty.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">07</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Honest Emotions Are Not Sin</h2>
+    </div>
+    <p class="am-msg">Psalm 88 is the darkest psalm in the Bible. It begins, &ldquo;O LORD, God of my salvation; I cry out day and night before you&rdquo; (Psalm 88:1). And it ends without a single ray of light: &ldquo;You have caused my beloved and my friend to shun me; my companions have become darkness&rdquo; (Psalm 88:18). No resolution, no thanksgiving, no praise at the end. And yet it is in the Bible. Job curses the day of his birth (Job 3:1). Jeremiah says, &ldquo;Cursed be the day on which I was born!&rdquo; (Jeremiah 20:14). Jesus says in Gethsemane, &ldquo;My soul is very sorrowful, even to death&rdquo; (Mark 14:34). And then He prays, &ldquo;Abba, Father, all things are possible for you. Remove this cup from me. Yet not what I will, but what you will&rdquo; (Mark 14:36). Honest emotions are not sin. The Bible does not sanitize the grief of its heroes; it lets them speak. This means you can speak too.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Psalm%2088:1" target="_blank" rel="noopener">Psalm 88</a><span class="chip-note">Supporting references: Job 3:1-26; Jeremiah 20:14-18; Mark 14:33-36</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>God is not threatened by your darkest thoughts&mdash;bring them to Him, and let Him hold them.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">08</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>When God Is Silent</h2>
+    </div>
+    <p class="am-msg">Psalm 22:1-2: &ldquo;My God, my God, why have you forsaken me? Why are you so far from saving me, from the words of my groaning? O my God, I cry by day, but you do not answer, and by night, but I find no rest.&rdquo; Jesus quoted these words from the cross (Matthew 27:46). The Son of God Himself experienced the silence of the Father. Habakkuk begins, &ldquo;O LORD, how long shall I cry for help, and you will not hear?&rdquo; (Habakkuk 1:2). Lamentations describes the silence: &ldquo;He has walled me about so that I cannot escape; he has made my chains heavy&rdquo; (Lamentations 3:7). The silence of God is one of the hardest experiences in the Christian life. But the Bible does not pretend it does not happen. It gives voice to the silence, and it holds on to the God who is silent. Even when God is silent, He has not left. Even when He does not answer, He is still there.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Psalm%2022:1" target="_blank" rel="noopener">Psalm 22:1-2</a><span class="chip-note">Supporting references: Habakkuk 1:1-4; Lamentations 3:7-9; Matthew 27:46</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When God seems silent, keep speaking to Him&mdash;the Psalms show us how to keep talking when we cannot hear His answer.</p></div>
+    </div>
+  </section>
+
+  <h2 class="sf-group-h">The Shape of Grief</h2>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">09</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Grief Has Its Own Timeline</h2>
+    </div>
+    <p class="am-msg">Ecclesiastes says, &ldquo;For everything there is a season, and a time for every matter under heaven: a time to be born, and a time to die&hellip; a time to weep, and a time to laugh; a time to mourn, and a time to dance&rdquo; (Ecclesiastes 3:1-4). Grief has its own timeline. It does not fit neatly into our schedules. Psalm 30:5 says, &ldquo;Weeping may tarry for the night, but joy comes with the morning.&rdquo; But it does not say how long the night will be. Psalm 126:5-6 says, &ldquo;Those who sow in tears shall reap with shouts of joy! He who goes out weeping, bearing the seed for sowing, shall come home with shouts of joy, bringing his sheaves with him.&rdquo; The sowing in tears comes before the reaping in joy. Grief is a season, not an event. It takes time. It comes in waves. It is unpredictable. And the promise of Scripture is not that you will not grieve, but that grief will not last forever&mdash;because one day, God will wipe away every tear (Revelation 21:4).</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Ecclesiastes%203:1" target="_blank" rel="noopener">Ecclesiastes 3:1-8</a><span class="chip-note">Supporting references: Psalm 30:5; Psalm 126:5-6; Revelation 21:4</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Let grief take the time it needs&mdash;do not rush it, and do not apologize for it.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">10</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Comfort of God</h2>
+    </div>
+    <p class="am-msg">Paul writes, &ldquo;Blessed be the God and Father of our Lord Jesus Christ, the Father of mercies and God of all comfort, who comforts us in all our affliction, so that we may be able to comfort those who are in any affliction, with the comfort with which we ourselves are comforted by God. For as we share abundantly in Christ&rsquo;s sufferings, so through Christ we share abundantly in comfort too&rdquo; (2 Corinthians 1:3-5). The Greek word for comfort is <em>paraklesis</em>, which means <em>to come alongside</em>. The same word is used of the Holy Spirit, the Comforter, the Paraclete. God does not comfort us from a distance; He comes alongside us. Isaiah says, &ldquo;Comfort, comfort my people, says your God&rdquo; (Isaiah 40:1). Isaiah compares God&rsquo;s comfort to a mother&rsquo;s: &ldquo;As one whom his mother comforts, so I will comfort you&rdquo; (Isaiah 66:13). And the Shepherd of Psalm 23 walks with us through the valley of the shadow of death (Psalm 23:4). The comfort of God is not the removal of pain; it is the presence of God in the pain.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Corinthians%201:3" target="_blank" rel="noopener">2 Corinthians 1:3-5</a><span class="chip-note">Supporting references: Isaiah 40:1; Isaiah 66:13; Psalm 23:4</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Do not face your grief alone&mdash;let God come alongside you, and let His people come alongside you too.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">11</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Fellowship of Suffering</h2>
+    </div>
+    <p class="am-msg">Paul writes, &ldquo;that I may know him and the power of his resurrection, and may share his sufferings, becoming like him in his death&rdquo; (Philippians 3:10). Notice the progression: knowing Christ, the power of His resurrection, sharing His sufferings, becoming like Him in His death. Suffering is not an obstacle to knowing Christ; it is one of the ways we come to know Him. Paul tells the Romans that we are children of God, and if children, then heirs&mdash;heirs of God and fellow heirs with Christ, provided we suffer with him in order that we may also be glorified with him (Romans 8:17). Peter says, &ldquo;Rejoice insofar as you share Christ&rsquo;s sufferings, that you may also rejoice and be glad when his glory is revealed&rdquo; (1 Peter 4:13). And Paul says, &ldquo;I rejoice in my sufferings for your sake, and in my flesh I am filling up what is lacking in Christ&rsquo;s afflictions for the sake of his body, that is, the church&rdquo; (Colossians 1:24). We are united to Christ in His death and in His resurrection, and we are also united to Him in His sufferings. That union is real, and it is precious.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Philippians%203:10" target="_blank" rel="noopener">Philippians 3:10</a><span class="chip-note">Supporting references: Romans 8:17; 1 Peter 4:13; Colossians 1:24</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When you suffer, remember that you are not alone&mdash;Christ suffers with you, and you are united to Him in it.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">12</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Groaning with Hope</h2>
+    </div>
+    <p class="am-msg">Paul writes, &ldquo;For I consider that the sufferings of this present time are not worth comparing with the glory that is to be revealed to us. For the creation waits with eager longing for the revealing of the sons of God&hellip; And not only the creation, but we ourselves, who have the firstfruits of the Spirit, groan inwardly as we wait eagerly for adoption as sons, the redemption of our bodies. For in this hope we were saved&rdquo; (Romans 8:18-24). Notice the word <em>groan</em>. Paul does not say we skip over suffering; he says we groan in it&mdash;but we groan <em>with hope</em>. We know the ending. 2 Corinthians 4:17 says, &ldquo;For this light momentary affliction is preparing for us an eternal weight of glory beyond all comparison.&rdquo; Peter says that our faith, though tested by fire, will result in praise and glory and honor at the revelation of Jesus Christ (1 Peter 1:7). The Christian can grieve with hope because we know that the story is not over. Revelation 21:4 promises that one day God will wipe away every tear from our eyes, and death shall be no more. That is what we groan toward.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Romans%208:18" target="_blank" rel="noopener">Romans 8:18-25</a><span class="chip-note">Supporting references: 2 Corinthians 4:16-18; 1 Peter 1:6-7; Revelation 21:4</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Grieve with hope&mdash;not the hope that skips suffering, but the hope that looks through it to the glory that is coming.</p></div>
+    </div>
+  </section>
+
+  <h2 class="sf-group-h">Walking Through Suffering</h2>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">13</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>God&rsquo;s Sufficient Grace</h2>
+    </div>
+    <p class="am-msg">Paul describes a thorn given to him in the flesh, a messenger of Satan to harass him, to keep him from becoming conceited. Three times he pleaded with the Lord about this, that it should leave him. But God said to him, &ldquo;My grace is sufficient for you, for my power is made perfect in weakness&rdquo; (2 Corinthians 12:7-9). Paul does not name the thorn&mdash;which means every one of us can pour our own thorn into the text. And Paul&rsquo;s response is remarkable: &ldquo;Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me. For the sake of Christ, then, I am content with weaknesses, insults, hardships, persecutions, and calamities. For when I am weak, then I am strong&rdquo; (2 Corinthians 12:9-10). The grace of God does not always remove the thorn. But it is sufficient for the thorn. It is enough.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Corinthians%2012:7" target="_blank" rel="noopener">2 Corinthians 12:7-10</a><span class="chip-note">Supporting references: 2 Corinthians 11:23-28; Philippians 4:13; Hebrews 4:16</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>If God has not removed your thorn, ask Him for the grace that is sufficient&mdash;because it is.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">14</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The God Who Weeps with Us</h2>
+    </div>
+    <p class="am-msg">When Lazarus died, Jesus went to the tomb. He saw Mary weeping, and the Jews who had come with her weeping, and He was deeply moved in his spirit and greatly troubled (John 11:33). And then the shortest and most powerful verse in the New Testament: <em>Jesus wept</em> (John 11:35). Notice what makes this astonishing. Jesus knew that in a few minutes He would raise Lazarus from the dead. He knew that the story was not over. And yet He wept. He wept with the sisters. He wept in grief. He wept even though He knew the ending. And He weeps with us too. Isaiah calls Him a man of sorrows and acquainted with grief (Isaiah 53:3). Hebrews says, &ldquo;For we do not have a high priest who is unable to sympathize with our weaknesses&rdquo; (Hebrews 4:15). When you weep, Jesus weeps with you. Not because He does not know the end; but because He loves you in the middle.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2011:33" target="_blank" rel="noopener">John 11:33-37</a><span class="chip-note">Supporting references: Isaiah 53:3; Hebrews 4:15; Romans 12:15</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When you weep, remember that Jesus weeps with you&mdash;the God of the universe grieves alongside you.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">15</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Comfort of Heaven</h2>
+    </div>
+    <p class="am-msg">Revelation gives us the final picture: &ldquo;Then I saw a new heaven and a new earth, for the first heaven and the first earth had passed away, and the sea was no more. And I saw the holy city, new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband. And I heard a loud voice from the throne saying, &lsquo;Behold, the dwelling place of God is with man. He will dwell with them, and they will be his people, and God himself will be with them as their God. He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore, for the former things have passed away.&rsquo; And he who was seated on the throne said, &lsquo;Behold, I am making all things new&rsquo;&rdquo; (Revelation 21:1-5). This is the goal of the story. Revelation 7:17 promises that the Lamb in the midst of the throne will be their shepherd, and he will guide them to springs of living water, and God will wipe away every tear from their eyes. Isaiah says that death will be swallowed up forever (Isaiah 25:8). Paul says that death will be swallowed up in victory (1 Corinthians 15:54). Heaven is the answer to every question suffering has asked.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Revelation%2021:1" target="_blank" rel="noopener">Revelation 21:1-5</a><span class="chip-note">Supporting references: Revelation 7:16-17; 1 Corinthians 15:54-57; Isaiah 25:8</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Fix your eyes on the promise of heaven&mdash;every tear wiped away, every grief ended, every pain healed.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">16</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Suffering Is Not Worth Comparing</h2>
+    </div>
+    <p class="am-msg">Romans 8:18 says, &ldquo;For I consider that the sufferings of this present time are not worth comparing with the glory that is to be revealed to us.&rdquo; This is not a promise that our suffering is small; it is a promise that the glory is bigger. 2 Corinthians 4:16-18 says, &ldquo;So we do not lose heart. Though our outer self is wasting away, our inner self is being renewed day by day. For this light momentary affliction is preparing for us an eternal weight of glory beyond all comparison, as we look not to the things that are seen but to the things that are unseen. For the things that are seen are transient, but the things that are unseen are eternal.&rdquo; Notice: <em>light</em>, <em>momentary</em>. And yet Paul is not minimizing our suffering; he is maximizing the glory. This affliction is preparing for us an eternal weight of glory beyond all comparison. The word <em>weight</em> is the Greek word <em>baros</em>, which means a burden&mdash;but here it is a burden of glory. Suffering is real. But glory is realer, and it is coming.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Romans%208:18" target="_blank" rel="noopener">Romans 8:18</a><span class="chip-note">Supporting references: 2 Corinthians 4:16-18; 1 Peter 5:10; 2 Corinthians 4:17</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When suffering feels overwhelming, remember that it is preparing for you a weight of glory that will make it look light.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">17</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>God&rsquo;s Purpose in Suffering</h2>
+    </div>
+    <p class="am-msg">Joseph says to his brothers, who had sold him into slavery and left him for dead: &ldquo;As for you, you meant evil against me, but God meant it for good, to bring it about that many people should be kept alive, as they are today&rdquo; (Genesis 50:20). This is one of the most important verses in the Bible about suffering. Notice: Joseph does not say that the brothers&rsquo; evil was good. He says that <em>God meant it for good</em>. The evil was real; the good was real; and God was at work in both. Romans 8:28 says, &ldquo;And we know that for those who love God all things work together for good, for those who are called according to his purpose.&rdquo; Notice: <em>all things</em>. Not just the good things, not just the easy things&mdash;all things. God&rsquo;s purpose is not to make you comfortable; His purpose is to make you like Christ (Romans 8:29). And even the worst things can serve that purpose. God is not the author of evil, but He is the sovereign over it, and He can weave even the worst things into a good design.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%2050:20" target="_blank" rel="noopener">Genesis 50:20</a><span class="chip-note">Supporting references: Romans 8:28; Jeremiah 29:11; 2 Corinthians 4:17</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Trust that God is at work even in what is meant for evil&mdash;His purposes are good.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">18</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Suffering Produces Character</h2>
+    </div>
+    <p class="am-msg">Paul writes, &ldquo;Not only that, but we rejoice in our sufferings, knowing that suffering produces endurance, and endurance produces character, and character produces hope, and hope does not put us to shame, because God&rsquo;s love has been poured into our hearts through the Holy Spirit who has been given to us&rdquo; (Romans 5:3-5). Notice the chain: suffering produces endurance, endurance produces character, character produces hope. Suffering is not an obstacle to the Christian life; it is part of how the Christian life is formed. James says, &ldquo;Count it all joy, my brothers, when you meet trials of various kinds, for you know that the testing of your faith produces steadfastness&rdquo; (James 1:2-3). Peter says that the tested genuineness of your faith&mdash;more precious than gold that perishes though it is tested by fire&mdash;may be found to result in praise and glory and honor at the revelation of Jesus Christ (1 Peter 1:7). Hebrews says that God disciplines His children for their good, so that they might share in His holiness (Hebrews 12:10). Suffering is not the point; it is the tool.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Romans%205:3" target="_blank" rel="noopener">Romans 5:3-5</a><span class="chip-note">Supporting references: James 1:2-4; 1 Peter 1:6-7; Hebrews 12:10-11</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Ask God to produce in you endurance, character, and hope&mdash;even if it takes suffering to do it.</p></div>
+    </div>
+  </section>
+
+
+
+  <div class="am-quote">
+    <p>He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore, for the former things have passed away.</p>
+  </div>
+
+  <div class="colophon">
+    Pastor John Ndolo<br>
+    Heavenly Wonders Ministry | <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> | <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a><br>
+    biblestudyprograme@gmail.com · WhatsApp +254112168732
+  </div>
+
+  <!-- BSH-RETURN-LIB-START -->
+  <div class="return-lib"><a href="index.html#scripture-library">← Back to Publications Library</a></div>
+  <!-- BSH-RETURN-LIB-END -->
+
+  <footer>
+    © 2026 Safari Softwares — Bible Study Helper — Suffering, Grief &amp; Loss<br>
+    This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
+  </footer>
+
 </div>
 <script>
 (function () {
@@ -265,15 +407,106 @@
     localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light');
   });
   var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
-  function applySize() {
-    root.style.fontSize = size + '%';
-    localStorage.setItem('bsh_fontsize', String(size));
-  }
+  function applySize() { root.style.fontSize = size + '%'; localStorage.setItem('bsh_fontsize', String(size)); }
   applySize();
-  var inc = document.getElementById('fontInc');
-  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc'), dec = document.getElementById('fontDec');
   if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
   if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
+  var amSearchInput = document.getElementById('amSearch');
+  var amSearchCount = document.getElementById('amSearchCount');
+  if (amSearchInput) {
+    var amSections = Array.prototype.slice.call(document.querySelectorAll('section.am-block'));
+    function clearMarks(r){r.querySelectorAll('mark.am-hit').forEach(function(m){var t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m);});r.normalize();}
+    function markMatches(r,q){if(!q)return;var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null);var n,nodes=[];while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.trim()&&re.test(n.nodeValue))nodes.push(n);}nodes.forEach(function(node){var frag=document.createDocumentFragment();var text=node.nodeValue;var last=0,m;re.lastIndex=0;while((m=re.exec(text))!==null){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));var mark=document.createElement('mark');mark.className='am-hit';mark.textContent=m[0];frag.appendChild(mark);last=m.index+m[0].length;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node);});}
+    amSearchInput.addEventListener('input', function () {
+      var q = amSearchInput.value.trim(); var ql = q.toLowerCase();
+      clearMarks(document.body);
+      var vis = 0;
+      amSections.forEach(function (sec) {
+        if (!ql) { sec.style.display = ''; vis++; return; }
+        var hit = sec.textContent.toLowerCase().indexOf(ql) !== -1;
+        sec.style.display = hit ? '' : 'none';
+        if (hit) vis++;
+      });
+      if (ql) markMatches(document.body, q);
+      amSearchCount.textContent = ql ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, speakToken=0;
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function bodyText(){
+    var c=document.body.cloneNode(true);
+    c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function highlightAndScroll(chunkText){
+    try{
+      document.querySelectorAll('mark.jc-read').forEach(function(mk){
+        var parent = mk.parentNode;
+        parent.replaceChild(document.createTextNode(mk.textContent), mk);
+        parent.normalize();
+      });
+      if (!chunkText) return;
+      var frag = chunkText.trim().slice(0, 30);
+      if (frag.length < 8) return;
+      var containers = document.querySelectorAll('section.am-block, .am-msg, .am-card, p');
+      var target = null;
+      for (var i = 0; i < containers.length; i++) {
+        if (containers[i].textContent.indexOf(frag) !== -1) { target = containers[i]; break; }
+      }
+      if (!target) return;
+      var chunkLen = chunkText.length;
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      var fullText = target.textContent;
+      var start = fullText.indexOf(chunkText.trim().slice(0, 40));
+      if (start < 0) start = fullText.indexOf(frag);
+      if (start < 0) return;
+      var end = start + chunkLen;
+      var pos = 0, firstMark = null;
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        var nodeStart = pos, nodeEnd = pos + node.nodeValue.length;
+        pos = nodeEnd;
+        if (nodeEnd <= start) continue;
+        if (nodeStart >= end) break;
+        var localStart = Math.max(0, start - nodeStart);
+        var localEnd = Math.min(node.nodeValue.length, end - nodeStart);
+        if (localEnd <= localStart) continue;
+        var before = node.nodeValue.slice(0, localStart);
+        var mid = node.nodeValue.slice(localStart, localEnd);
+        var after = node.nodeValue.slice(localEnd);
+        var frag2 = document.createDocumentFragment();
+        if (before) frag2.appendChild(document.createTextNode(before));
+        var mk = document.createElement('mark');
+        mk.className = 'jc-read';
+        mk.textContent = mid;
+        frag2.appendChild(mk);
+        if (!firstMark) firstMark = mk;
+        if (after) frag2.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag2, node);
+      }
+      if (firstMark) firstMark.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(e){}
+  }
+  function nextChunk(token){ if (token !== speakToken) return; if (qi >= queue.length) { setReading(false); resetPause(); return; } highlightAndScroll(queue[qi]); var u = makeUtter(queue[qi]); u.onend = function(){ qi++; nextChunk(token); }; u.onerror = function(){ qi++; nextChunk(token); }; window.speechSynthesis.speak(u); }
+  function speak(text, startAt){ if(!text) return; lastText=text; resetPause(); speakToken++; var token = speakToken; try { window.speechSynthesis.cancel(); } catch(e){} queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text]; var chunks=[], cur=''; queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; }); if (cur) chunks.push(cur); queue = chunks; qi = (startAt||0); if (qi >= queue.length) qi = 0; setReading(true); nextChunk(token); }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', function(){ stopReading(); document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); });
+  pauseBtn.addEventListener('click', function(){ if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return; if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; } else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; } });
+  function loadVoices(){ voiceList=window.speechSynthesis.getVoices()||[]; if(!vsel) return; vsel.innerHTML=''; voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); }); var saved=localStorage.getItem('bsh_voice'); if(saved && voiceList[saved]) vsel.value=saved; }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 <script src="music.js" defer></script>
