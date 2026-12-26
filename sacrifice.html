@@ -1,241 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sacrifice &mdash; Bible Study Helper</title>
+<title>Sacrifice — Bible Study Helper</title>
 <style>
-  :root { --bg:#f7f4ef; --card:#ffffff; --text:#2c2c2c; --btn-bg:#f0ece4; --btn-text:#3a3a3a; --border:#d8d1c4; --highlight:#6b4a2f; --highlight-light:#f0e6d8; --shadow:0 4px 14px rgba(0,0,0,.08); }
-  .dark-mode { --bg:#1a1a1a; --card:#242424; --text:#e8e8e8; --btn-bg:#2e2e2e; --btn-text:#d0d0d0; --border:#3a3a3a; --highlight:#d4a574; --highlight-light:#3a2e22; --shadow:0 4px 14px rgba(0,0,0,.4); }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.65; transition: background .2s, color .2s; }
-  .container { max-width: 920px; margin: 0 auto; padding: 0 18px 60px; }
-  header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:18px 0 14px; border-bottom:1px solid var(--border); margin-bottom:22px; }
-  header h1 { margin:0; font-size:1.15rem; font-weight:700; color:var(--highlight); }
-  .bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
-  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
-  .header-btns { display:flex; gap:6px; flex-wrap:wrap; }
-  .header-btns button { background:var(--btn-bg); color:var(--btn-text); border:1px solid var(--border); border-radius:8px; padding:6px 11px; cursor:pointer; font-size:.9rem; font-family:inherit; }
-  .header-btns button:hover { background:var(--highlight); color:#fff; }
-  .bd-disclaimer { background:var(--highlight-light); border-left:4px solid var(--highlight); border-radius:10px; padding:16px 20px; margin-bottom:22px; font-size:.95rem; }
-  .bd-disclaimer strong { color:var(--highlight); display:block; margin-bottom:6px; font-size:1rem; }
-  .bd-scope { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 24px; margin-bottom:30px; box-shadow:var(--shadow); }
-  .section-h { margin:36px 0 14px; font-size:1.2rem; color:var(--highlight); border-bottom:2px solid var(--highlight-light); padding-bottom:6px; }
-  .bd-entry { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:12px; box-shadow:var(--shadow); }
-  .bd-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
-  .bd-name { font-weight:700; font-size:1.04rem; color:var(--highlight); }
-  .bd-ref { display:inline-block; background:var(--highlight-light); color:var(--highlight); padding:2px 10px; border-radius:12px; font-size:.78rem; font-weight:600; text-decoration:none; border:1px solid var(--highlight-light); }
-  .bd-ref:hover { background:var(--highlight); color:#fff; }
-  .bd-body { font-size:.94rem; line-height:1.7; }
-  .bd-body p { margin:0 0 .7rem; }
-  .bd-body p:last-child { margin-bottom:0; }
-  .bd-app { margin-top:10px; padding:10px 14px; background:var(--highlight-light); border-left:3px solid var(--highlight); border-radius:6px; font-size:.9rem; font-style:italic; }
-  .bd-sup { margin-top:10px; font-size:.8rem; opacity:.75; font-style:italic; }
-  footer { text-align:center; margin-top:40px; padding-top:20px; border-top:1px solid var(--border); font-size:.85rem; opacity:.75; }
-  footer a { color:var(--highlight); }
-  .note-box { background:var(--highlight-light); border:2px solid var(--highlight); border-left:6px solid var(--highlight); border-radius:10px; padding:18px 22px; margin:18px 0; }
-  .note-box h3 { margin:0 0 10px; font-size:1.05rem; color:var(--highlight); }
-  .note-box p { margin:0 0 .7rem; font-size:.94rem; line-height:1.7; }
-  .note-box p:last-child { margin-bottom:0; }
-@media print {
-  :root, html.dark-mode {
-    --bg: #fff !important;
-    --surface: #fff !important;
-    --card: #fff !important;
-    --card-bg: #fff !important;
-    --text: #000 !important;
-    --muted: #444 !important;
-    --border: #ccc !important;
-    --highlight: #000 !important;
-    --highlight-light: #fff !important;
-    --sky: #333 !important;
-    --sky-light: #fff !important;
-    --btn-bg: #fff !important;
-    --btn-text: #000 !important;
-    --shadow: none !important;
-  }
-  html, body { background: #fff !important; color: #000 !important; }
-  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
-  .am-card, .am-hero .img, .verse-img, .chips a {
-    background: #fff !important;
-    border-color: #ccc !important;
-    color: #000 !important;
-    box-shadow: none !important;
-  }
-  a { color: #000 !important; text-decoration: none !important; }
-  a[href]::after { content: "" !important; }
-  body { font-size: 11.5pt; line-height: 1.45; }
-  @page { size: A4; margin: 18mm 16mm; }
-  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
-  .am-msg-closer::before { display: none !important; }
-}
+:root{--bg:#f6f1e6;--surface:#ffffff;--highlight:#8a6a2f;--highlight-light:#f3e3bf;--sky:#2e4a6b;--sky-light:#c9d6e8;--border:#d8cdb8;--text:#3a3630;--muted:#7a7266}
+.dark-mode{--bg:#15171c;--surface:#1e2128;--highlight:#d9b56a;--highlight-light:#2a2620;--sky:#8fb0d4;--sky-light:#2a3442;--border:#3a3740;--text:#e8e3d6;--muted:#a59f92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:1.02rem}
+.wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.am-head{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--highlight);margin-bottom:1rem}
+header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
+header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
+header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
+.am-byline{font-size:.95rem;color:var(--text);margin:.5rem 0 0;line-height:1.5}
+.am-byline span{font-size:.82rem;color:var(--muted)}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
+.header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
+.header-btns a:hover{background:var(--highlight-light)}
+.header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
+.header-btns button:hover{background:var(--highlight);color:#fff}
+.am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
+.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:180px}
+.am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
+.am-search-count{position:absolute;top:100%;right:0;margin-top:.25rem;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);white-space:nowrap}
+mark.am-hit{background:#e8b84b;color:#0b1a33;padding:0 .18em;border-radius:3px;font-weight:600}
+p{margin:0 0 1.15rem}
+section.am-block{margin:0 0 3.5rem}
+.am-sec-head{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.am-num{font-family:system-ui,sans-serif;font-size:2.2rem;font-weight:200;color:var(--sky);line-height:1}
+.am-sec-head h2{font-size:1.3rem;margin:0;color:var(--text);font-weight:600}
+.am-sec-head .ico{width:22px;height:22px;color:var(--highlight);flex:none;align-self:center}
+.am-card{display:flow-root;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;margin:0 0 1.2rem}
+.chips{display:block;margin:.4rem 0 0;padding:0;list-style:none}
+.chips li{margin:0 0 1.1rem;padding:0}
+.chips a{font-family:system-ui,sans-serif;font-size:.8rem;text-decoration:none;color:var(--highlight);background:var(--highlight-light);border:1px solid var(--border);border-radius:999px;padding:.32rem .8rem;display:inline-block}
+.chips a:hover{filter:brightness(.96)}
+.chip-note{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.2rem}
+.am-msg{max-width:820px;margin:0 auto 1.1rem;line-height:1.75;color:var(--text);opacity:.95}
+.am-note{border:1px solid var(--highlight);background:var(--surface);border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 0}
+.am-note h3{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--highlight);font-family:system-ui,sans-serif}
+.am-quote{background:var(--highlight-light);border-left:4px solid var(--highlight);padding:1.6rem 1.6rem 1.4rem;border-radius:0 16px 16px 0;margin:0 0 2rem;position:relative}
+.am-quote:before{content:"\201C";font-size:4.5rem;line-height:1;color:var(--highlight);opacity:.35;position:absolute;top:.2rem;left:1rem;font-family:Georgia,serif}
+.am-quote p{margin:0;font-size:1.08rem;padding-left:2.4rem}
+.colophon{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.9}
+.colophon a{color:var(--highlight);text-decoration:none}
+.return-lib{display:block;text-align:center;margin:2.5rem 0 1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.return-lib a{color:var(--highlight);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;background:var(--surface)}
+footer{text-align:center;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.8}
+footer a{color:var(--highlight);text-decoration:none}
+@media print{:root,html.dark-mode{--bg:#fff!important;--surface:#fff!important;--text:#000!important;--muted:#444!important;--border:#ccc!important;--highlight:#000!important;--highlight-light:#fff!important;--sky:#333!important}html,body{background:#fff!important;color:#000!important}.header-btns,.jc-tts,footer a{display:none!important}.am-card,.chips a{background:#fff!important;border-color:#ccc!important;color:#000!important;box-shadow:none!important}a{color:#000!important;text-decoration:none!important}a[href]::after{content:""!important}body{font-size:11.5pt;line-height:1.45}@page{size:A4;margin:18mm 16mm}h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}.am-card,li,blockquote,figure{break-inside:avoid;page-break-inside:avoid}}
+.jc-tts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent}
+.jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight)}
+.jc-tts::-webkit-scrollbar{height:6px}
+.jc-tts::-webkit-scrollbar-track{background:transparent}
+.jc-tts::-webkit-scrollbar-thumb{background:var(--highlight);border-radius:3px}
+.jc-tts::-webkit-scrollbar-thumb:hover{background:var(--sky)}
+mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-radius:3px;transition:background .3s ease}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-  <h1>&#128293; Sacrifice</h1>
-  <div class="header-btns">
-    <button id="darkToggle" type="button" title="Toggle dark mode">&#127769;</button>
-    <button id="fontDec" type="button" title="Smaller text">A&minus;</button>
-    <button id="fontInc" type="button" title="Larger text">A+</button>
-    <a href="index.html"><button type="button">&larr; Back</button></a>
-  </div>
-</header>
-<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+<div class="wrap">
 
-<div class="bd-disclaimer">
-  <strong>&#128293; This is a study book, not the Bible.</strong>
-  This is a study aid, not the Bible. It is meant to help you notice patterns, ask better questions, and open the actual Scriptures for yourself. Every summary here is a signpost, not a substitute&mdash;read the verses, sit with them, and let the text speak in its own voice. Where my words fall short, the Word does not.
-  <br><a href="bible.html">&rarr; Open the Bible</a>
-</div>
-
-<section class="bd-scope">
-  <h2>Disclaimer &amp; Scope</h2>
-  <p>This page is a thematic devotional study of sacrifice, physical and spiritual, not a technical exposition of the Levitical system and not a position paper on giving, tithing, or church finance. It follows the thread of Scripture from Abraham to Christ to the believer: that the physical offering is the visible sign, and the spiritual surrender is the accepted reality. The aim is to help you see that sacrifice is not primarily about what is given but about what is surrendered&mdash;and that what is placed on the altar belongs to God.</p>
-</section>
-
-<!-- BSH-BODY-START -->
-<h2 class="section-h">Sacrifice &mdash; A Thematic Study</h2>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">The Principle Stated</span><a class="bd-ref" href="bible.html?ref=1%20Samuel%2015:22" target="_blank" rel="noopener">1 Samuel 15:22 &nearr;</a></div>
-  <div class="bd-body">
-    <p>Sacrifice in Scripture is never merely an external act. From the beginning, God has weighed the heart behind the gift. The physical offering is the visible expression; the spiritual surrender is the accepted reality. Where the two are joined, heaven receives. Where the physical stands alone, it is empty.</p>
-    <p>Samuel said to Saul, &ldquo;To obey is better than sacrifice, and to heed is better than the fat of rams&rdquo; (1 Samuel 15:22). David said, &ldquo;The sacrifices of God are a broken spirit; a broken and contrite heart, O God, you will not despise&rdquo; (Psalm 51:17). The principle is stated at the beginning and echoed throughout Scripture: the heart is what God weighs, and the gift without the heart is nothing.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Before you give anything to God, give Him your heart&mdash;the gift without it is empty.</div>
-  <div class="bd-sup">Supporting references: Psalm 51:16-17; Isaiah 1:11-17; Micah 6:6-8</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">Cain and Abel &mdash; The First Sacrifice, The First Dividing Line</span><a class="bd-ref" href="bible.html?ref=Genesis%204:1-7" target="_blank" rel="noopener">Genesis 4:1-7 &nearr;</a></div>
-  <div class="bd-body">
-    <p>Both brothers brought offerings. Both were physical. But God looked with favour on Abel&rsquo;s and not on Cain&rsquo;s&mdash;because Abel brought by faith (Hebrews 11:4), and Cain&rsquo;s heart was wrong. The gift was similar; the heart was not. The first sacrifice in Scripture already teaches that the physical alone does not commend a person to God.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Examine your heart before you bring your gift&mdash;God sees the offerer, not only the offering.</div>
-  <div class="bd-sup">Supporting references: Hebrews 11:4; 1 John 3:12</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">Abraham and Isaac &mdash; The Physical Withheld, The Spiritual Accepted</span><a class="bd-ref" href="bible.html?ref=Genesis%2022:1-18" target="_blank" rel="noopener">Genesis 22:1-18 &nearr;</a></div>
-  <div class="bd-body">
-    <p>Abraham was commanded to offer Isaac. He travelled three days, built the altar, bound his son, raised the knife&mdash;and God stopped him. The ram was provided. Yet Scripture says Abraham <em>offered Isaac up</em> by faith (Hebrews 11:17-19). The spiritual sacrifice was complete before the physical was required. Isaac was preserved for Sarah&rsquo;s sake and for the promise, but heaven had already received the surrender of Abraham&rsquo;s heart.</p>
-    <p>Every blessing that followed&mdash;the covenant confirmed, the oath sworn, the nations promised&mdash;flowed from the accepted spiritual sacrifice, not from a physical death. The physical was withheld; the spiritual was accepted; the blessing followed.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> God may accept the surrender of your heart without consuming the gift itself&mdash;give Him the heart, and trust Him with the outcome.</div>
-  <div class="bd-sup">Supporting references: Hebrews 11:17-19; Genesis 22:15-18</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">The Levitical Offerings &mdash; Five Kinds, One Principle</span><a class="bd-ref" href="bible.html?ref=Leviticus%201-7" target="_blank" rel="noopener">Leviticus 1-7 &nearr;</a></div>
-  <div class="bd-body">
-    <p>The Old Testament sacrificial system had five main offerings, and each had a physical action and a spiritual meaning. The burnt offering was the whole animal consumed on the altar&mdash;total consecration, the offerer giving himself wholly to God. The grain offering was fine flour, oil, and frankincense&mdash;thanksgiving and dedication of labour and produce. The peace offering was an animal shared between altar, priest, and offerer&mdash;fellowship and reconciliation with God and others. The sin offering was blood poured out for atonement&mdash;repentance and cleansing from guilt. The guilt offering was restitution plus sacrifice&mdash;atonement for specific wrongs and restored relationship.</p>
-    <p>Each offering had a physical action and a spiritual meaning. The physical was the vehicle; the spiritual was the point. The blood of bulls and goats could not take away sins (Hebrews 10:4), but it pointed forward to the One who could.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Look past the ritual to the reality&mdash;every offering points to Christ, and every gift points to the heart.</div>
-  <div class="bd-sup">Supporting references: Leviticus 1-7; Hebrews 10:1-14</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">The Widow&rsquo;s Mite &mdash; The Measure Is the Heart, Not the Amount</span><a class="bd-ref" href="bible.html?ref=Mark%2012:41-44" target="_blank" rel="noopener">Mark 12:41-44 &nearr;</a></div>
-  <div class="bd-body">
-    <p>Many rich people gave large amounts. A poor widow gave two small copper coins. Jesus said she gave more than all of them&mdash;because she gave out of her poverty, all she had. The physical amount was small; the spiritual surrender was total. Heaven weighed the heart.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Do not measure your giving by the amount&mdash;measure it by what it costs you and by the heart behind it.</div>
-  <div class="bd-sup">Supporting references: Luke 21:1-4; 2 Corinthians 9:7</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">David &mdash; The Heart Above the Altar</span><a class="bd-ref" href="bible.html?ref=Psalm%2051" target="_blank" rel="noopener">Psalm 51 &nearr;</a></div>
-  <div class="bd-body">
-    <p>After his sin with Bathsheba, David understood. He did not say, &ldquo;I will bring more sacrifices.&rdquo; He said, &ldquo;You do not delight in sacrifice&hellip; My sacrifice, O God, is a broken spirit.&rdquo; He knew the altar could hold an animal but not a heart. The physical without the spiritual is worthless.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> When you have sinned, do not hide behind religious activity&mdash;bring God the broken heart He will not despise.</div>
-  <div class="bd-sup">Supporting references: Psalm 51:16-17; 2 Corinthians 7:10</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">Micah &mdash; The Summary of the Matter</span><a class="bd-ref" href="bible.html?ref=Micah%206:6-8" target="_blank" rel="noopener">Micah 6:6-8 &nearr;</a></div>
-  <div class="bd-body">
-    <p>The prophet weighs the most costly physical offerings&mdash;thousands of rams, ten thousand rivers of oil, even the firstborn&mdash;and says: what God wants is the heart. &ldquo;He has shown you, O man, what is good. And what does the LORD require of you? To act justly, to love mercy, and to walk humbly with your God&rdquo; (Micah 6:8).</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Justice, mercy, and humility are the sacrifice God receives&mdash;give them as readily as you give your gifts.</div>
-  <div class="bd-sup">Supporting references: Micah 6:6-8; Hosea 6:6; Matthew 9:13</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">Christ &mdash; The Once-for-All Sacrifice</span><a class="bd-ref" href="bible.html?ref=Hebrews%2010:1-14" target="_blank" rel="noopener">Hebrews 10:1-14 &nearr;</a></div>
-  <div class="bd-body">
-    <p>Every Old Testament sacrifice pointed forward to Him. He is the physical and the spiritual in one person&mdash;truly offered, truly received. His sacrifice did what no animal could: it cleansed the conscience and perfected forever those who are being sanctified. The shadow gave way to the substance. On the cross He disarmed the powers and authorities and triumphed over them (Colossians 2:15), and by His death He destroyed him who holds the power of death, that is, the devil (Hebrews 2:14-15).</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Rest in Christ&rsquo;s finished sacrifice&mdash;there is nothing left to add to it, and nothing left to prove by yours.</div>
-  <div class="bd-sup">Supporting references: Hebrews 10:10-14; Colossians 2:15; 1 John 3:8</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">The Believer&rsquo;s Living Sacrifice</span><a class="bd-ref" href="bible.html?ref=Romans%2012:1-2" target="_blank" rel="noopener">Romans 12:1-2 &nearr;</a></div>
-  <div class="bd-body">
-    <p>Paul urges believers, in view of God&rsquo;s mercy, to offer their bodies as a living sacrifice, holy and pleasing to God&mdash;their true worship. The physical is the body&mdash;real, concrete, lived. The spiritual is the mind&mdash;renewed, transformed. Both together. Peter calls believers a holy priesthood, offering spiritual sacrifices acceptable to God through Jesus Christ (1 Peter 2:5, 9). The physical is the life lived; the spiritual is the offering of praise, obedience, service, and love&mdash;accepted because of Christ.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Offer your body, your day, your attention&mdash;the living sacrifice is given not once but daily.</div>
-  <div class="bd-sup">Supporting references: Romans 12:1-2; 1 Peter 2:4-5, 9</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">The Sacrifice of Praise</span><a class="bd-ref" href="bible.html?ref=Hebrews%2013:15-16" target="_blank" rel="noopener">Hebrews 13:15-16 &nearr;</a></div>
-  <div class="bd-body">
-    <p>Praise is called a sacrifice because it costs something. It is easy to praise when all is well; it is a sacrifice when the heart is heavy, when circumstances are hard, when the song feels forced. The physical is the voice, the song, the lifted hands, the spoken word. The spiritual is the trust, the love, the faith that praises God not for what He gives but for who He is. That is the sacrifice of praise&mdash;a physical act flowing from a heart that chooses to worship. It is accepted in heaven, and it changes the one who offers it.</p>
-  </div>
-  <div class="bd-app"><strong>Application:</strong> Praise God today, not only when it is easy&mdash;the sacrifice of praise is the offering of a heart that trusts Him in the dark.</div>
-  <div class="bd-sup">Supporting references: Hebrews 13:15-16; Psalm 116:17; Psalm 50:14, 23</div>
-</div>
-
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">The Solemn Note &mdash; What Is Placed on the Altar Belongs to God</span><a class="bd-ref" href="bible.html?ref=Acts%205:1-11" target="_blank" rel="noopener">Acts 5:1-11 &nearr;</a></div>
-  <div class="bd-body">
-    <div class="note-box">
-      <h3>&#9888;&#65039; A Solemn Note to Every Christian Who Gives</h3>
-      <p><strong>What is placed on the altar ceases to be yours.</strong> The money, the food, the produce, the item&mdash;whatever it is&mdash;once it is offered to God, it is no longer the giver&rsquo;s possession. It belongs to Him. It has passed from your hand to His. To reach back for it is not to retrieve a gift; it is to take what is holy and treat it as common.</p>
-      <p>The Law itself shows the seriousness of this. In Leviticus 27, when something was vowed or dedicated to the Lord, it became holy&mdash;it was no longer the giver&rsquo;s to reclaim freely. If the giver wanted it back, a redemption price was required, with a fifth added (Leviticus 27:13, 15, 19, 31). Some things&mdash;the devoted things (v. 28)&mdash;could not be redeemed at all. The principle is plain: <strong>what is given to God is not a loan, and taking it back costs more than giving it did.</strong> The altar is not a shelf where gifts are stored until the giver changes his mind. It is the place where a thing passes from the hand of man to the hand of God.</p>
-      <p>Scripture is clear on this. When Ananias and Sapphira sold their field and brought part of the money while claiming it was all, they were not judged for giving too little&mdash;they were judged for <em>taking back what they had already dedicated to God</em> (Acts 5:1-11). When Achan took from what had been devoted to the Lord, the whole camp suffered (Joshua 7). What is given to God is not a loan; it is a surrender. It does not come back to the giver by right.</p>
-      <p>This is why the altar must be approached with reverence. The person who gives and then wishes they had not, or who seeks to reclaim what was offered, does not merely change their mind&mdash;they place themselves on the wrong side of God. They treat a holy offering as though it were still theirs to command. The physical object may still be in the church&rsquo;s keeping, but the moment of offering sealed it. It is the Lord&rsquo;s.</p>
-      <p><strong>Give thoughtfully. Give willingly. Give once, and do not reach back.</strong> What is offered to God is accepted in heaven&mdash;and it is no longer yours to reclaim. That is the seriousness of the altar. &ldquo;It is a fearful thing to fall into the hands of the living God&rdquo; (Hebrews 10:31)&mdash;and a holy thing to place something in them and leave it there.</p>
+  <header class="am-head">
+    <img src="img/helper.png" alt="Heavenly Wonders Ministry" class="am-header-img">
+    <div class="kicker">A Publication · Bible Study Helper</div>
+    <h1>Sacrifice</h1>
+    <p class="sub">A thematic devotional study — the physical offering is the visible sign, the spiritual surrender is the accepted reality</p>
+    <p class="am-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+    <div class="header-btns">
+      <button id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button id="fontDec" title="Smaller text">A−</button>
+      <button id="fontInc" title="Larger text">A+</button>
+      <a href="index.html">← Helper</a>
+      <a href="bible.html">Open the Bible →</a>
+      <span class="am-search-wrap"><input id="amSearch" type="search" placeholder="Search…" autocomplete="off" class="am-search-input"><span id="amSearchCount" class="am-search-count"></span></span>
     </div>
+  </header>
+  <div class="jc-tts" id="jcTtsRow">
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
+    <select id="jcVoice" title="Choose voice"></select>
+    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
   </div>
-  <div class="bd-app"><strong>Application:</strong> When you give to God, let it go&mdash;what is placed on the altar belongs to Him, and reaching back places you on the wrong side of the altar.</div>
-  <div class="bd-sup">Supporting references: Acts 5:1-11; Joshua 7; Leviticus 27:13, 15, 19, 28, 31; Hebrews 10:31</div>
-</div>
 
-<div class="bd-entry">
-  <div class="bd-head"><span class="bd-name">The Doctrine Summarised</span><a class="bd-ref" href="bible.html?ref=Romans%2012:1" target="_blank" rel="noopener">Romans 12:1 &nearr;</a></div>
-  <div class="bd-body">
-    <p><strong>1.</strong> Sacrifice is not primarily about what is given; it is about what is surrendered. The object is the vehicle; the heart is the offering.</p>
-    <p><strong>2.</strong> The physical is the visible sign; the spiritual is the accepted reality. The altar holds the gift; heaven holds the heart.</p>
-    <p><strong>3.</strong> God can accept the spiritual without consuming the physical&mdash;as with Isaac&mdash;or receive both, as with the ram. The physical is not the point; the surrender is.</p>
-    <p><strong>4.</strong> The eternal accounting is not the earthly accounting. What is received in heaven may never be seen on earth. We must not measure sacrifice by results; we must measure it by the heart.</p>
-    <p><strong>5.</strong> The physical without the spiritual is religious performance&mdash;Cain, the Pharisees, Ananias and Sapphira, the multiplied offerings of Isaiah&rsquo;s day.</p>
-    <p><strong>6.</strong> The spiritual without the physical is empty sentiment&mdash;&ldquo;faith without works is dead&rdquo; (James 2:17).</p>
-    <p><strong>7.</strong> True sacrifice is both at once&mdash;a real, costly, concrete act flowing from a heart of love, obedience, and faith. That is the pattern of Abraham, the widow, the Philippians, and Christ Himself.</p>
-    <p><strong>8.</strong> Blessing follows the accepted sacrifice&mdash;in God&rsquo;s timing, in God&rsquo;s form, not always in the form the giver expected.</p>
+  <section class="am-block">
+    <p>This page is a thematic devotional study of sacrifice, physical and spiritual, not a technical exposition of the Levitical system and not a position paper on giving, tithing, or church finance. It follows the thread of Scripture from Abraham to Christ to the believer: that the physical offering is the visible sign, and the spiritual surrender is the accepted reality. The aim is to help you see that sacrifice is not primarily about what is given but about what is surrendered&mdash;and that what is placed on the altar belongs to God.</p>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">01</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Principle Stated</h2>
+    </div>
+    <p class="am-msg">Sacrifice in Scripture is never merely an external act. From the beginning, God has weighed the heart behind the gift. The physical offering is the visible expression; the spiritual surrender is the accepted reality. Where the two are joined, heaven receives. Where the physical stands alone, it is empty.</p>
+    <p class="am-msg">Samuel said to Saul, &ldquo;To obey is better than sacrifice, and to heed is better than the fat of rams&rdquo; (1 Samuel 15:22). David said, &ldquo;The sacrifices of God are a broken spirit; a broken and contrite heart, O God, you will not despise&rdquo; (Psalm 51:17). The principle is stated at the beginning and echoed throughout Scripture: the heart is what God weighs, and the gift without the heart is nothing.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=1%20Samuel%2015:22" target="_blank" rel="noopener">1 Samuel 15:22</a><span class="chip-note">Supporting references: Psalm 51:16-17; Isaiah 1:11-17; Micah 6:6-8</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Before you give anything to God, give Him your heart&mdash;the gift without it is empty.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">02</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Cain and Abel &mdash; The First Sacrifice, The First Dividing Line</h2>
+    </div>
+    <p class="am-msg">Both brothers brought offerings. Both were physical. But God looked with favour on Abel&rsquo;s and not on Cain&rsquo;s&mdash;because Abel brought by faith (Hebrews 11:4), and Cain&rsquo;s heart was wrong. The gift was similar; the heart was not. The first sacrifice in Scripture already teaches that the physical alone does not commend a person to God.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%204:1-7" target="_blank" rel="noopener">Genesis 4:1-7</a><span class="chip-note">Supporting references: Hebrews 11:4; 1 John 3:12</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Examine your heart before you bring your gift&mdash;God sees the offerer, not only the offering.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">03</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Abraham and Isaac &mdash; The Physical Withheld, The Spiritual Accepted</h2>
+    </div>
+    <p class="am-msg">Abraham was commanded to offer Isaac. He travelled three days, built the altar, bound his son, raised the knife&mdash;and God stopped him. The ram was provided. Yet Scripture says Abraham offered Isaac up by faith (Hebrews 11:17-19). The spiritual sacrifice was complete before the physical was required. Isaac was preserved for Sarah&rsquo;s sake and for the promise, but heaven had already received the surrender of Abraham&rsquo;s heart.</p>
+    <p class="am-msg">Every blessing that followed&mdash;the covenant confirmed, the oath sworn, the nations promised&mdash;flowed from the accepted spiritual sacrifice, not from a physical death. The physical was withheld; the spiritual was accepted; the blessing followed.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%2022:1-18" target="_blank" rel="noopener">Genesis 22:1-18</a><span class="chip-note">Supporting references: Hebrews 11:17-19; Genesis 22:15-18</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>God may accept the surrender of your heart without consuming the gift itself&mdash;give Him the heart, and trust Him with the outcome.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">04</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Levitical Offerings &mdash; Five Kinds, One Principle</h2>
+    </div>
+    <p class="am-msg">The Old Testament sacrificial system had five main offerings, and each had a physical action and a spiritual meaning. The burnt offering was the whole animal consumed on the altar&mdash;total consecration, the offerer giving himself wholly to God. The grain offering was fine flour, oil, and frankincense&mdash;thanksgiving and dedication of labour and produce. The peace offering was an animal shared between altar, priest, and offerer&mdash;fellowship and reconciliation with God and others. The sin offering was blood poured out for atonement&mdash;repentance and cleansing from guilt. The guilt offering was restitution plus sacrifice&mdash;atonement for specific wrongs and restored relationship.</p>
+    <p class="am-msg">Each offering had a physical action and a spiritual meaning. The physical was the vehicle; the spiritual was the point. The blood of bulls and goats could not take away sins (Hebrews 10:4), but it pointed forward to the One who could.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Leviticus%201-7" target="_blank" rel="noopener">Leviticus 1-7</a><span class="chip-note">Supporting references: Leviticus 1-7; Hebrews 10:1-14</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Look past the ritual to the reality&mdash;every offering points to Christ, and every gift points to the heart.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">05</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Widow&rsquo;s Mite &mdash; The Measure Is the Heart, Not the Amount</h2>
+    </div>
+    <p class="am-msg">Many rich people gave large amounts. A poor widow gave two small copper coins. Jesus said she gave more than all of them&mdash;because she gave out of her poverty, all she had. The physical amount was small; the spiritual surrender was total. Heaven weighed the heart.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Mark%2012:41-44" target="_blank" rel="noopener">Mark 12:41-44</a><span class="chip-note">Supporting references: Luke 21:1-4; 2 Corinthians 9:7</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Do not measure your giving by the amount&mdash;measure it by what it costs you and by the heart behind it.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">06</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>David &mdash; The Heart Above the Altar</h2>
+    </div>
+    <p class="am-msg">After his sin with Bathsheba, David understood. He did not say, &ldquo;I will bring more sacrifices.&rdquo; He said, &ldquo;You do not delight in sacrifice&hellip; My sacrifice, O God, is a broken spirit.&rdquo; He knew the altar could hold an animal but not a heart. The physical without the spiritual is worthless.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Psalm%2051" target="_blank" rel="noopener">Psalm 51</a><span class="chip-note">Supporting references: Psalm 51:16-17; 2 Corinthians 7:10</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When you have sinned, do not hide behind religious activity&mdash;bring God the broken heart He will not despise.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">07</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Micah &mdash; The Summary of the Matter</h2>
+    </div>
+    <p class="am-msg">The prophet weighs the most costly physical offerings&mdash;thousands of rams, ten thousand rivers of oil, even the firstborn&mdash;and says: what God wants is the heart. &ldquo;He has shown you, O man, what is good. And what does the LORD require of you? To act justly, to love mercy, and to walk humbly with your God&rdquo; (Micah 6:8).</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Micah%206:6-8" target="_blank" rel="noopener">Micah 6:6-8</a><span class="chip-note">Supporting references: Micah 6:6-8; Hosea 6:6; Matthew 9:13</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Justice, mercy, and humility are the sacrifice God receives&mdash;give them as readily as you give your gifts.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">08</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Christ &mdash; The Once-for-All Sacrifice</h2>
+    </div>
+    <p class="am-msg">Every Old Testament sacrifice pointed forward to Him. He is the physical and the spiritual in one person&mdash;truly offered, truly received. His sacrifice did what no animal could: it cleansed the conscience and perfected forever those who are being sanctified. The shadow gave way to the substance. On the cross He disarmed the powers and authorities and triumphed over them (Colossians 2:15), and by His death He destroyed him who holds the power of death, that is, the devil (Hebrews 2:14-15).</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Hebrews%2010:1-14" target="_blank" rel="noopener">Hebrews 10:1-14</a><span class="chip-note">Supporting references: Hebrews 10:10-14; Colossians 2:15; 1 John 3:8</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Rest in Christ&rsquo;s finished sacrifice&mdash;there is nothing left to add to it, and nothing left to prove by yours.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">09</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Believer&rsquo;s Living Sacrifice</h2>
+    </div>
+    <p class="am-msg">Paul urges believers, in view of God&rsquo;s mercy, to offer their bodies as a living sacrifice, holy and pleasing to God&mdash;their true worship. The physical is the body&mdash;real, concrete, lived. The spiritual is the mind&mdash;renewed, transformed. Both together. Peter calls believers a holy priesthood, offering spiritual sacrifices acceptable to God through Jesus Christ (1 Peter 2:5, 9). The physical is the life lived; the spiritual is the offering of praise, obedience, service, and love&mdash;accepted because of Christ.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Romans%2012:1-2" target="_blank" rel="noopener">Romans 12:1-2</a><span class="chip-note">Supporting references: Romans 12:1-2; 1 Peter 2:4-5, 9</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Offer your body, your day, your attention&mdash;the living sacrifice is given not once but daily.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">10</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Sacrifice of Praise</h2>
+    </div>
+    <p class="am-msg">Praise is called a sacrifice because it costs something. It is easy to praise when all is well; it is a sacrifice when the heart is heavy, when circumstances are hard, when the song feels forced. The physical is the voice, the song, the lifted hands, the spoken word. The spiritual is the trust, the love, the faith that praises God not for what He gives but for who He is. That is the sacrifice of praise&mdash;a physical act flowing from a heart that chooses to worship. It is accepted in heaven, and it changes the one who offers it.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Hebrews%2013:15-16" target="_blank" rel="noopener">Hebrews 13:15-16</a><span class="chip-note">Supporting references: Hebrews 13:15-16; Psalm 116:17; Psalm 50:14, 23</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Praise God today, not only when it is easy&mdash;the sacrifice of praise is the offering of a heart that trusts Him in the dark.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">11</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Solemn Note &mdash; What Is Placed on the Altar Belongs to God</h2>
+    </div>
+    <p class="am-msg"><strong>What is placed on the altar ceases to be yours.</strong> The money, the food, the produce, the item&mdash;whatever it is&mdash;once it is offered to God, it is no longer the giver&rsquo;s possession. It belongs to Him. It has passed from your hand to His. To reach back for it is not to retrieve a gift; it is to take what is holy and treat it as common.</p>
+    <p class="am-msg">The Law itself shows the seriousness of this. In Leviticus 27, when something was vowed or dedicated to the Lord, it became holy&mdash;it was no longer the giver&rsquo;s to reclaim freely. If the giver wanted it back, a redemption price was required, with a fifth added (Leviticus 27:13, 15, 19, 31). Some things&mdash;the devoted things (v. 28)&mdash;could not be redeemed at all. The principle is plain: <strong>what is given to God is not a loan, and taking it back costs more than giving it did.</strong></p>
+    <p class="am-msg">Scripture is clear on this. When Ananias and Sapphira sold their field and brought part of the money while claiming it was all, they were not judged for giving too little&mdash;they were judged for taking back what they had already dedicated to God (Acts 5:1-11). When Achan took from what had been devoted to the Lord, the whole camp suffered (Joshua 7). What is given to God is not a loan; it is a surrender.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%205:1-11" target="_blank" rel="noopener">Acts 5:1-11</a><span class="chip-note">Supporting references: Acts 5:1-11; Joshua 7; Leviticus 27:13, 15, 19, 28, 31; Hebrews 10:31</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When you give to God, let it go&mdash;what is placed on the altar belongs to Him, and reaching back places you on the wrong side of the altar.</p></div>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">12</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Doctrine Summarised</h2>
+    </div>
+    <p class="am-msg"><strong>1.</strong> Sacrifice is not primarily about what is given; it is about what is surrendered. The object is the vehicle; the heart is the offering.</p>
+    <p class="am-msg"><strong>2.</strong> The physical is the visible sign; the spiritual is the accepted reality. The altar holds the gift; heaven holds the heart.</p>
+    <p class="am-msg"><strong>3.</strong> God can accept the spiritual without consuming the physical&mdash;as with Isaac&mdash;or receive both, as with the ram. The physical is not the point; the surrender is.</p>
+    <p class="am-msg"><strong>4.</strong> The eternal accounting is not the earthly accounting. What is received in heaven may never be seen on earth. We must not measure sacrifice by results; we must measure it by the heart.</p>
+    <p class="am-msg"><strong>5.</strong> The physical without the spiritual is religious performance&mdash;Cain, the Pharisees, Ananias and Sapphira, the multiplied offerings of Isaiah&rsquo;s day.</p>
+    <p class="am-msg"><strong>6.</strong> The spiritual without the physical is empty sentiment&mdash;&ldquo;faith without works is dead&rdquo; (James 2:17).</p>
+    <p class="am-msg"><strong>7.</strong> True sacrifice is both at once&mdash;a real, costly, concrete act flowing from a heart of love, obedience, and faith. That is the pattern of Abraham, the widow, the Philippians, and Christ Himself.</p>
+    <p class="am-msg"><strong>8.</strong> Blessing follows the accepted sacrifice&mdash;in God&rsquo;s timing, in God&rsquo;s form, not always in the form the giver expected.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Romans%2012:1" target="_blank" rel="noopener">Romans 12:1</a><span class="chip-note">Supporting references: 1 Samuel 15:22; Psalm 51:17; Romans 12:1-2; James 2:17</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Weigh your giving by the heart, not the amount&mdash;and trust God with the outcome.</p></div>
+    </div>
+  </section>
+
+
+
+  <div class="am-quote">
+    <p>What is placed on the altar belongs to God — reaching back places you on the wrong side of the altar.</p>
   </div>
-  <div class="bd-app"><strong>Application:</strong> Weigh your giving by the heart, not the amount&mdash;and trust God with the outcome.</div>
-  <div class="bd-sup">Supporting references: 1 Samuel 15:22; Psalm 51:17; Romans 12:1-2; James 2:17</div>
-</div>
 
-<!-- BSH-BODY-END -->
-<!-- BSH-RETURN-LIB-START -->
-<div style="text-align:center;margin:32px 0 8px;">
-  <a href="index.html#scripture-library" class="bsh-return-library">📚 Return to Publications Library</a>
-</div>
-<style>.bsh-return-library{display:inline-block;padding:10px 22px;background:var(--highlight,#2c6e49);color:#fff;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;}.bsh-return-library:hover{opacity:.88;}</style>
-<!-- BSH-RETURN-LIB-END -->
+  <div class="colophon">
+    Pastor John Ndolo<br>
+    Heavenly Wonders Ministry | <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> | <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a><br>
+    biblestudyprograme@gmail.com · WhatsApp +254112168732
+  </div>
 
-<footer>
-  &copy; 2026 Safari Softwares &mdash; Bible Study Helper &mdash; Sacrifice<br>
-  This is a study aid, not the Bible. <a href="bible.html">Open the Bible &rarr;</a>
-</footer>
+  <!-- BSH-RETURN-LIB-START -->
+  <div class="return-lib"><a href="index.html#scripture-library">← Back to Publications Library</a></div>
+  <!-- BSH-RETURN-LIB-END -->
+
+  <footer>
+    © 2026 Safari Softwares — Bible Study Helper — Sacrifice<br>
+    This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
+  </footer>
+
 </div>
 <script>
 (function () {
@@ -247,15 +316,106 @@
     localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light');
   });
   var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
-  function applySize() {
-    root.style.fontSize = size + '%';
-    localStorage.setItem('bsh_fontsize', String(size));
-  }
+  function applySize() { root.style.fontSize = size + '%'; localStorage.setItem('bsh_fontsize', String(size)); }
   applySize();
-  var inc = document.getElementById('fontInc');
-  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc'), dec = document.getElementById('fontDec');
   if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
   if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
+  var amSearchInput = document.getElementById('amSearch');
+  var amSearchCount = document.getElementById('amSearchCount');
+  if (amSearchInput) {
+    var amSections = Array.prototype.slice.call(document.querySelectorAll('section.am-block'));
+    function clearMarks(r){r.querySelectorAll('mark.am-hit').forEach(function(m){var t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m);});r.normalize();}
+    function markMatches(r,q){if(!q)return;var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null);var n,nodes=[];while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.trim()&&re.test(n.nodeValue))nodes.push(n);}nodes.forEach(function(node){var frag=document.createDocumentFragment();var text=node.nodeValue;var last=0,m;re.lastIndex=0;while((m=re.exec(text))!==null){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));var mark=document.createElement('mark');mark.className='am-hit';mark.textContent=m[0];frag.appendChild(mark);last=m.index+m[0].length;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node);});}
+    amSearchInput.addEventListener('input', function () {
+      var q = amSearchInput.value.trim(); var ql = q.toLowerCase();
+      clearMarks(document.body);
+      var vis = 0;
+      amSections.forEach(function (sec) {
+        if (!ql) { sec.style.display = ''; vis++; return; }
+        var hit = sec.textContent.toLowerCase().indexOf(ql) !== -1;
+        sec.style.display = hit ? '' : 'none';
+        if (hit) vis++;
+      });
+      if (ql) markMatches(document.body, q);
+      amSearchCount.textContent = ql ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, speakToken=0;
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function bodyText(){
+    var c=document.body.cloneNode(true);
+    c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function highlightAndScroll(chunkText){
+    try{
+      document.querySelectorAll('mark.jc-read').forEach(function(mk){
+        var parent = mk.parentNode;
+        parent.replaceChild(document.createTextNode(mk.textContent), mk);
+        parent.normalize();
+      });
+      if (!chunkText) return;
+      var frag = chunkText.trim().slice(0, 30);
+      if (frag.length < 8) return;
+      var containers = document.querySelectorAll('section.am-block, .am-msg, .am-card, p');
+      var target = null;
+      for (var i = 0; i < containers.length; i++) {
+        if (containers[i].textContent.indexOf(frag) !== -1) { target = containers[i]; break; }
+      }
+      if (!target) return;
+      var chunkLen = chunkText.length;
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      var fullText = target.textContent;
+      var start = fullText.indexOf(chunkText.trim().slice(0, 40));
+      if (start < 0) start = fullText.indexOf(frag);
+      if (start < 0) return;
+      var end = start + chunkLen;
+      var pos = 0, firstMark = null;
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        var nodeStart = pos, nodeEnd = pos + node.nodeValue.length;
+        pos = nodeEnd;
+        if (nodeEnd <= start) continue;
+        if (nodeStart >= end) break;
+        var localStart = Math.max(0, start - nodeStart);
+        var localEnd = Math.min(node.nodeValue.length, end - nodeStart);
+        if (localEnd <= localStart) continue;
+        var before = node.nodeValue.slice(0, localStart);
+        var mid = node.nodeValue.slice(localStart, localEnd);
+        var after = node.nodeValue.slice(localEnd);
+        var frag2 = document.createDocumentFragment();
+        if (before) frag2.appendChild(document.createTextNode(before));
+        var mk = document.createElement('mark');
+        mk.className = 'jc-read';
+        mk.textContent = mid;
+        frag2.appendChild(mk);
+        if (!firstMark) firstMark = mk;
+        if (after) frag2.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag2, node);
+      }
+      if (firstMark) firstMark.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(e){}
+  }
+  function nextChunk(token){ if (token !== speakToken) return; if (qi >= queue.length) { setReading(false); resetPause(); return; } highlightAndScroll(queue[qi]); var u = makeUtter(queue[qi]); u.onend = function(){ qi++; nextChunk(token); }; u.onerror = function(){ qi++; nextChunk(token); }; window.speechSynthesis.speak(u); }
+  function speak(text, startAt){ if(!text) return; lastText=text; resetPause(); speakToken++; var token = speakToken; try { window.speechSynthesis.cancel(); } catch(e){} queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text]; var chunks=[], cur=''; queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; }); if (cur) chunks.push(cur); queue = chunks; qi = (startAt||0); if (qi >= queue.length) qi = 0; setReading(true); nextChunk(token); }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', function(){ stopReading(); document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); });
+  pauseBtn.addEventListener('click', function(){ if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return; if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; } else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; } });
+  function loadVoices(){ voiceList=window.speechSynthesis.getVoices()||[]; if(!vsel) return; vsel.innerHTML=''; voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); }); var saved=localStorage.getItem('bsh_voice'); if(saved && voiceList[saved]) vsel.value=saved; }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 <script src="music.js" defer></script>

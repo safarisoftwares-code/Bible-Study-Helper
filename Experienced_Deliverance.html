@@ -1,169 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Experienced Deliverance — Bible Study Helper</title>
 <style>
-  :root {
-    --bg: #f7f4ef; --card-bg: #ffffff; --text: #2c2c2c;
-    --btn-bg: #f0ece4; --btn-text: #3a3a3a; --border: #d8d1c4;
-    --highlight: #6b4a2f; --highlight-light: #f0e6d8;
-    --shadow: 0 4px 14px rgba(0,0,0,.08);
-  }
-  .dark-mode {
-    --bg: #1a1a1a; --card-bg: #242424; --text: #e8e8e8;
-    --btn-bg: #2e2e2e; --btn-text: #d0d0d0; --border: #3a3a3a;
-    --highlight: #d4a574; --highlight-light: #3a2e22;
-    --shadow: 0 4px 14px rgba(0,0,0,.4);
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height:1.65; transition: background .2s, color .2s; }
-  .container { max-width: 920px; margin: 0 auto; padding: 0 18px 60px; }
-  header { display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:10px; padding:18px 0 14px;
-    border-bottom:1px solid var(--border); margin-bottom:22px; }
-  header h1 { margin:0; font-size:1.15rem; font-weight:700; color:var(--highlight); }
-  .bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
-  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
-  .header-btns { display:flex; gap:6px; flex-wrap:wrap; }
-  .header-btns button { background:var(--btn-bg); color:var(--btn-text);
-    border:1px solid var(--border); border-radius:8px; padding:6px 11px;
-    cursor:pointer; font-size:.9rem; font-family:inherit; }
-  .header-btns button:hover { background:var(--highlight); color:#fff; }
-  .header-btns a { background:var(--btn-bg); color:var(--btn-text);
-    border:1px solid var(--border); border-radius:8px; padding:6px 11px;
-    text-decoration:none; font-size:.9rem; }
-  .header-btns a:hover { background:var(--highlight); color:#fff; }
-  .intro { background:var(--highlight-light); border-left:4px solid var(--highlight);
-    border-radius:10px; padding:16px 20px; margin-bottom:26px; font-size:.95rem; }
-  h2.section-h { margin:36px 0 14px; font-size:1.2rem; color:var(--highlight);
-    border-bottom:2px solid var(--highlight-light); padding-bottom:6px; }
-  h3.entry-h { margin:26px 0 8px; font-size:1.02rem; color:var(--text);
-    border-left:4px solid var(--highlight); padding-left:10px; }
-  p { margin:0 0 12px; font-size:.95rem; }
-  .ref a { color:var(--highlight); font-weight:600; text-decoration:none; }
-  .ref a:hover { text-decoration:underline; }
-  .app { font-style:italic; color:var(--highlight); font-weight:600;
-    font-size:.92rem; }
-  .stop { background:var(--card-bg); border:1px solid var(--border);
-    border-radius:12px; padding:16px 22px; margin:22px 0;
-    box-shadow:var(--shadow); }
-  .stop ul { margin:8px 0 0; padding-left:22px; }
-  .stop li { margin-bottom:8px; font-size:.93rem; }
-  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border);
-    text-align:center; font-size:.85rem; color:var(--highlight); }
-  footer a { color:var(--highlight); font-weight:600; text-decoration:none; }
-  footer a:hover { text-decoration:underline; }
-@media print {
-  :root, html.dark-mode {
-    --bg: #fff !important;
-    --surface: #fff !important;
-    --card: #fff !important;
-    --card-bg: #fff !important;
-    --text: #000 !important;
-    --muted: #444 !important;
-    --border: #ccc !important;
-    --highlight: #000 !important;
-    --highlight-light: #fff !important;
-    --sky: #333 !important;
-    --sky-light: #fff !important;
-    --btn-bg: #fff !important;
-    --btn-text: #000 !important;
-    --shadow: none !important;
-  }
-  html, body { background: #fff !important; color: #000 !important; }
-  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
-  .am-card, .am-hero .img, .verse-img, .chips a {
-    background: #fff !important;
-    border-color: #ccc !important;
-    color: #000 !important;
-    box-shadow: none !important;
-  }
-  a { color: #000 !important; text-decoration: none !important; }
-  a[href]::after { content: "" !important; }
-  body { font-size: 11.5pt; line-height: 1.45; }
-  @page { size: A4; margin: 18mm 16mm; }
-  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
-  .am-msg-closer::before { display: none !important; }
-}
+:root{--bg:#f6f1e6;--surface:#ffffff;--highlight:#8a6a2f;--highlight-light:#f3e3bf;--sky:#2e4a6b;--sky-light:#c9d6e8;--border:#d8cdb8;--text:#3a3630;--muted:#7a7266}
+.dark-mode{--bg:#15171c;--surface:#1e2128;--highlight:#d9b56a;--highlight-light:#2a2620;--sky:#8fb0d4;--sky-light:#2a3442;--border:#3a3740;--text:#e8e3d6;--muted:#a59f92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:1.02rem}
+.wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.am-head{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--highlight);margin-bottom:1rem}
+header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
+header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
+header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
+.am-byline{font-size:.95rem;color:var(--text);margin:.5rem 0 0;line-height:1.5}
+.am-byline span{font-size:.82rem;color:var(--muted)}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
+.header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
+.header-btns a:hover{background:var(--highlight-light)}
+.header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
+.header-btns button:hover{background:var(--highlight);color:#fff}
+.am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
+.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:180px}
+.am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
+.am-search-count{position:absolute;top:100%;right:0;margin-top:.25rem;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);white-space:nowrap}
+mark.am-hit{background:#e8b84b;color:#0b1a33;padding:0 .18em;border-radius:3px;font-weight:600}
+p{margin:0 0 1.15rem}
+section.am-block{margin:0 0 3.5rem}
+.am-sec-head{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.am-num{font-family:system-ui,sans-serif;font-size:2.2rem;font-weight:200;color:var(--sky);line-height:1}
+.am-sec-head h2{font-size:1.3rem;margin:0;color:var(--text);font-weight:600}
+.am-sec-head .ico{width:22px;height:22px;color:var(--highlight);flex:none;align-self:center}
+.am-card{display:flow-root;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;margin:0 0 1.2rem}
+.chips{display:block;margin:.4rem 0 0;padding:0;list-style:none}
+.chips li{margin:0 0 1.1rem;padding:0}
+.chips a{font-family:system-ui,sans-serif;font-size:.8rem;text-decoration:none;color:var(--highlight);background:var(--highlight-light);border:1px solid var(--border);border-radius:999px;padding:.32rem .8rem;display:inline-block}
+.chips a:hover{filter:brightness(.96)}
+.chip-note{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.2rem}
+.am-msg{max-width:820px;margin:0 auto 1.1rem;line-height:1.75;color:var(--text);opacity:.95}
+.am-points{list-style:none;padding-left:1.6rem;margin:0 0 1.1rem;line-height:1.75}
+.am-points li{position:relative;margin:0 0 .5rem}
+.am-points li:before{content:"\2726";color:var(--highlight);position:absolute;left:-1.35rem;font-size:1rem;line-height:1.75}
+.am-note{border:1px solid var(--highlight);background:var(--surface);border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 0}
+.am-note h3{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--highlight);font-family:system-ui,sans-serif}
+.am-caption{font-size:.85rem;color:var(--muted);font-style:italic;margin:.6rem 0 0}
+.am-quote{background:var(--highlight-light);border-left:4px solid var(--highlight);padding:1.6rem 1.6rem 1.4rem;border-radius:0 16px 16px 0;margin:0 0 2rem;position:relative}
+.am-quote:before{content:"\201C";font-size:4.5rem;line-height:1;color:var(--highlight);opacity:.35;position:absolute;top:.2rem;left:1rem;font-family:Georgia,serif}
+.am-quote p{margin:0;font-size:1.08rem;padding-left:2.4rem}
+.colophon{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.9}
+.colophon a{color:var(--highlight);text-decoration:none}
+.return-lib{display:block;text-align:center;margin:2.5rem 0 1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.return-lib a{color:var(--highlight);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;background:var(--surface)}
+footer{text-align:center;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.8}
+footer a{color:var(--highlight);text-decoration:none}
+@media print{:root,html.dark-mode{--bg:#fff!important;--surface:#fff!important;--text:#000!important;--muted:#444!important;--border:#ccc!important;--highlight:#000!important;--highlight-light:#fff!important;--sky:#333!important}html,body{background:#fff!important;color:#000!important}.header-btns,.jc-tts,footer a{display:none!important}.am-card,.chips a{background:#fff!important;border-color:#ccc!important;color:#000!important;box-shadow:none!important}a{color:#000!important;text-decoration:none!important}a[href]::after{content:""!important}body{font-size:11.5pt;line-height:1.45}@page{size:A4;margin:18mm 16mm}h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}.am-card,li,blockquote,figure{break-inside:avoid;page-break-inside:avoid}}
+.jc-tts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent;}
+.jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight)}
+.jc-tts::-webkit-scrollbar{height:6px}
+.jc-tts::-webkit-scrollbar-track{background:transparent}
+.jc-tts::-webkit-scrollbar-thumb{background:var(--highlight);border-radius:3px}
+.jc-tts::-webkit-scrollbar-thumb:hover{background:var(--sky)}
+mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-radius:3px;transition:background .3s ease;}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-  <h1>⚔️ Experienced Deliverance</h1>
-  <div class="header-btns">
-    <button id="darkToggle" title="Toggle dark mode">🌙</button>
-    <button id="fontDec" title="Smaller text">A−</button>
-    <button id="fontInc" title="Larger text">A+</button>
-    <a href="index.html">← Back</a>
+<div class="wrap">
+
+  <header class="am-head">
+    <img src="img/helper.png" alt="Heavenly Wonders Ministry" class="am-header-img">
+    <div class="kicker">A Publication · Bible Study Helper</div>
+    <h1>Experienced Deliverance</h1>
+    <p class="sub">What the field taught us about deliverance — uprooting weeds, uprooting problems, by the power of God</p>
+    <p class="am-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+    <div class="header-btns">
+      <button id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button id="fontDec" title="Smaller text">A−</button>
+      <button id="fontInc" title="Larger text">A+</button>
+      <a href="index.html">← Helper</a>
+      <a href="bible.html">Open the Bible →</a>
+      <span class="am-search-wrap"><input id="amSearch" type="search" placeholder="Search…" autocomplete="off" class="am-search-input"><span id="amSearchCount" class="am-search-count"></span></span>
+    </div>
+  </header>
+  <div class="jc-tts" id="jcTtsRow">
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
+    <select id="jcVoice" title="Choose voice"></select>
+    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
   </div>
-</header>
-<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
 
-<div class="intro">
-  On <strong>Thursday, 26th November 2026</strong>, at <strong>JCK (Jerusalem City – Kenya) Prayer Centre</strong>, under the Chief Commander, Apostle James Maina Ng'ang'a, our spiritual father, we went out to a field that hosts prayers and grazes the institution's animals. The day's subject was <strong>Kung'oa Weeds</strong> — uprooting. We carried timber and stones, and we pulled weeds. The day taught us something about deliverance that a classroom could not: how roots hold, how some give way at a touch and some need many hands, and how a field is never cleared in one visit. This is what we saw, and what it taught us.
-</div>
+  <section class="am-block">
+    <p>On <strong>Thursday, 26th November 2026</strong>, at <strong>JCK (Jerusalem City – Kenya) Prayer Centre</strong>, under the Chief Commander, Apostle James Maina Ng'ang'a, our spiritual father, we went out to a field that hosts prayers and grazes the institution's animals. The day's subject was <strong>Kung'oa Weeds</strong> — uprooting. We carried timber and stones, and we pulled weeds. The day taught us something about deliverance that a classroom could not: how roots hold, how some give way at a touch and some need many hands, and how a field is never cleared in one visit. This is what we saw, and what it taught us.</p>
+  </section>
 
-<!-- BSH-BODY-START -->
-<h2 class="section-h">The Field</h2>
-<p>We came to a field that belongs to prayer. Its purpose is not only to feed animals; it is ground set apart for seeking God. That is where the lesson began — deliverance, too, is work done on ground that belongs to God, under authority, not on our own initiative.</p>
-<p>The sun was up. The timber and the stones were carried. The weeds came up one by one. Some came away with a single pull. Some needed two or three of us leaning in together. Some needed a man to kneel and gather all his strength before the root would give. By the time we left, the field was not finished — the day had run out before the work did.</p>
-<p>And as each weed came out of the ground, we understood: <strong>you uproot a weed here, and by the power of God a problem is uprooted there.</strong></p>
 
-<h2 class="section-h">What the Weeds Taught Us About Deliverance</h2>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">01</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Field</h2>
+    </div>
+    <p class="am-msg">We came to a field that belongs to prayer. Its purpose is not only to feed animals; it is ground set apart for seeking God. That is where the lesson began — deliverance, too, is work done on ground that belongs to God, under authority, not on our own initiative.</p>
+    <p class="am-msg">The sun was up. The timber and the stones were carried. The weeds came up one by one. Some came away with a single pull. Some needed two or three of us leaning in together. Some needed a man to kneel and gather all his strength before the root would give. By the time we left, the field was not finished — the day had run out before the work did.</p>
+    <p class="am-msg">And as each weed came out of the ground, we understood: <strong>you uproot a weed here, and by the power of God a problem is uprooted there.</strong></p>
+  </section>
 
-<h3 class="entry-h">Some weeds come out at the first pull</h3>
-<p>Some spirits leave at the first worship. Before a word is spoken against them, the presence of God moves and they go. We should not be surprised, and we should not take credit. The same power that loosens a shallow root loosens a shallow hold. <span class="ref"><a href="bible.html?ref=John%2016%3A8" target="_blank" rel="noopener">John 16:8 ↗</a></span></p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">02</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Some Weeds Come Out at the First Pull</h2>
+    </div>
+    <p class="am-msg">Some spirits leave at the first worship. Before a word is spoken against them, the presence of God moves and they go. We should not be surprised, and we should not take credit. The same power that loosens a shallow root loosens a shallow hold.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2016%3A8" target="_blank" rel="noopener">John 16:8</a><span class="chip-note">The Spirit convicts the world of sin, righteousness, and judgment.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<h3 class="entry-h">Some weeds have deep roots</h3>
-<p>Others would not move at a touch. The root had gone down, and pulling the leaf did nothing. So it is with spirits that have settled in a life over years. They do not leave because a prayer was said once. <span class="ref"><a href="bible.html?ref=Mark%209%3A29" target="_blank" rel="noopener">Mark 9:29 ↗</a></span> Deep roots call for deeper seeking.</p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">03</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Some Weeds Have Deep Roots</h2>
+    </div>
+    <p class="am-msg">Others would not move at a touch. The root had gone down, and pulling the leaf did nothing. So it is with spirits that have settled in a life over years. They do not leave because a prayer was said once. Deep roots call for deeper seeking.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Mark%209%3A29" target="_blank" rel="noopener">Mark 9:29</a><span class="chip-note">This kind can come forth by nothing, but by prayer and fasting.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<h3 class="entry-h">Some weeds need two or three together</h3>
-<p>Some roots would not give to one man alone. Two or three leaned in, and together the root came free. Deliverance is not a solo work. <span class="ref"><a href="bible.html?ref=Ecclesiastes%204%3A12" target="_blank" rel="noopener">Ecclesiastes 4:12 ↗</a></span> Christ gave authority to His church, and He sends us together (Luke 10:1).</p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">04</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Some Weeds Need Two or Three Together</h2>
+    </div>
+    <p class="am-msg">Some roots would not give to one man alone. Two or three leaned in, and together the root came free. Deliverance is not a solo work. Christ gave authority to His church, and He sends us together (Luke 10:1).</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Ecclesiastes%204%3A12" target="_blank" rel="noopener">Ecclesiastes 4:12</a><span class="chip-note">A threefold cord is not quickly broken.</span></li>
+        <li><a href="bible.html?ref=Luke%2010%3A1" target="_blank" rel="noopener">Luke 10:1</a><span class="chip-note">The Lord sent them two by two.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<h3 class="entry-h">Some weeds need a man on his knees</h3>
-<p>There were weeds that only came out when a man knelt and concentrated his strength. Kneeling is not weakness; it is gathering power for the pull. <span class="ref"><a href="bible.html?ref=James%204%3A10" target="_blank" rel="noopener">James 4:10 ↗</a></span> Fasting and prayer are the kneeling of the spirit (Mark 9:29).</p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">05</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Some Weeds Need a Man on His Knees</h2>
+    </div>
+    <p class="am-msg">There were weeds that only came out when a man knelt and concentrated his strength. Kneeling is not weakness; it is gathering power for the pull. Fasting and prayer are the kneeling of the spirit (Mark 9:29).</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=James%204%3A10" target="_blank" rel="noopener">James 4:10</a><span class="chip-note">Humble yourselves before the Lord, and He will lift you up.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<h3 class="entry-h">The field is not finished in one day</h3>
-<p>We left before the field was done, and that is the way of deliverance. God told Israel He would drive out their enemies <em>little by little</em> — not because He lacked power, but so the land would not be left desolate and the person worse than before. <span class="ref"><a href="bible.html?ref=Exodus%2023%3A29-30" target="_blank" rel="noopener">Exodus 23:29–30 ↗</a></span> <span class="ref"><a href="bible.html?ref=Philippians%201%3A6" target="_blank" rel="noopener">Philippians 1:6 ↗</a></span> Deliverance is a journey, not a single event.</p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">06</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Field Is Not Finished in One Day</h2>
+    </div>
+    <p class="am-msg">We left before the field was done, and that is the way of deliverance. God told Israel He would drive out their enemies <em>little by little</em> — not because He lacked power, but so the land would not be left desolate and the person worse than before. Deliverance is a journey, not a single event.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Exodus%2023%3A29-30" target="_blank" rel="noopener">Exodus 23:29–30</a><span class="chip-note">I will drive them out little by little.</span></li>
+        <li><a href="bible.html?ref=Philippians%201%3A6" target="_blank" rel="noopener">Philippians 1:6</a><span class="chip-note">He who began a good work in you will carry it on to completion.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<h3 class="entry-h">Once you begin to pull a weed, you must finish it</h3>
-<p>A half-pulled weed takes root again, and a half-cast-out spirit returns with others worse than himself. <span class="ref"><a href="bible.html?ref=Matthew%2012%3A43-45" target="_blank" rel="noopener">Matthew 12:43–45 ↗</a></span> <span class="ref"><a href="bible.html?ref=Luke%2011%3A24-26" target="_blank" rel="noopener">Luke 11:24–26 ↗</a></span> That is why a work once begun must be completed. We did not leave a weed half out of the ground, and deliverance must not be left half done.</p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">07</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Once You Begin to Pull a Weed, You Must Finish It</h2>
+    </div>
+    <p class="am-msg">A half-pulled weed takes root again, and a half-cast-out spirit returns with others worse than himself. That is why a work once begun must be completed. We did not leave a weed half out of the ground, and deliverance must not be left half done.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2012%3A43-45" target="_blank" rel="noopener">Matthew 12:43–45</a><span class="chip-note">The unclean spirit returns with seven others worse than himself.</span></li>
+        <li><a href="bible.html?ref=Luke%2011%3A24-26" target="_blank" rel="noopener">Luke 11:24–26</a><span class="chip-note">The last state of that man is worse than the first.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<h3 class="entry-h">Every weed pulled here, a problem uprooted there</h3>
-<p>This was the lesson of the day, and it is the promise of God: <span class="ref"><a href="bible.html?ref=Jeremiah%201%3A10" target="_blank" rel="noopener">Jeremiah 1:10 ↗</a></span> The servant who pulls weeds in the field is the same servant who, by the power of God, sees problems uprooted from a life. The work in the field and the work in the spirit are one work.</p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">08</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Every Weed Pulled Here, a Problem Uprooted There</h2>
+    </div>
+    <p class="am-msg">This was the lesson of the day, and it is the promise of God: the servant who pulls weeds in the field is the same servant who, by the power of God, sees problems uprooted from a life. The work in the field and the work in the spirit are one work.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Jeremiah%201%3A10" target="_blank" rel="noopener">Jeremiah 1:10</a><span class="chip-note">To root out, and to pull down, to destroy, and to throw down, to build, and to plant.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<h2 class="section-h">Where the Comparison Stops</h2>
-<div class="stop">
-<p>A field is a picture, not a doctrine. A weed is not a demon, and a cleared field does not guarantee a delivered soul. Two things must be said plainly:</p>
-<ul>
-<li><strong>The authority is Christ's, not ours.</strong> We do not cast out by our own strength, our own fasting, or our own name. <span class="ref"><a href="bible.html?ref=Luke%2010%3A19" target="_blank" rel="noopener">Luke 10:19 ↗</a></span> — the authority is given, and it is His (<a href="bible.html?ref=Matthew%2010%3A1" target="_blank" rel="noopener">Matthew 10:1 ↗</a>).</li>
-<li><strong>The power is God's, and He gives the growth.</strong> <span class="ref"><a href="bible.html?ref=1%20Corinthians%203%3A6-9" target="_blank" rel="noopener">1 Corinthians 3:6–9 ↗</a></span> We pull; God uproots.</li>
-</ul>
-<p>Where the picture helps, use it. Where it fails, Scripture is the authority, not the field.</p>
-</div>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">09</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Where the Comparison Stops</h2>
+    </div>
+    <p class="am-msg">A field is a picture, not a doctrine. A weed is not a demon, and a cleared field does not guarantee a delivered soul. Two things must be said plainly:</p>
+    <div class="am-card">
+      <ul class="am-points">
+        <li><strong>The authority is Christ's, not ours.</strong> We do not cast out by our own strength, our own fasting, or our own name. The authority is given, and it is His.</li>
+        <li><strong>The power is God's, and He gives the growth.</strong> We pull; God uproots.</li>
+      </ul>
+      <ul class="chips">
+        <li><a href="bible.html?ref=Luke%2010%3A19" target="_blank" rel="noopener">Luke 10:19</a><span class="chip-note">I give you power to tread on serpents and scorpions.</span></li>
+        <li><a href="bible.html?ref=Matthew%2010%3A1" target="_blank" rel="noopener">Matthew 10:1</a><span class="chip-note">He gave them power against unclean spirits.</span></li>
+        <li><a href="bible.html?ref=1%20Corinthians%203%3A6-9" target="_blank" rel="noopener">1 Corinthians 3:6–9</a><span class="chip-note">I planted, Apollos watered; but God gave the increase.</span></li>
+      </ul>
+      <p class="am-caption">Where the picture helps, use it. Where it fails, Scripture is the authority, not the field.</p>
+    </div>
+  </section>
 
-<h2 class="section-h">Application</h2>
-<p><strong>For the one being delivered:</strong> Do not be discouraged if the work takes longer than a day. God drives out little by little, and He finishes what He begins. Submit to those He has set over you, and keep seeking Him.</p>
-<p class="app">For the servants who pray: Serve with joy — the field is the Lord's, and the work is glad work. Pray with persistence; some roots need many hands and many knees. Work together; a cord of three strands is not quickly broken. And finish what you begin — a work once started must be completed, for the sake of the one being set free.</p>
-<!-- BSH-BODY-END -->
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">10</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Application</h2>
+    </div>
+    <p class="am-msg"><strong>For the one being delivered:</strong> Do not be discouraged if the work takes longer than a day. God drives out little by little, and He finishes what He begins. Submit to those He has set over you, and keep seeking Him.</p>
+    <div class="am-note"><h3>For the servants who pray</h3><p>Serve with joy — the field is the Lord's, and the work is glad work. Pray with persistence; some roots need many hands and many knees. Work together; a cord of three strands is not quickly broken. And finish what you begin — a work once started must be completed, for the sake of the one being set free.</p></div>
+  </section>
 
-<!-- BSH-RETURN-LIB-START -->
-<div style="text-align:center;margin:32px 0 8px;">
-  <a href="index.html#scripture-library" class="bsh-return-library">📚 Return to Publications Library</a>
-</div>
-<style>.bsh-return-library{display:inline-block;padding:10px 22px;background:var(--highlight,#2c6e49);color:#fff;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;}.bsh-return-library:hover{opacity:.88;}</style>
-<!-- BSH-RETURN-LIB-END -->
 
-<footer>
-  © 2026 Safari Softwares — Bible Study Helper — Experienced Deliverance<br>
-  This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
-</footer>
+  <div class="am-quote">
+    <p>You uproot a weed here, and by the power of God a problem is uprooted there.</p>
+  </div>
+
+  <div class="colophon">
+    Pastor John Ndolo<br>
+    Heavenly Wonders Ministry | <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> | <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a><br>
+    biblestudyprograme@gmail.com · WhatsApp +254112168732
+  </div>
+
+  <!-- BSH-RETURN-LIB-START -->
+  <div class="return-lib"><a href="index.html#scripture-library">← Back to Publications Library</a></div>
+  <!-- BSH-RETURN-LIB-END -->
+
+  <footer>
+    © 2026 Safari Softwares — Bible Study Helper — Experienced Deliverance<br>
+    This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
+  </footer>
+
 </div>
 <script>
 (function () {
@@ -175,15 +271,106 @@
     localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light');
   });
   var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
-  function applySize() {
-    root.style.fontSize = size + '%';
-    localStorage.setItem('bsh_fontsize', String(size));
-  }
+  function applySize() { root.style.fontSize = size + '%'; localStorage.setItem('bsh_fontsize', String(size)); }
   applySize();
-  var inc = document.getElementById('fontInc');
-  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc'), dec = document.getElementById('fontDec');
   if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
   if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
+  var amSearchInput = document.getElementById('amSearch');
+  var amSearchCount = document.getElementById('amSearchCount');
+  if (amSearchInput) {
+    var amSections = Array.prototype.slice.call(document.querySelectorAll('section.am-block'));
+    function clearMarks(r){r.querySelectorAll('mark.am-hit').forEach(function(m){var t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m);});r.normalize();}
+    function markMatches(r,q){if(!q)return;var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null);var n,nodes=[];while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.trim()&&re.test(n.nodeValue))nodes.push(n);}nodes.forEach(function(node){var frag=document.createDocumentFragment();var text=node.nodeValue;var last=0,m;re.lastIndex=0;while((m=re.exec(text))!==null){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));var mark=document.createElement('mark');mark.className='am-hit';mark.textContent=m[0];frag.appendChild(mark);last=m.index+m[0].length;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node);});}
+    amSearchInput.addEventListener('input', function () {
+      var q = amSearchInput.value.trim(); var ql = q.toLowerCase();
+      clearMarks(document.body);
+      var vis = 0;
+      amSections.forEach(function (sec) {
+        if (!ql) { sec.style.display = ''; vis++; return; }
+        var hit = sec.textContent.toLowerCase().indexOf(ql) !== -1;
+        sec.style.display = hit ? '' : 'none';
+        if (hit) vis++;
+      });
+      if (ql) markMatches(document.body, q);
+      amSearchCount.textContent = ql ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, speakToken=0;
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function bodyText(){
+    var c=document.body.cloneNode(true);
+    c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function highlightAndScroll(chunkText){
+    try{
+      document.querySelectorAll('mark.jc-read').forEach(function(mk){
+        var parent = mk.parentNode;
+        parent.replaceChild(document.createTextNode(mk.textContent), mk);
+        parent.normalize();
+      });
+      if (!chunkText) return;
+      var frag = chunkText.trim().slice(0, 30);
+      if (frag.length < 8) return;
+      var containers = document.querySelectorAll('section.am-block, .am-msg, .am-card, p');
+      var target = null;
+      for (var i = 0; i < containers.length; i++) {
+        if (containers[i].textContent.indexOf(frag) !== -1) { target = containers[i]; break; }
+      }
+      if (!target) return;
+      var chunkLen = chunkText.length;
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      var fullText = target.textContent;
+      var start = fullText.indexOf(chunkText.trim().slice(0, 40));
+      if (start < 0) start = fullText.indexOf(frag);
+      if (start < 0) return;
+      var end = start + chunkLen;
+      var pos = 0, firstMark = null;
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        var nodeStart = pos, nodeEnd = pos + node.nodeValue.length;
+        pos = nodeEnd;
+        if (nodeEnd <= start) continue;
+        if (nodeStart >= end) break;
+        var localStart = Math.max(0, start - nodeStart);
+        var localEnd = Math.min(node.nodeValue.length, end - nodeStart);
+        if (localEnd <= localStart) continue;
+        var before = node.nodeValue.slice(0, localStart);
+        var mid = node.nodeValue.slice(localStart, localEnd);
+        var after = node.nodeValue.slice(localEnd);
+        var frag2 = document.createDocumentFragment();
+        if (before) frag2.appendChild(document.createTextNode(before));
+        var mk = document.createElement('mark');
+        mk.className = 'jc-read';
+        mk.textContent = mid;
+        frag2.appendChild(mk);
+        if (!firstMark) firstMark = mk;
+        if (after) frag2.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag2, node);
+      }
+      if (firstMark) firstMark.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(e){}
+  }
+  function nextChunk(token){ if (token !== speakToken) return; if (qi >= queue.length) { setReading(false); resetPause(); return; } highlightAndScroll(queue[qi]); var u = makeUtter(queue[qi]); u.onend = function(){ qi++; nextChunk(token); }; u.onerror = function(){ qi++; nextChunk(token); }; window.speechSynthesis.speak(u); }
+  function speak(text){ if(!text) return; lastText=text; resetPause(); speakToken++; var token = speakToken; try { window.speechSynthesis.cancel(); } catch(e){} queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text]; var chunks=[], cur=''; queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; }); if (cur) chunks.push(cur); queue = chunks; qi = 0; setReading(true); nextChunk(token); }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', function(){ stopReading(); document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); });
+  pauseBtn.addEventListener('click', function(){ if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return; if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; } else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; } });
+  function loadVoices(){ voiceList=window.speechSynthesis.getVoices()||[]; if(!vsel) return; vsel.innerHTML=''; voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); }); var saved=localStorage.getItem('bsh_voice'); if(saved && voiceList[saved]) vsel.value=saved; }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 <script src="music.js" defer></script>

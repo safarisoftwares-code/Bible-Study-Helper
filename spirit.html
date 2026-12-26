@@ -20,13 +20,13 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Time
 .jc-sub{font-size:1rem;color:var(--purple);margin:10px 0 0;opacity:1;font-weight:600;letter-spacing:.01em;}
 .jc-sub2{color:var(--gold);}
 .jc-byline{font-size:.9rem;color:var(--purple);margin:8px 0 0;letter-spacing:.03em;}
-.jc-toolbar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;justify-content:center;margin:16px 0 22px;position:relative;}
-.jc-toolbar a,.jc-toolbar button{background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:12px;height:32px;padding:0 14px;font-size:.86rem;font-family:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(29,90,138,.15);transition:border-color .15s,box-shadow .15s;}
-.jc-toolbar a.alt,.jc-toolbar button.alt{background:var(--card);color:var(--purple);border:1px solid var(--purple);}
-.jc-toolbar a:hover,.jc-toolbar button:hover,.jc-searchbox input:hover,.jc-searchbox input:focus{border-color:var(--gold);box-shadow:0 2px 6px rgba(201,162,39,.25);outline:none;}
-.jc-searchbox{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;margin:0;position:relative;height:32px;}
-.jc-searchbox input{width:220px;max-width:220px;min-width:0;flex:0 1 220px;height:32px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem;border:1px solid var(--purple);box-sizing:border-box;box-shadow:0 1px 3px rgba(29,90,138,.15);transition:border-color .15s,box-shadow .15s;}
-.jc-count{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:.82rem;color:var(--muted);white-space:nowrap;}
+
+
+
+
+
+
+
 .jc-intro{margin:18px 0 6px;font-size:1.02rem;}
 .jc-intro p{margin:0 0 12px;}
 .jc-section{margin:30px 0 0;padding:14px 0 0;border-top:1px solid var(--line);}
@@ -51,10 +51,10 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 .jc-return{display:inline-block;margin-top:26px;color:var(--purple);text-decoration:none;font-size:.9rem;}
 .jc-footer{margin-top:20px;text-align:center;font-size:.8rem;color:var(--muted);}
 .jc-hidden{display:none !important;}
-@media (max-width:520px){.jc-image-float{float:none;width:100%;max-width:260px;margin:0 auto 12px;}.jc-toolbar{flex-wrap:wrap;gap:6px;}.jc-searchbox{flex:1 1 100%;height:auto;}.jc-searchbox input{width:100%;max-width:100%;flex:1 1 100%;}}
-@media print{body{background:#fff;color:#000;}.jc-top,.jc-toolbar,.jc-return{display:none !important;}.jc-wrap{max-width:none;}.jc-section{page-break-inside:avoid;}}
-.jc-tts{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:14px 0 6px;flex-wrap:nowrap;overflow-x:auto;}
-.jc-tts button,.jc-tts select{max-width:170px;width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:0 0 auto;background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
+@media (max-width:520px){.jc-image-float{float:none;width:100%;max-width:260px;margin:0 auto 12px;}}
+@media print{body{background:#fff;color:#000;}.jc-top,.jc-wrap{max-width:none;}.jc-section{page-break-inside:avoid;}}
+.jc-tts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent;}
+.jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--card,var(--surface));color:var(--purple,var(--highlight));border:1px solid var(--purple,var(--highlight));border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
 .jc-tts button:hover,.jc-tts select:hover{border-color:var(--gold);}
 .header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
 .header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
@@ -63,30 +63,37 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 .header-btns button:hover{background:var(--highlight);color:#fff}.am-search-wrap{display:inline-flex;align-items:center;gap:4px;}
 .am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:140px;}
 .am-search-count{font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight);}
+.jc-tts::-webkit-scrollbar{height:6px;}
+.jc-tts::-webkit-scrollbar-track{background:transparent;}
+.jc-tts::-webkit-scrollbar-thumb{background:var(--highlight);border-radius:3px;}
+.jc-tts::-webkit-scrollbar-thumb:hover{background:var(--sky);}
 </style>
 </head>
 <body>
-<div class="jc-wrap">
+<div class="jc-wrap"><header class="jc-hero" id="jcHero">
+    <img class="jc-emblem" src="img/gbg.png" alt="Heavenly Wonders Ministry">
+    <h1 class="jc-name">Holy Spirit</h1>
+    <p class="jc-sub">The study of the Holy Spirit: <span class="jc-sub2">the Person, the fruit, the gifts, the filling — from Genesis to Revelation</span></p>
+    <p class="jc-byline">Pastor John Ndolo · Heavenly Wonders Ministry</p>
   <div class="header-btns">
     <button id="darkToggle" title="Toggle dark mode">🌙</button>
     <button id="fontDec" title="Smaller text">A−</button>
     <button id="fontInc" title="Larger text">A+</button>
     <a href="index.html">← Helper</a>
     <a href="bible.html">Open the Bible →</a>
-    <span class="am-search-wrap"><input id="jcSearch" type="search" placeholder="Search…" class="am-search-input"><button id="jcClear" title="Clear search" style="padding:.4rem .7rem;">✕</button><span id="jcSearchCount" class="am-search-count"></span></span>
+    <span class="am-search-wrap"><input id="amSearch" type="search" placeholder="Search…" class="am-search-input"><span id="amSearchCount" class="am-search-count"></span></span>
   </div>
+  </header>
+  
   <div class="jc-tts" id="jcTtsRow">
     <button id="jcRead" title="Read this page aloud">▶ Read</button>
     <select id="jcVoice" title="Choose voice"></select>
   <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
     <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
     </div>
-  <header class="jc-hero" id="jcHero">
-    <img class="jc-emblem" src="img/gbg.png" alt="Heavenly Wonders Ministry">
-    <h1 class="jc-name">Holy Spirit</h1>
-    <p class="jc-sub">The study of the Holy Spirit: <span class="jc-sub2">the Person, the fruit, the gifts, the filling — from Genesis to Revelation</span></p>
-    <p class="jc-byline">Pastor John Ndolo · Heavenly Wonders Ministry</p>
-  </header>
+
+
   <main id="jcMain">
     <section class="jc-intro" id="jcIntro">
       <p>He is not a force, a feeling, or an influence. He is a Person — the Holy Spirit, the third Person of the Trinity — who speaks, teaches, convicts, comforts, seals, fills, and can be grieved. This study follows Him through the Scriptures: from the Spirit hovering over the waters to the Spirit saying, <em>"Come."</em></p>
@@ -509,7 +516,7 @@ mark.am-hit{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:
 (function(){var root=document.documentElement;document.getElementById('darkToggle').onclick=function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('bsh_theme',t);}catch(e){}};var fs=100;function setFs(){document.body.style.fontSize=fs+'%';}document.getElementById('fontDec').onclick=function(){fs=Math.max(85,fs-5);setFs();};document.getElementById('fontInc').onclick=function(){fs=Math.min(130,fs+5);setFs();};})();
 </script>
 <script>
-(function(){var input=document.getElementById('jcSearch');var count=document.getElementById('jcSearchCount');var hero=document.getElementById('jcHero');var sections=Array.prototype.slice.call(document.querySelectorAll('.jc-section'));function clearMarks(){document.querySelectorAll('mark.am-hit').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});}function markMatches(node,q){if(node.nodeType===3){var i=node.nodeValue.toLowerCase().indexOf(q);if(i>-1){var span=node.parentNode;var before=node.nodeValue.slice(0,i);var hit=node.nodeValue.slice(i,i+q.length);var after=node.nodeValue.slice(i+q.length);var frag=document.createDocumentFragment();if(before)frag.appendChild(document.createTextNode(before));var m=document.createElement('mark');m.className='am-hit';m.textContent=hit;frag.appendChild(m);if(after)frag.appendChild(document.createTextNode(after));span.replaceChild(frag,node);}}else if(node.nodeType===1 && node.tagName!=='SCRIPT' && node.tagName!=='STYLE'){Array.prototype.slice.call(node.childNodes).forEach(function(c){markMatches(c,q);});}}function run(){clearMarks();var q=input.value.trim().toLowerCase();if(!q){sections.forEach(function(s){s.classList.remove('jc-hidden');});hero.style.display='';count.textContent='';return;}hero.style.display='none';var hits=0;sections.forEach(function(s){var txt=s.textContent.toLowerCase();if(txt.indexOf(q)>-1){s.classList.remove('jc-hidden');hits++;markMatches(s,q);}else{s.classList.add('jc-hidden');}});count.textContent=hits+' section'+(hits===1?'':'s')+' match';}input.addEventListener('input',run);document.getElementById('jcClear').onclick=function(){input.value='';run();};})();
+(function(){var input=document.getElementById('amSearch');var count=document.getElementById('amSearchCount');var hero=document.getElementById('jcHero');var sections=Array.prototype.slice.call(document.querySelectorAll('.jc-section'));function clearMarks(){document.querySelectorAll('mark.am-hit').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});}function markMatches(node,q){if(node.nodeType===3){var i=node.nodeValue.toLowerCase().indexOf(q);if(i>-1){var span=node.parentNode;var before=node.nodeValue.slice(0,i);var hit=node.nodeValue.slice(i,i+q.length);var after=node.nodeValue.slice(i+q.length);var frag=document.createDocumentFragment();if(before)frag.appendChild(document.createTextNode(before));var m=document.createElement('mark');m.className='am-hit';m.textContent=hit;frag.appendChild(m);if(after)frag.appendChild(document.createTextNode(after));span.replaceChild(frag,node);}}else if(node.nodeType===1 && node.tagName!=='SCRIPT' && node.tagName!=='STYLE'){Array.prototype.slice.call(node.childNodes).forEach(function(c){markMatches(c,q);});}}function run(){clearMarks();var q=input.value.trim().toLowerCase();if(!q){sections.forEach(function(s){s.classList.remove('jc-hidden');});hero.style.display='';count.textContent='';return;}hero.style.display='none';var hits=0;sections.forEach(function(s){var txt=s.textContent.toLowerCase();if(txt.indexOf(q)>-1){s.classList.remove('jc-hidden');hits++;markMatches(s,q);}else{s.classList.add('jc-hidden');}});count.textContent=hits+' section'+(hits===1?'':'s')+' match';}input.addEventListener('input',run);})();
 </script>
 <script>
 (function(){

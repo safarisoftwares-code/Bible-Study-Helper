@@ -1,252 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apostleship &mdash; Bible Study Helper</title>
+<title>Apostleship — Bible Study Helper</title>
 <style>
-  :root { --bg:#f7f4ef; --card:#ffffff; --text:#2c2c2c; --btn-bg:#f0ece4; --btn-text:#3a3a3a;
-    --border:#d8d1c4; --highlight:#6b4a2f; --highlight-light:#f0e6d8;
-    --shadow:0 4px 14px rgba(0,0,0,.08); }
-  .dark-mode { --bg:#1a1a1a; --card:#242424; --text:#e8e8e8; --btn-bg:#2e2e2e; --btn-text:#d0d0d0;
-    --border:#3a3a3a; --highlight:#d4a574; --highlight-light:#3a2e22; --shadow:0 4px 14px rgba(0,0,0,.4); }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height:1.65; transition: background .2s, color .2s; }
-  .container { max-width: 920px; margin: 0 auto; padding: 0 18px 60px; }
-  header { display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:10px; padding:18px 0 14px;
-    border-bottom:1px solid var(--border); margin-bottom:22px; }
-  header h1 { margin:0; font-size:1.15rem; font-weight:700; color:var(--highlight); }
-  .bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
-  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
-  .header-btns { display:flex; gap:6px; flex-wrap:wrap; }
-  .header-btns button { background:var(--btn-bg); color:var(--btn-text);
-    border:1px solid var(--border); border-radius:8px; padding:6px 11px;
-    cursor:pointer; font-size:.9rem; font-family:inherit; }
-  .header-btns button:hover { background:var(--highlight); color:#fff; }
-  .ap-disclaimer { background:var(--highlight-light);
-    border-left:4px solid var(--highlight); border-radius:10px;
-    padding:16px 20px; margin-bottom:22px; font-size:.95rem; }
-  .ap-disclaimer strong { color:var(--highlight); display:block;
-    margin-bottom:6px; font-size:1rem; }
-  .ap-scope { background:var(--card); border:1px solid var(--border);
-    border-radius:12px; padding:18px 24px; margin-bottom:30px; box-shadow:var(--shadow); }
-  .ap-scope h2 { margin:0 0 12px; font-size:1.1rem; color:var(--highlight);
-    text-transform:uppercase; letter-spacing:.04em; }
-  .ap-scope p { margin:0; font-size:.93rem; }
-  h2.section-h { margin:36px 0 14px; font-size:1.2rem; color:var(--highlight);
-    border-bottom:2px solid var(--highlight-light); padding-bottom:6px; }
-  h3.group-h { margin:30px 0 12px; font-size:1.02rem; color:var(--text);
-    text-transform:uppercase; letter-spacing:.05em;
-    border-left:4px solid var(--highlight); padding-left:10px; }
-  .ap-apostle { background:var(--card); border:1px solid var(--border);
-    border-radius:10px; padding:16px 20px; margin-bottom:12px; box-shadow:var(--shadow); }
-  .ap-apostle .ap-head { display:flex; align-items:baseline; flex-wrap:wrap;
-    gap:10px; margin-bottom:8px; }
-  .ap-apostle .ap-name { font-weight:700; font-size:1.04rem; color:var(--highlight); }
-  .ap-apostle .ap-ref { display:inline-block; background:var(--highlight-light);
-    color:var(--highlight); padding:2px 10px; border-radius:12px;
-    font-size:.78rem; font-weight:600; text-decoration:none;
-    border:1px solid var(--highlight-light); }
-  .ap-apostle .ap-ref:hover { background:var(--highlight); color:#fff; border-color:var(--highlight); }
-  .ap-apostle .ap-body { font-size:.94rem; line-height:1.7; }
-  .ap-apostle .ap-body p { margin:0 0 8px; }
-  .ap-apostle .ap-body p:last-child { margin-bottom:0; }
-  .ap-apostle .ap-app { margin-top:10px; padding:10px 14px;
-    background:var(--highlight-light); border-left:3px solid var(--highlight);
-    border-radius:6px; font-size:.9rem; font-style:italic; }
-  .ap-apostle .ap-app strong { font-style:normal; color:var(--highlight); }
-  .ap-apostle .ap-sup { margin-top:10px; font-size:.8rem; opacity:.75; font-style:italic; }
-  footer { margin-top:50px; padding-top:20px; border-top:1px solid var(--border);
-    text-align:center; font-size:.85rem; color:var(--text); opacity:.75; }
-  footer a { color:var(--highlight); }
-@media print {
-  :root, html.dark-mode {
-    --bg: #fff !important;
-    --surface: #fff !important;
-    --card: #fff !important;
-    --card-bg: #fff !important;
-    --text: #000 !important;
-    --muted: #444 !important;
-    --border: #ccc !important;
-    --highlight: #000 !important;
-    --highlight-light: #fff !important;
-    --sky: #333 !important;
-    --sky-light: #fff !important;
-    --btn-bg: #fff !important;
-    --btn-text: #000 !important;
-    --shadow: none !important;
-  }
-  html, body { background: #fff !important; color: #000 !important; }
-  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
-  .am-card, .am-hero .img, .verse-img, .chips a {
-    background: #fff !important;
-    border-color: #ccc !important;
-    color: #000 !important;
-    box-shadow: none !important;
-  }
-  a { color: #000 !important; text-decoration: none !important; }
-  a[href]::after { content: "" !important; }
-  body { font-size: 11.5pt; line-height: 1.45; }
-  @page { size: A4; margin: 18mm 16mm; }
-  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
-  .am-msg-closer::before { display: none !important; }
-}
+:root{--bg:#f6f1e6;--surface:#ffffff;--highlight:#8a6a2f;--highlight-light:#f3e3bf;--sky:#2e4a6b;--sky-light:#c9d6e8;--border:#d8cdb8;--text:#3a3630;--muted:#7a7266}
+.dark-mode{--bg:#15171c;--surface:#1e2128;--highlight:#d9b56a;--highlight-light:#2a2620;--sky:#8fb0d4;--sky-light:#2a3442;--border:#3a3740;--text:#e8e3d6;--muted:#a59f92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:1.02rem}
+.wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.am-head{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--highlight);margin-bottom:1rem}
+header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
+header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
+header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
+.am-byline{font-size:.95rem;color:var(--text);margin:.5rem 0 0;line-height:1.5}
+.am-byline span{font-size:.82rem;color:var(--muted)}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
+.header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
+.header-btns a:hover{background:var(--highlight-light)}
+.header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
+.header-btns button:hover{background:var(--highlight);color:#fff}
+.am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
+.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:180px}
+.am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
+.am-search-count{position:absolute;top:100%;right:0;margin-top:.25rem;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);white-space:nowrap}
+mark.am-hit{background:#e8b84b;color:#0b1a33;padding:0 .18em;border-radius:3px;font-weight:600}
+p{margin:0 0 1.15rem}
+section.am-block{margin:0 0 3.5rem}
+.am-sec-head{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.am-num{font-family:system-ui,sans-serif;font-size:2.2rem;font-weight:200;color:var(--sky);line-height:1}
+.am-sec-head h2{font-size:1.3rem;margin:0;color:var(--text);font-weight:600}
+.am-sec-head .ico{width:22px;height:22px;color:var(--highlight);flex:none;align-self:center}
+.am-card{display:flow-root;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;margin:0 0 1.2rem}
+.chips{display:block;margin:.4rem 0 0;padding:0;list-style:none}
+.chips li{margin:0 0 1.1rem;padding:0}
+.chips a{font-family:system-ui,sans-serif;font-size:.8rem;text-decoration:none;color:var(--highlight);background:var(--highlight-light);border:1px solid var(--border);border-radius:999px;padding:.32rem .8rem;display:inline-block}
+.chips a:hover{filter:brightness(.96)}
+.chip-note{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.2rem}
+.am-msg{max-width:820px;margin:0 auto 1.1rem;line-height:1.75;color:var(--text);opacity:.95}
+.am-note{border:1px solid var(--highlight);background:var(--surface);border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 0}
+.am-note h3{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--highlight);font-family:system-ui,sans-serif}
+.am-quote{background:var(--highlight-light);border-left:4px solid var(--highlight);padding:1.6rem 1.6rem 1.4rem;border-radius:0 16px 16px 0;margin:0 0 2rem;position:relative}
+.am-quote:before{content:"\201C";font-size:4.5rem;line-height:1;color:var(--highlight);opacity:.35;position:absolute;top:.2rem;left:1rem;font-family:Georgia,serif}
+.am-quote p{margin:0;font-size:1.08rem;padding-left:2.4rem}
+.colophon{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.9}
+.colophon a{color:var(--highlight);text-decoration:none}
+.return-lib{display:block;text-align:center;margin:2.5rem 0 1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.return-lib a{color:var(--highlight);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;background:var(--surface)}
+footer{text-align:center;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.8}
+footer a{color:var(--highlight);text-decoration:none}
+@media print{:root,html.dark-mode{--bg:#fff!important;--surface:#fff!important;--text:#000!important;--muted:#444!important;--border:#ccc!important;--highlight:#000!important;--highlight-light:#fff!important;--sky:#333!important}html,body{background:#fff!important;color:#000!important}.header-btns,.jc-tts,footer a{display:none!important}.am-card,.chips a{background:#fff!important;border-color:#ccc!important;color:#000!important;box-shadow:none!important}a{color:#000!important;text-decoration:none!important}a[href]::after{content:""!important}body{font-size:11.5pt;line-height:1.45}@page{size:A4;margin:18mm 16mm}h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}.am-card,li,blockquote,figure{break-inside:avoid;page-break-inside:avoid}}
+.jc-tts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent}
+.jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight)}
+.jc-tts::-webkit-scrollbar{height:6px}
+.jc-tts::-webkit-scrollbar-track{background:transparent}
+.jc-tts::-webkit-scrollbar-thumb{background:var(--highlight);border-radius:3px}
+.jc-tts::-webkit-scrollbar-thumb:hover{background:var(--sky)}
+mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-radius:3px;transition:background .3s ease;}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-  <h1>&#9993; Apostleship</h1>
-  <div class="header-btns">
-    <button id="darkToggle" type="button" title="Toggle dark mode">&#127769;</button>
-    <button id="fontDec" type="button" title="Smaller text">A&minus;</button>
-    <button id="fontInc" type="button" title="Larger text">A+</button>
-    <a href="index.html"><button type="button">&larr; Back</button></a>
-  </div>
-</header>
-<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
-<div class="ap-disclaimer">
-  <strong>&#9993; This is a study book, not the Bible.</strong>
-  This is a study aid, not the Bible. It is meant to help you notice patterns, ask better questions, and open the actual Scriptures for yourself. Every summary here is a signpost, not a substitute&mdash;read the verses, sit with them, and let the text speak in its own voice. Where my words fall short, the Word does not.
-  <br><a href="bible.html">&rarr; Open the Bible</a>
-</div>
-<section class="ap-scope">
-  <h2>Disclaimer &amp; Scope</h2>
-  <p>This page is a devotional study of the men Scripture identifies as apostles&mdash;the Twelve, Matthias, and Paul. It is not a scholarly commentary, a church-history survey, or a position paper on apostolic succession or church government. Where Scripture records a man's calling, ministry, and fate, we tell it. Where Scripture is silent, we say so rather than fill the gap with tradition. These entries are meant to help you read the New Testament with the apostles in view&mdash;to see the men behind the letters and the Gospels, and to let their stories turn your heart toward your own calling.</p>
-</section>
-<!-- BSH-APOSTLES-START -->
-<h2 class="section-h">The Apostles &mdash; A Devotional Study</h2>
-<h3 class="group-h">1. The Twelve</h3>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Simon Peter</span><a class="ap-ref" href="bible.html?ref=Matthew%2016:13" target="_blank" rel="noopener">Matthew 16:13-19 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Peter was a fisherman on the Sea of Galilee when Jesus called him from the boat (Matthew 4:18-20), and his name meant "rock" long before he had done a single rock-like thing. He was the first to confess Jesus as the Christ, the Son of the living God (Matthew 16:16), and moments later he was rebuking the same Jesus for talking about a cross (Matthew 16:22). He walked on water and sank; he swore he would die with Jesus and then denied him three times before a charcoal fire. After the resurrection Jesus met him on a beach and asked him three times, "Do you love me?"&mdash;one question for each denial&mdash;and restored him with a commission to feed his sheep (John 21:15-17). On Pentecost it was Peter who stood up and preached, and three thousand were added to the church (Acts 2:41). Scripture records his arrest and miraculous release from prison in Acts 12, and his later ministry among scattered believers (1 Peter 1:1), but it does not record his death. Tradition says he was martyred in Rome; Scripture itself leaves the matter in silence, pointing us instead to the words Jesus spoke to him about stretching out his hands when he was old (John 21:18).</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> When you fail, return to the One who restores&mdash;He asks not for perfection but for love.</div>
-  <div class="ap-sup">Supporting references: Matthew 4:18-20; John 21:15-19; Acts 2:14-41; Acts 12:1-17</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Andrew</span><a class="ap-ref" href="bible.html?ref=John%201:40" target="_blank" rel="noopener">John 1:40-42 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Andrew was Peter's brother and the first of the Twelve to follow Jesus&mdash;he had been a disciple of John the Baptist, and when John pointed to Jesus as the Lamb of God, Andrew went after him and stayed with him that day (John 1:40-42). The very first thing he did was find his brother Simon and bring him to Jesus (John 1:42). That is the shape of his whole ministry in Scripture: he is always bringing someone. He brought the boy with the five loaves and two fish to Jesus when the crowd was hungry (John 6:9). He and Philip brought the inquiring Greeks to Jesus in the last week of his life (John 12:22). He is mentioned in the lists of the Twelve but never as a speaker, never as a leader, never as a rebuke&mdash;just a man who connected people to Christ. Scripture records nothing of his calling beyond the fishing boat, nothing of his preaching, and nothing of his death; tradition fills in the rest, but the inspired record is content to show us a quiet man whose greatest work was introduction.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Look for one person this week to bring to Jesus&mdash;introduction is a ministry.</div>
-  <div class="ap-sup">Supporting references: Matthew 4:18; John 6:8-9; John 12:20-22</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">James, son of Zebedee</span><a class="ap-ref" href="bible.html?ref=Acts%2012:1" target="_blank" rel="noopener">Acts 12:1-2 &nearr;</a></div>
-  <div class="ap-body">
-    <p>James was a fisherman with his father Zebedee and his brother John when Jesus called them, and they left the boat and their father and followed him immediately (Matthew 4:21-22). Jesus nicknamed the brothers "Boanerges"&mdash;sons of thunder (Mark 3:17)&mdash;and you can see why: they wanted to call fire down on a Samaritan village, and they asked to sit at his right and left hand in his glory (Mark 10:37). Jesus answered that they did not know what they were asking, and asked them whether they were able to drink the cup he would drink (Mark 10:38). James said yes. He was the first of the Twelve to die. Herod Agrippa I, wanting to please the Jewish authorities, had James killed with the sword (Acts 12:2)&mdash;the only apostle whose martyrdom is recorded in Scripture. He drank the cup. The son of thunder was silenced early, and the church learned that the cup Jesus spoke of was real.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Answer the Lord's call to follow Him fully, even when the cost is costly.</div>
-  <div class="ap-sup">Supporting references: Matthew 4:21-22; Mark 10:35-40; Mark 3:17</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">John</span><a class="ap-ref" href="bible.html?ref=John%2019:25" target="_blank" rel="noopener">John 19:25-27 &nearr;</a></div>
-  <div class="ap-body">
-    <p>John was the brother of James, a fisherman, a son of thunder&mdash;and the disciple whom Jesus loved (John 13:23). He leaned on Jesus at the last supper; he was the only one of the Twelve standing at the cross, and there Jesus gave him his mother, and gave his mother to him (John 19:26-27). He outran Peter to the empty tomb and believed (John 20:8). He wrote a Gospel that begins in eternity and a first letter that says God is light and God is love. And he wrote the Revelation&mdash;a vision received on the island of Patmos, where he had been exiled on account of the word of God and the testimony of Jesus (Revelation 1:9). Of all the Twelve, Scripture records for him no death&mdash;only a long, faithful witness that stretched from a fishing boat to an island prison and a voice saying, "Write what you see." Tradition says he died of old age in Ephesus; whether that is exactly right, the inspired record shows a man who lived long enough to see the church tested from within and without, and who kept pointing every letter back to the Word of life.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Stay near the cross, and let your witness point always back to Jesus.</div>
-  <div class="ap-sup">Supporting references: Matthew 4:21-22; John 13:23; John 20:1-8; Revelation 1:9</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Philip</span><a class="ap-ref" href="bible.html?ref=John%201:43" target="_blank" rel="noopener">John 1:43-46 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Philip was from Bethsaida, the same town as Andrew and Peter, and Jesus found him and said two words: "Follow me" (John 1:43). Philip immediately found Nathanael and said, "We have found him of whom Moses and the prophets wrote" (John 1:45). He was the practical one&mdash;when Jesus asked where they could buy bread for the crowd, Philip did the math and said it would take more than half a year's wages (John 6:7). He was the literal one&mdash;at the last supper he said, "Lord, show us the Father, and it is enough for us," and Jesus answered, "Have I been with you so long, and you still do not know me?" (John 14:8-9). But this same Philip is the one the Spirit caught up and sent down the desert road to Gaza, where he met an Ethiopian official reading Isaiah and explained the Scripture to him, and baptized him (Acts 8:35-38). Scripture records nothing of his later ministry or his death, but it records this: the man who wanted to see the Father spent his life showing others the Son.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Bring people honestly to Jesus&mdash;He answers the questions of the heart.</div>
-  <div class="ap-sup">Supporting references: John 6:5-7; John 14:8-9; Acts 8:26-40</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Nathanael (Bartholomew)</span><a class="ap-ref" href="bible.html?ref=John%201:45" target="_blank" rel="noopener">John 1:45-51 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Nathanael was from Cana in Galilee, and when Philip told him they had found the Messiah, his first response was a sneer: "Can anything good come out of Nazareth?" Philip didn't argue&mdash;he just said, "Come and see" (John 1:46). Jesus saw him coming and said, "Behold, an Israelite indeed, in whom there is no deceit!" (John 1:47). Nathanael was stunned and asked how Jesus knew him, and Jesus said he had seen him under the fig tree before Philip called him (John 1:48). That was enough. Nathanael confessed, "Rabbi, you are the Son of God! You are the King of Israel!" (John 1:49). Jesus answered that he would see greater things than that&mdash;heaven opened and angels ascending and descending on the Son of Man (John 1:51). He is usually identified with Bartholomew in the lists of the Twelve; Scripture records nothing further of his ministry or his death. He is a reminder that honest doubt and honest confession can live in the same man, and that Jesus sees us before we see him.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Come and see for yourself&mdash;Jesus knows you before you know Him.</div>
-  <div class="ap-sup">Supporting references: John 21:1-2</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Matthew (Levi)</span><a class="ap-ref" href="bible.html?ref=Matthew%209:9" target="_blank" rel="noopener">Matthew 9:9-13 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Matthew was a tax collector sitting at the tax booth in Capernaum when Jesus walked by and said, "Follow me." He got up and followed (Matthew 9:9). That is the whole account, and it is staggering&mdash;a man whose livelihood depended on the Roman occupation and the resentment of his own people simply walked away. The first thing he did was throw a banquet for Jesus in his house, and the guests were tax collectors and sinners (Matthew 9:10). The Pharisees were scandalized, and Jesus answered them with the words that still define his mission: those who are well have no need of a physician, but those who are sick (Matthew 9:12). Matthew's Gospel is the most Jewish of the four, full of fulfilled prophecy and the kingdom of heaven&mdash;written by a man who knew what it cost to be called out of one kingdom into another. Scripture records nothing of his later ministry or death, but it records his name on a Gospel that opens with a genealogy of grace and ends with a commission to the nations (Matthew 28:19-20).</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Answer the call to follow Jesus immediately&mdash;leave the old booth behind.</div>
-  <div class="ap-sup">Supporting references: Mark 2:13-17; Luke 5:27-32</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Thomas</span><a class="ap-ref" href="bible.html?ref=John%2020:24" target="_blank" rel="noopener">John 20:24-29 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Thomas is remembered for one sentence&mdash;"Unless I see in his hands the mark of the nails... I will never believe" (John 20:25)&mdash;and he has been called doubting ever since. But look closer. When Jesus insisted on going to Lazarus in Judea, where the authorities had just tried to stone him, it was Thomas who said, "Let us also go, that we may die with him" (John 11:16). When Jesus spoke of going to prepare a place for them, it was Thomas who asked the honest question the others were afraid to ask: "Lord, we do not know where you are going. How can we know the way?" (John 14:5). And when the risen Jesus appeared and invited him to touch the wounds, Thomas did not touch them&mdash;he fell at his feet and said the greatest confession in John's Gospel: "My Lord and my God!" (John 20:28). Jesus answered that those who have not seen and yet have believed are blessed (John 20:29). Scripture records nothing of his later ministry or death; tradition carries him east, but the inspired record leaves him where he belongs&mdash;a man whose doubt became worship and whose honesty still gives permission to ours.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Bring your honest doubts to Jesus&mdash;He turns doubt into worship.</div>
-  <div class="ap-sup">Supporting references: John 11:16; John 14:5</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">James, son of Alphaeus</span><a class="ap-ref" href="bible.html?ref=Matthew%2010:3" target="_blank" rel="noopener">Matthew 10:3 &nearr;</a></div>
-  <div class="ap-body">
-    <p>James the son of Alphaeus appears in every list of the Twelve (Matthew 10:3; Mark 3:18; Luke 6:15) and nowhere else in the Gospels&mdash;no calling narrative, no question, no failure, no triumph. He is sometimes called "James the Less," perhaps because he was younger or shorter than the son of Zebedee, and sometimes confused with James the brother of Jesus, who became a leader in the Jerusalem church (Acts 15:13). He is, in other words, one of the quiet apostles&mdash;a name on a list, a man who was faithful enough to be chosen and faithful enough to remain, and whose story Scripture does not tell. That silence is its own kind of sermon: not every disciple is remembered by name in the records of the church, but every disciple is remembered by the Lord who called him. Scripture records nothing of his ministry or his death.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Be faithful in obscurity&mdash;the Lord sees and remembers the quiet servant.</div>
-  <div class="ap-sup">Supporting references: Mark 3:18; Luke 6:15; Acts 1:13</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Thaddaeus (Judas son of James)</span><a class="ap-ref" href="bible.html?ref=John%2014:22" target="_blank" rel="noopener">John 14:22 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Thaddaeus&mdash;also called Judas son of James, and not to be confused with Judas Iscariot (Luke 6:16)&mdash;has one recorded question in the Gospels, and it is a good one. At the last supper Jesus said that whoever loves him will keep his word, and that he would manifest himself to that person. Thaddaeus asked, "Lord, how is it that you will manifest yourself to us, and not to the world?" (John 14:22). He expected a public, political unveiling of the Messiah. Jesus answered with the quiet truth of the indwelling: "If anyone loves me, he will keep my word, and my Father will love him, and we will come to him and make our home with him" (John 14:23). That is the whole of what Scripture records of Thaddaeus&mdash;one question, one answer, and a place among the Twelve (Acts 1:13). Scripture records nothing of his later ministry or death.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Let your love for Jesus be shown in obedience&mdash;that is where He makes His home.</div>
-  <div class="ap-sup">Supporting references: Luke 6:16; Acts 1:13</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Simon the Zealot</span><a class="ap-ref" href="bible.html?ref=Matthew%2010:4" target="_blank" rel="noopener">Matthew 10:4 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Simon is called "the Zealot" in every list (Matthew 10:4; Mark 3:18; Luke 6:15)&mdash;a designation that almost certainly ties him to the zealot movement, the men who were prepared to take up arms against Rome and who burned with a nationalist fire. Jesus called a tax collector and a zealot to be apostles together, and then he sent them out as a pair (Matthew 10:3-4). Simon's story in Scripture is essentially his name: he was the man of the knife who learned to follow the man of the cross. What became of him, Scripture does not say. Tradition gives various accounts, but the inspired record is silent. He stands in the list as proof that the kingdom of God is not advanced by the sword, and that the most dangerous man in the room can be remade into a witness to peace.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Let Jesus redirect your zeal&mdash;He turns passion into witness.</div>
-  <div class="ap-sup">Supporting references: Mark 3:18; Luke 6:15; Acts 1:13</div>
-</div>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Judas Iscariot</span><a class="ap-ref" href="bible.html?ref=Matthew%2026:14" target="_blank" rel="noopener">Matthew 26:14-16 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Judas Iscariot was the treasurer of the Twelve and the only one of them from Judea&mdash;the others were Galileans. He objected when Mary anointed Jesus with costly perfume, saying it should have been sold and given to the poor; John tells us he said this not because he cared for the poor, but because he was a thief and kept the money bag (John 12:6). At the last supper Jesus said plainly, "One of you will betray me," and Judas asked, "Is it I, Rabbi?" and Jesus answered, "You have said so" (Matthew 26:25). Then Satan entered into him, and he went out&mdash;and it was night (John 13:30). He betrayed Jesus with a kiss for thirty pieces of silver (Matthew 26:15). When he saw that Jesus was condemned, he regretted it and returned the silver to the chief priests, saying, "I have sinned by betraying innocent blood." They said, "What is that to us?" and he went out and hanged himself (Matthew 27:5). The field bought with his blood money is called the Field of Blood to this day (Acts 1:19). He is the hardest entry on this page, and Scripture does not soften it&mdash;but it does tell the truth about remorse without repentance, and it leaves the mercy of God where it belongs: with God.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Guard your heart against small compromises&mdash;they grow into betrayal.</div>
-  <div class="ap-sup">Supporting references: John 12:4-6; John 13:21-30; Matthew 27:3-10; Acts 1:16-20</div>
-</div>
-<h3 class="group-h">2. The Replacement</h3>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Matthias</span><a class="ap-ref" href="bible.html?ref=Acts%201:15" target="_blank" rel="noopener">Acts 1:15-26 &nearr;</a></div>
-  <div class="ap-body">
-    <p>After Judas fell, Peter stood up among the hundred and twenty believers and said that the Scripture had to be fulfilled, and that someone must take the place of this ministry and apostleship (Acts 1:20-21). They put forward two men who had been with them the whole time&mdash;from the baptism of John to the day of the resurrection&mdash;as witnesses of the risen Lord (Acts 1:21-22): Joseph called Barsabbas, and Matthias. They prayed, "You, Lord, who know the hearts of all, show which one of these two you have chosen," and they cast lots, and the lot fell to Matthias, and he was numbered with the eleven apostles (Acts 1:24-26). That is all Scripture says of him&mdash;the last verse of Acts 1 leaves him there, numbered, chosen, and silent. He is the patron saint of the unremarkable faithful: a man who had followed Jesus faithfully for three years without ever being named in the Gospels, and whose reward was to be named at the beginning of Acts as one who stood with the Eleven. Scripture records nothing of his later ministry or death.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> Be faithful in the hidden years&mdash;God chooses in His time those who have walked with Him.</div>
-  <div class="ap-sup">Supporting references: Acts 1:21-22; Acts 1:26</div>
-</div>
-<h3 class="group-h">3. The Apostle to the Gentiles</h3>
-<div class="ap-apostle">
-  <div class="ap-head"><span class="ap-name">Paul</span><a class="ap-ref" href="bible.html?ref=Acts%209:1" target="_blank" rel="noopener">Acts 9:1-19 &nearr;</a></div>
-  <div class="ap-body">
-    <p>Paul was not one of the Twelve, and he never pretended to be. He was a Pharisee of the tribe of Benjamin, trained at the feet of Gamaliel, zealous for the law to the point of persecuting the church&mdash;he was present at the stoning of Stephen and approved of it (Acts 8:1), and he went from house to house dragging believers off to prison (Acts 8:3). Then on the road to Damascus a light from heaven stopped him and a voice said, "Saul, Saul, why are you persecuting me?" (Acts 9:4), and he was blind for three days and then baptized, and the persecutor became the apostle. He was set apart at Antioch and sent out by the Holy Spirit on journeys that took the gospel across Asia Minor and into Greece (Acts 13:2-3). He was beaten with rods, stoned, shipwrecked three times, in danger from rivers, robbers, his own people, false brothers, and the daily pressure of the churches (2 Corinthians 11:23-28). He wrote letters that are still read aloud in churches two thousand years later. And at the end of his life, writing from a Roman prison, he said, "I have fought the good fight, I have finished the race, I have kept the faith" (2 Timothy 4:7). Scripture does not record his death&mdash;tradition says he was beheaded under Nero&mdash;but it records his confidence in the One who had called him. He called himself the chief of sinners and the least of the apostles, and he poured out his life for the church that he had once tried to destroy.</p>
-  </div>
-  <div class="ap-app"><strong>Application:</strong> No past is beyond God's reach&mdash;offer your whole life as a living sacrifice.</div>
-  <div class="ap-sup">Supporting references: Acts 13:1-3; 2 Corinthians 11:23-28; Philippians 3:4-11; 2 Timothy 4:6-8</div>
-</div>
-<!-- BSH-APOSTLES-END -->
-<!-- BSH-RETURN-LIB-START -->
-<div style="text-align:center;margin:32px 0 8px;">
-  <a href="index.html#scripture-library" class="bsh-return-library">📚 Return to Publications Library</a>
-</div>
-<style>.bsh-return-library{display:inline-block;padding:10px 22px;background:var(--highlight,#2c6e49);color:#fff;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;}.bsh-return-library:hover{opacity:.88;}</style>
-<!-- BSH-RETURN-LIB-END -->
+<div class="wrap">
 
-<footer>
-  &copy; 2026 Safari Softwares &mdash; Bible Study Helper &mdash; Apostleship<br>
-  This is a study aid, not the Bible. <a href="bible.html">Open the Bible &rarr;</a>
-</footer>
+  <header class="am-head">
+    <img src="img/helper.png" alt="Heavenly Wonders Ministry" class="am-header-img">
+    <div class="kicker">A Publication · Bible Study Helper</div>
+    <h1>Apostleship</h1>
+    <p class="sub">A devotional study of the men Scripture identifies as apostles — the Twelve, Matthias, and Paul</p>
+    <p class="am-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+    <div class="header-btns">
+      <button id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button id="fontDec" title="Smaller text">A−</button>
+      <button id="fontInc" title="Larger text">A+</button>
+      <a href="index.html">← Helper</a>
+      <a href="bible.html">Open the Bible →</a>
+      <span class="am-search-wrap"><input id="amSearch" type="search" placeholder="Search…" autocomplete="off" class="am-search-input"><span id="amSearchCount" class="am-search-count"></span></span>
+    </div>
+  </header>
+  <div class="jc-tts" id="jcTtsRow">
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
+    <select id="jcVoice" title="Choose voice"></select>
+    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
+  </div>
+
+  <section class="am-block">
+    <p>This page is a devotional study of the men Scripture identifies as apostles&mdash;the Twelve, Matthias, and Paul. It is not a scholarly commentary, a church-history survey, or a position paper on apostolic succession or church government. Where Scripture records a man's calling, ministry, and fate, we tell it. Where Scripture is silent, we say so rather than fill the gap with tradition. These entries are meant to help you read the New Testament with the apostles in view&mdash;to see the men behind the letters and the Gospels, and to let their stories turn your heart toward your own calling.</p>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">01</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Simon Peter</h2>
+    </div>
+    <p class="am-msg">Peter was a fisherman on the Sea of Galilee when Jesus called him from the boat (Matthew 4:18-20), and his name meant "rock" long before he had done a single rock-like thing. He was the first to confess Jesus as the Christ, the Son of the living God (Matthew 16:16), and moments later he was rebuking the same Jesus for talking about a cross (Matthew 16:22). He walked on water and sank; he swore he would die with Jesus and then denied him three times before a charcoal fire. After the resurrection Jesus met him on a beach and asked him three times, "Do you love me?"&mdash;one question for each denial&mdash;and restored him with a commission to feed his sheep (John 21:15-17). On Pentecost it was Peter who stood up and preached, and three thousand were added to the church (Acts 2:41). Scripture records his arrest and miraculous release from prison in Acts 12, and his later ministry among scattered believers (1 Peter 1:1), but it does not record his death. Tradition says he was martyred in Rome; Scripture itself leaves the matter in silence, pointing us instead to the words Jesus spoke to him about stretching out his hands when he was old (John 21:18).</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2016:13" target="_blank" rel="noopener">Matthew 16:13-19</a><span class="chip-note">Supporting references: Matthew 4:18-20; John 21:15-19; Acts 2:14-41; Acts 12:1-17</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>When you fail, return to the One who restores&mdash;He asks not for perfection but for love.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">02</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Andrew</h2>
+    </div>
+    <p class="am-msg">Andrew was Peter's brother and the first of the Twelve to follow Jesus&mdash;he had been a disciple of John the Baptist, and when John pointed to Jesus as the Lamb of God, Andrew went after him and stayed with him that day (John 1:40-42). The very first thing he did was find his brother Simon and bring him to Jesus (John 1:42). That is the shape of his whole ministry in Scripture: he is always bringing someone. He brought the boy with the five loaves and two fish to Jesus when the crowd was hungry (John 6:9). He and Philip brought the inquiring Greeks to Jesus in the last week of his life (John 12:22). He is mentioned in the lists of the Twelve but never as a speaker, never as a leader, never as a rebuke&mdash;just a man who connected people to Christ. Scripture records nothing of his calling beyond the fishing boat, nothing of his preaching, and nothing of his death; tradition fills in the rest, but the inspired record is content to show us a quiet man whose greatest work was introduction.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%201:40" target="_blank" rel="noopener">John 1:40-42</a><span class="chip-note">Supporting references: Matthew 4:18; John 6:8-9; John 12:20-22</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Look for one person this week to bring to Jesus&mdash;introduction is a ministry.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">03</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>James, son of Zebedee</h2>
+    </div>
+    <p class="am-msg">James was a fisherman with his father Zebedee and his brother John when Jesus called them, and they left the boat and their father and followed him immediately (Matthew 4:21-22). Jesus nicknamed the brothers "Boanerges"&mdash;sons of thunder (Mark 3:17)&mdash;and you can see why: they wanted to call fire down on a Samaritan village, and they asked to sit at his right and left hand in his glory (Mark 10:37). Jesus answered that they did not know what they were asking, and asked them whether they were able to drink the cup he would drink (Mark 10:38). James said yes. He was the first of the Twelve to die. Herod Agrippa I, wanting to please the Jewish authorities, had James killed with the sword (Acts 12:2)&mdash;the only apostle whose martyrdom is recorded in Scripture. He drank the cup. The son of thunder was silenced early, and the church learned that the cup Jesus spoke of was real.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%2012:1" target="_blank" rel="noopener">Acts 12:1-2</a><span class="chip-note">Supporting references: Matthew 4:21-22; Mark 10:35-40; Mark 3:17</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Answer the Lord's call to follow Him fully, even when the cost is costly.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">04</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>John</h2>
+    </div>
+    <p class="am-msg">John was the brother of James, a fisherman, a son of thunder&mdash;and the disciple whom Jesus loved (John 13:23). He leaned on Jesus at the last supper; he was the only one of the Twelve standing at the cross, and there Jesus gave him his mother, and gave his mother to him (John 19:26-27). He outran Peter to the empty tomb and believed (John 20:8). He wrote a Gospel that begins in eternity and a first letter that says God is light and God is love. And he wrote the Revelation&mdash;a vision received on the island of Patmos, where he had been exiled on account of the word of God and the testimony of Jesus (Revelation 1:9). Of all the Twelve, Scripture records for him no death&mdash;only a long, faithful witness that stretched from a fishing boat to an island prison and a voice saying, "Write what you see." Tradition says he died of old age in Ephesus; whether that is exactly right, the inspired record shows a man who lived long enough to see the church tested from within and without, and who kept pointing every letter back to the Word of life.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2019:25" target="_blank" rel="noopener">John 19:25-27</a><span class="chip-note">Supporting references: Matthew 4:21-22; John 13:23; John 20:1-8; Revelation 1:9</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Stay near the cross, and let your witness point always back to Jesus.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">05</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Philip</h2>
+    </div>
+    <p class="am-msg">Philip was from Bethsaida, the same town as Andrew and Peter, and Jesus found him and said two words: "Follow me" (John 1:43). Philip immediately found Nathanael and said, "We have found him of whom Moses and the prophets wrote" (John 1:45). He was the practical one&mdash;when Jesus asked where they could buy bread for the crowd, Philip did the math and said it would take more than half a year's wages (John 6:7). He was the literal one&mdash;at the last supper he said, "Lord, show us the Father, and it is enough for us," and Jesus answered, "Have I been with you so long, and you still do not know me?" (John 14:8-9). But this same Philip is the one the Spirit caught up and sent down the desert road to Gaza, where he met an Ethiopian official reading Isaiah and explained the Scripture to him, and baptized him (Acts 8:35-38). Scripture records nothing of his later ministry or his death, but it records this: the man who wanted to see the Father spent his life showing others the Son.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%201:43" target="_blank" rel="noopener">John 1:43-46</a><span class="chip-note">Supporting references: John 6:5-7; John 14:8-9; Acts 8:26-40</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Bring people honestly to Jesus&mdash;He answers the questions of the heart.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">06</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Nathanael (Bartholomew)</h2>
+    </div>
+    <p class="am-msg">Nathanael was from Cana in Galilee, and when Philip told him they had found the Messiah, his first response was a sneer: "Can anything good come out of Nazareth?" Philip didn't argue&mdash;he just said, "Come and see" (John 1:46). Jesus saw him coming and said, "Behold, an Israelite indeed, in whom there is no deceit!" (John 1:47). Nathanael was stunned and asked how Jesus knew him, and Jesus said he had seen him under the fig tree before Philip called him (John 1:48). That was enough. Nathanael confessed, "Rabbi, you are the Son of God! You are the King of Israel!" (John 1:49). Jesus answered that he would see greater things than that&mdash;heaven opened and angels ascending and descending on the Son of Man (John 1:51). He is usually identified with Bartholomew in the lists of the Twelve; Scripture records nothing further of his ministry or his death. He is a reminder that honest doubt and honest confession can live in the same man, and that Jesus sees us before we see him.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%201:45" target="_blank" rel="noopener">John 1:45-51</a><span class="chip-note">Supporting references: John 21:1-2</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Come and see for yourself&mdash;Jesus knows you before you know Him.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">07</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Matthew (Levi)</h2>
+    </div>
+    <p class="am-msg">Matthew was a tax collector sitting at the tax booth in Capernaum when Jesus walked by and said, "Follow me." He got up and followed (Matthew 9:9). That is the whole account, and it is staggering&mdash;a man whose livelihood depended on the Roman occupation and the resentment of his own people simply walked away. The first thing he did was throw a banquet for Jesus in his house, and the guests were tax collectors and sinners (Matthew 9:10). The Pharisees were scandalized, and Jesus answered them with the words that still define his mission: those who are well have no need of a physician, but those who are sick (Matthew 9:12). Matthew's Gospel is the most Jewish of the four, full of fulfilled prophecy and the kingdom of heaven&mdash;written by a man who knew what it cost to be called out of one kingdom into another. Scripture records nothing of his later ministry or death, but it records his name on a Gospel that opens with a genealogy of grace and ends with a commission to the nations (Matthew 28:19-20).</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%209:9" target="_blank" rel="noopener">Matthew 9:9-13</a><span class="chip-note">Supporting references: Mark 2:13-17; Luke 5:27-32</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Answer the call to follow Jesus immediately&mdash;leave the old booth behind.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">08</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Thomas</h2>
+    </div>
+    <p class="am-msg">Thomas is remembered for one sentence&mdash;"Unless I see in his hands the mark of the nails... I will never believe" (John 20:25)&mdash;and he has been called doubting ever since. But look closer. When Jesus insisted on going to Lazarus in Judea, where the authorities had just tried to stone him, it was Thomas who said, "Let us also go, that we may die with him" (John 11:16). When Jesus spoke of going to prepare a place for them, it was Thomas who asked the honest question the others were afraid to ask: "Lord, we do not know where you are going. How can we know the way?" (John 14:5). And when the risen Jesus appeared and invited him to touch the wounds, Thomas did not touch them&mdash;he fell at his feet and said the greatest confession in John's Gospel: "My Lord and my God!" (John 20:28). Jesus answered that those who have not seen and yet have believed are blessed (John 20:29). Scripture records nothing of his later ministry or death; tradition carries him east, but the inspired record leaves him where he belongs&mdash;a man whose doubt became worship and whose honesty still gives permission to ours.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2020:24" target="_blank" rel="noopener">John 20:24-29</a><span class="chip-note">Supporting references: John 11:16; John 14:5</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Bring your honest doubts to Jesus&mdash;He turns doubt into worship.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">09</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>James, son of Alphaeus</h2>
+    </div>
+    <p class="am-msg">James the son of Alphaeus appears in every list of the Twelve (Matthew 10:3; Mark 3:18; Luke 6:15) and nowhere else in the Gospels&mdash;no calling narrative, no question, no failure, no triumph. He is sometimes called "James the Less," perhaps because he was younger or shorter than the son of Zebedee, and sometimes confused with James the brother of Jesus, who became a leader in the Jerusalem church (Acts 15:13). He is, in other words, one of the quiet apostles&mdash;a name on a list, a man who was faithful enough to be chosen and faithful enough to remain, and whose story Scripture does not tell. That silence is its own kind of sermon: not every disciple is remembered by name in the records of the church, but every disciple is remembered by the Lord who called him. Scripture records nothing of his ministry or his death.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2010:3" target="_blank" rel="noopener">Matthew 10:3</a><span class="chip-note">Supporting references: Mark 3:18; Luke 6:15; Acts 1:13</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Be faithful in obscurity&mdash;the Lord sees and remembers the quiet servant.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">10</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Thaddaeus (Judas son of James)</h2>
+    </div>
+    <p class="am-msg">Thaddaeus&mdash;also called Judas son of James, and not to be confused with Judas Iscariot (Luke 6:16)&mdash;has one recorded question in the Gospels, and it is a good one. At the last supper Jesus said that whoever loves him will keep his word, and that he would manifest himself to that person. Thaddaeus asked, "Lord, how is it that you will manifest yourself to us, and not to the world?" (John 14:22). He expected a public, political unveiling of the Messiah. Jesus answered with the quiet truth of the indwelling: "If anyone loves me, he will keep my word, and my Father will love him, and we will come to him and make our home with him" (John 14:23). That is the whole of what Scripture records of Thaddaeus&mdash;one question, one answer, and a place among the Twelve (Acts 1:13). Scripture records nothing of his later ministry or death.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2014:22" target="_blank" rel="noopener">John 14:22</a><span class="chip-note">Supporting references: Luke 6:16; Acts 1:13</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Let your love for Jesus be shown in obedience&mdash;that is where He makes His home.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">11</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Simon the Zealot</h2>
+    </div>
+    <p class="am-msg">Simon is called "the Zealot" in every list (Matthew 10:4; Mark 3:18; Luke 6:15)&mdash;a designation that almost certainly ties him to the zealot movement, the men who were prepared to take up arms against Rome and who burned with a nationalist fire. Jesus called a tax collector and a zealot to be apostles together, and then he sent them out as a pair (Matthew 10:3-4). Simon's story in Scripture is essentially his name: he was the man of the knife who learned to follow the man of the cross. What became of him, Scripture does not say. Tradition gives various accounts, but the inspired record is silent. He stands in the list as proof that the kingdom of God is not advanced by the sword, and that the most dangerous man in the room can be remade into a witness to peace.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2010:4" target="_blank" rel="noopener">Matthew 10:4</a><span class="chip-note">Supporting references: Mark 3:18; Luke 6:15; Acts 1:13</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Let Jesus redirect your zeal&mdash;He turns passion into witness.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">12</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Judas Iscariot</h2>
+    </div>
+    <p class="am-msg">Judas Iscariot was the treasurer of the Twelve and the only one of them from Judea&mdash;the others were Galileans. He objected when Mary anointed Jesus with costly perfume, saying it should have been sold and given to the poor; John tells us he said this not because he cared for the poor, but because he was a thief and kept the money bag (John 12:6). At the last supper Jesus said plainly, "One of you will betray me," and Judas asked, "Is it I, Rabbi?" and Jesus answered, "You have said so" (Matthew 26:25). Then Satan entered into him, and he went out&mdash;and it was night (John 13:30). He betrayed Jesus with a kiss for thirty pieces of silver (Matthew 26:15). When he saw that Jesus was condemned, he regretted it and returned the silver to the chief priests, saying, "I have sinned by betraying innocent blood." They said, "What is that to us?" and he went out and hanged himself (Matthew 27:5). The field bought with his blood money is called the Field of Blood to this day (Acts 1:19). He is the hardest entry on this page, and Scripture does not soften it&mdash;but it does tell the truth about remorse without repentance, and it leaves the mercy of God where it belongs: with God.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2026:14" target="_blank" rel="noopener">Matthew 26:14-16</a><span class="chip-note">Supporting references: John 12:4-6; John 13:21-30; Matthew 27:3-10; Acts 1:16-20</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Guard your heart against small compromises&mdash;they grow into betrayal.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">13</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Matthias</h2>
+    </div>
+    <p class="am-msg">After Judas fell, Peter stood up among the hundred and twenty believers and said that the Scripture had to be fulfilled, and that someone must take the place of this ministry and apostleship (Acts 1:20-21). They put forward two men who had been with them the whole time&mdash;from the baptism of John to the day of the resurrection&mdash;as witnesses of the risen Lord (Acts 1:21-22): Joseph called Barsabbas, and Matthias. They prayed, "You, Lord, who know the hearts of all, show which one of these two you have chosen," and they cast lots, and the lot fell to Matthias, and he was numbered with the eleven apostles (Acts 1:24-26). That is all Scripture says of him&mdash;the last verse of Acts 1 leaves him there, numbered, chosen, and silent. He is the patron saint of the unremarkable faithful: a man who had followed Jesus faithfully for three years without ever being named in the Gospels, and whose reward was to be named at the beginning of Acts as one who stood with the Eleven. Scripture records nothing of his later ministry or death.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%201:15" target="_blank" rel="noopener">Acts 1:15-26</a><span class="chip-note">Supporting references: Acts 1:21-22; Acts 1:26</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>Be faithful in the hidden years&mdash;God chooses in His time those who have walked with Him.</p></div>
+    </div>
+  </section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">14</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Paul</h2>
+    </div>
+    <p class="am-msg">Paul was not one of the Twelve, and he never pretended to be. He was a Pharisee of the tribe of Benjamin, trained at the feet of Gamaliel, zealous for the law to the point of persecuting the church&mdash;he was present at the stoning of Stephen and approved of it (Acts 8:1), and he went from house to house dragging believers off to prison (Acts 8:3). Then on the road to Damascus a light from heaven stopped him and a voice said, "Saul, Saul, why are you persecuting me?" (Acts 9:4), and he was blind for three days and then baptized, and the persecutor became the apostle. He was set apart at Antioch and sent out by the Holy Spirit on journeys that took the gospel across Asia Minor and into Greece (Acts 13:2-3). He was beaten with rods, stoned, shipwrecked three times, in danger from rivers, robbers, his own people, false brothers, and the daily pressure of the churches (2 Corinthians 11:23-28). He wrote letters that are still read aloud in churches two thousand years later. And at the end of his life, writing from a Roman prison, he said, "I have fought the good fight, I have finished the race, I have kept the faith" (2 Timothy 4:7). Scripture does not record his death&mdash;tradition says he was beheaded under Nero&mdash;but it records his confidence in the One who had called him. He called himself the chief of sinners and the least of the apostles, and he poured out his life for the church that he had once tried to destroy.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%209:1" target="_blank" rel="noopener">Acts 9:1-19</a><span class="chip-note">Supporting references: Acts 13:1-3; 2 Corinthians 11:23-28; Philippians 3:4-11; 2 Timothy 4:6-8</span></li>
+      </ul>
+      <div class="am-note"><h3>Application</h3><p>No past is beyond God's reach&mdash;offer your whole life as a living sacrifice.</p></div>
+    </div>
+  </section>
+
+
+  <div class="am-quote">
+    <p>No past is beyond God's reach — He turns persecutors into apostles and doubters into worshippers.</p>
+  </div>
+
+  <div class="colophon">
+    Pastor John Ndolo<br>
+    Heavenly Wonders Ministry | <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> | <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a><br>
+    biblestudyprograme@gmail.com · WhatsApp +254112168732
+  </div>
+
+  <!-- BSH-RETURN-LIB-START -->
+  <div class="return-lib"><a href="index.html#scripture-library">← Back to Publications Library</a></div>
+  <!-- BSH-RETURN-LIB-END -->
+
+  <footer>
+    © 2026 Safari Softwares — Bible Study Helper — Apostleship<br>
+    This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
+  </footer>
+
 </div>
 <script>
 (function () {
@@ -258,15 +320,106 @@
     localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light');
   });
   var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
-  function applySize() {
-    root.style.fontSize = size + '%';
-    localStorage.setItem('bsh_fontsize', String(size));
-  }
+  function applySize() { root.style.fontSize = size + '%'; localStorage.setItem('bsh_fontsize', String(size)); }
   applySize();
-  var inc = document.getElementById('fontInc');
-  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc'), dec = document.getElementById('fontDec');
   if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
   if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
+  var amSearchInput = document.getElementById('amSearch');
+  var amSearchCount = document.getElementById('amSearchCount');
+  if (amSearchInput) {
+    var amSections = Array.prototype.slice.call(document.querySelectorAll('section.am-block'));
+    function clearMarks(r){r.querySelectorAll('mark.am-hit').forEach(function(m){var t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m);});r.normalize();}
+    function markMatches(r,q){if(!q)return;var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null);var n,nodes=[];while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.trim()&&re.test(n.nodeValue))nodes.push(n);}nodes.forEach(function(node){var frag=document.createDocumentFragment();var text=node.nodeValue;var last=0,m;re.lastIndex=0;while((m=re.exec(text))!==null){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));var mark=document.createElement('mark');mark.className='am-hit';mark.textContent=m[0];frag.appendChild(mark);last=m.index+m[0].length;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node);});}
+    amSearchInput.addEventListener('input', function () {
+      var q = amSearchInput.value.trim(); var ql = q.toLowerCase();
+      clearMarks(document.body);
+      var vis = 0;
+      amSections.forEach(function (sec) {
+        if (!ql) { sec.style.display = ''; vis++; return; }
+        var hit = sec.textContent.toLowerCase().indexOf(ql) !== -1;
+        sec.style.display = hit ? '' : 'none';
+        if (hit) vis++;
+      });
+      if (ql) markMatches(document.body, q);
+      amSearchCount.textContent = ql ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, speakToken=0;
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function bodyText(){
+    var c=document.body.cloneNode(true);
+    c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function highlightAndScroll(chunkText){
+    try{
+      document.querySelectorAll('mark.jc-read').forEach(function(mk){
+        var parent = mk.parentNode;
+        parent.replaceChild(document.createTextNode(mk.textContent), mk);
+        parent.normalize();
+      });
+      if (!chunkText) return;
+      var frag = chunkText.trim().slice(0, 30);
+      if (frag.length < 8) return;
+      var containers = document.querySelectorAll('section.am-block, .am-msg, .am-card, p');
+      var target = null;
+      for (var i = 0; i < containers.length; i++) {
+        if (containers[i].textContent.indexOf(frag) !== -1) { target = containers[i]; break; }
+      }
+      if (!target) return;
+      var chunkLen = chunkText.length;
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      var fullText = target.textContent;
+      var start = fullText.indexOf(chunkText.trim().slice(0, 40));
+      if (start < 0) start = fullText.indexOf(frag);
+      if (start < 0) return;
+      var end = start + chunkLen;
+      var pos = 0, firstMark = null;
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        var nodeStart = pos, nodeEnd = pos + node.nodeValue.length;
+        pos = nodeEnd;
+        if (nodeEnd <= start) continue;
+        if (nodeStart >= end) break;
+        var localStart = Math.max(0, start - nodeStart);
+        var localEnd = Math.min(node.nodeValue.length, end - nodeStart);
+        if (localEnd <= localStart) continue;
+        var before = node.nodeValue.slice(0, localStart);
+        var mid = node.nodeValue.slice(localStart, localEnd);
+        var after = node.nodeValue.slice(localEnd);
+        var frag2 = document.createDocumentFragment();
+        if (before) frag2.appendChild(document.createTextNode(before));
+        var mk = document.createElement('mark');
+        mk.className = 'jc-read';
+        mk.textContent = mid;
+        frag2.appendChild(mk);
+        if (!firstMark) firstMark = mk;
+        if (after) frag2.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag2, node);
+      }
+      if (firstMark) firstMark.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(e){}
+  }
+  function nextChunk(token){ if (token !== speakToken) return; if (qi >= queue.length) { setReading(false); resetPause(); return; } highlightAndScroll(queue[qi]); var u = makeUtter(queue[qi]); u.onend = function(){ qi++; nextChunk(token); }; u.onerror = function(){ qi++; nextChunk(token); }; window.speechSynthesis.speak(u); }
+  function speak(text){ if(!text) return; lastText=text; resetPause(); speakToken++; var token = speakToken; try { window.speechSynthesis.cancel(); } catch(e){} queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text]; var chunks=[], cur=''; queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; }); if (cur) chunks.push(cur); queue = chunks; qi = 0; setReading(true); nextChunk(token); }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', function(){ stopReading(); document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); });
+  pauseBtn.addEventListener('click', function(){ if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return; if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; } else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; } });
+  function loadVoices(){ voiceList=window.speechSynthesis.getVoices()||[]; if(!vsel) return; vsel.innerHTML=''; voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); }); var saved=localStorage.getItem('bsh_voice'); if(saved && voiceList[saved]) vsel.value=saved; }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 <script src="music.js" defer></script>

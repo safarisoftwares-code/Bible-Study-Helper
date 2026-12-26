@@ -239,6 +239,60 @@ h3{color:var(--indigo);font-size:1.02rem;margin:0 0 10px;}
     var t=token(); var fd=new FormData(); fd.append('password',t); fd.append('id',id); fd.append('action',action);
     fetch('mark-message.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(){ window.dashMessages(); });
   }
+  window.dashMusic = function(){
+    var list=document.getElementById('musicList'); var t=token(); if(!t) return;
+    list.innerHTML='Loading...';
+    var fd=new FormData(); fd.append('password',t);
+    fetch('get-music.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+      if(!j || !j.ok){ list.innerHTML='Could not load'; return; }
+      var files=j.files||[], s=j.settings||{};
+      if(document.getElementById('volRange') && s.volume!==undefined){ document.getElementById('volRange').value=s.volume; document.getElementById('volVal').textContent=s.volume+'%'; }
+      if(document.getElementById('autoplay')) document.getElementById('autoplay').checked=!!s.autoplay;
+      if(!files.length){ list.innerHTML='No tracks yet.'; return; }
+      list.innerHTML='';
+      files.forEach(function(f){
+        var cur=(s.current===f.name);
+        var d=document.createElement('div'); d.className='music-item';
+        var nm=document.createElement('div');
+        var ntext=document.createElement('div'); ntext.className='name'; ntext.textContent=f.name+(cur?' (current)':'');
+        var meta=document.createElement('div'); meta.className='meta'; meta.textContent=Math.round(f.size/1024)+' KB';
+        nm.appendChild(ntext); nm.appendChild(meta);
+        var act=document.createElement('div'); act.className='msg-actions';
+        var _isThis=false; try{ _isThis = !!(window.__prev && window.__prev.src && decodeURIComponent(window.__prev.src).indexOf(f.name)>=0); }catch(e){}
+        var pv=document.createElement('button'); pv.className='small'; pv.textContent='Play';
+        pv.onclick=function(){ try{ if(window.__prev){ window.__prev.pause(); } }catch(e){} document.querySelectorAll('audio').forEach(function(a){ try{ a.pause(); }catch(e){} }); var a=new Audio(f.url); window.__prev=a; a.volume=(parseInt(document.getElementById('volRange').value,10)||40)/100; a.play(); if(typeof st!=='undefined' && st) st.disabled=false; };
+        var sc=document.createElement('button'); sc.className='small'; sc.textContent=cur?'Current':'Set current'; sc.disabled=cur;
+        sc.onclick=function(){ setCurrent(f.name); };
+        var dl=document.createElement('button'); dl.className='small danger'; dl.textContent='Delete';
+        dl.onclick=function(){ if(confirm('Delete '+f.name+'?')) delTrack(f.name); };
+        act.appendChild(pv);
+        var st=document.createElement('button'); st.className='small'; st.textContent='Stop';
+        st.onclick=function(){ try{ if(window.__prev){ window.__prev.pause(); window.__prev.currentTime=0; } }catch(e){} window.__prev=null; document.querySelectorAll('audio').forEach(function(a){ try{ a.pause(); }catch(e){} }); window.dashMusic(); };
+        act.appendChild(st); act.appendChild(sc); act.appendChild(dl);
+        d.appendChild(nm); d.appendChild(act);
+        list.appendChild(d);
+      });
+    }).catch(function(){ list.innerHTML='Network error'; });
+  };
+  function setCurrent(name){ var fd=new FormData(); fd.append('password',token()); fd.append('current',name); fetch('save-music-settings.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(){ window.dashMusic(); }); }
+  function delTrack(name){ var fd=new FormData(); fd.append('password',token()); fd.append('file',name); fetch('delete-music.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(){ window.dashMusic(); }); }
+  var _up=document.getElementById('uploadBtn');
+  if(_up) _up.addEventListener('click', function(){
+    var inp=document.getElementById('musicFile'); var err=document.getElementById('musicErr'); err.textContent='';
+    if(!inp.files || !inp.files.length){ err.textContent='Choose an audio file.'; return; }
+    var fd=new FormData(); fd.append('password',token()); fd.append('file', inp.files[0]);
+    err.textContent='Uploading...';
+    fetch('upload-music.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+      if(j && j.ok){ err.textContent='Uploaded.'; inp.value=''; window.dashMusic(); } else { err.textContent=(j&&j.error)||'Upload failed.'; }
+    }).catch(function(){ err.textContent='Network error.'; });
+  });
+  var _vr=document.getElementById('volRange');
+  if(_vr) _vr.addEventListener('input', function(){ document.getElementById('volVal').textContent=this.value+'%'; });
+  var _ss=document.getElementById('saveSettings');
+  if(_ss) _ss.addEventListener('click', function(){
+    var fd=new FormData(); fd.append('password',token()); fd.append('volume', document.getElementById('volRange').value); fd.append('autoplay', document.getElementById('autoplay').checked?'1':'0');
+    fetch('save-music-settings.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){ document.getElementById('musicErr').textContent=(j&&j.ok)?'Settings saved.':'Save failed.'; });
+  });
   if(token()){ showApp(); } else { showLogin(); }
 })();
 </script>

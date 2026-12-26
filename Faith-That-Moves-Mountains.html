@@ -123,14 +123,19 @@ footer a{color:var(--highlight);text-decoration:none}
   .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
   .am-msg-closer::before { display: none !important; }
 }
-.jc-tts{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:14px 0 6px;flex-wrap:nowrap;overflow-x:auto;}
-.jc-tts button,.jc-tts select{max-width:170px;width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:0 0 auto;background:var(--card);color:var(--purple);border:1px solid var(--purple);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
+.jc-tts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent;}
+.jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--card,var(--surface));color:var(--purple,var(--highlight));border:1px solid var(--purple,var(--highlight));border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
 .jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight);}
 .header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
 .header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
 .header-btns a:hover{background:var(--highlight-light)}
 .header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
-.header-btns button:hover{background:var(--highlight);color:#fff}</style>
+.header-btns button:hover{background:var(--highlight);color:#fff}.jc-tts::-webkit-scrollbar{height:6px;}
+.jc-tts::-webkit-scrollbar-track{background:transparent;}
+.jc-tts::-webkit-scrollbar-thumb{background:var(--highlight);border-radius:3px;}
+.jc-tts::-webkit-scrollbar-thumb:hover{background:var(--sky);}
+mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-radius:3px;transition:background .3s ease;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -177,9 +182,9 @@ footer a{color:var(--highlight);text-decoration:none}
 <ul class="am-points">
 <li><strong>Abraham</strong> — God said "Get thee out of thy country," and Abraham went out, not knowing where he was going. He did not see the land first, did not ask for a map, did not negotiate the terms. The word alone was his certainty — and that is the shape of faith. <a href="bible.html?ref=Genesis%2012%3A1-4" target="_blank" rel="noopener">Genesis 12:1–4</a> · <a href="bible.html?ref=Hebrews%2011%3A8" target="_blank" rel="noopener">Hebrews 11:8</a></li>
 <li><strong>Rahab</strong> — a harlot in Jericho hid the spies and let them down by a scarlet thread, and her house was spared. She was not a citizen of the promise; she was an outsider in a doomed city. She heard what God was doing and chose the side of the Lord — and her name enters the hall of faith. <a href="bible.html?ref=Joshua%202%3A1-21" target="_blank" rel="noopener">Joshua 2:1–21</a> · <a href="bible.html?ref=Hebrews%2011%3A31" target="_blank" rel="noopener">Hebrews 11:31</a></li>
-<li><strong>The widow of Zarephath</strong> — she gave the prophet the last of her flour first, and her barrel did not run out. She had not a drop of the promise''s advantage; she was a Gentile, poor, and a widow. She gave the word of God first place before she saw the supply — and God answered her obedience. <a href="bible.html?ref=1%20Kings%2017%3A8-16" target="_blank" rel="noopener">1 Kings 17:8–16</a></li>
-<li><strong>The three in Babylon</strong> — they said "our God is able to deliver us; but if not, we will not serve thy gods." The faith is in the <em>but if not</em> — they moved before they knew the outcome. They did not buy God''s rescue; they submitted to His will either way. <a href="bible.html?ref=Daniel%203%3A16-18" target="_blank" rel="noopener">Daniel 3:16–18</a></li>
-<li><strong>Daniel</strong> — he kept praying at his window at the same hour — and God sent His angel and shut the lions'' mouths. He did not change his habit when the law changed. His faith was in the pattern of days, not in a moment of courage. <a href="bible.html?ref=Daniel%206%3A10-23" target="_blank" rel="noopener">Daniel 6:10–23</a></li>
+<li><strong>The widow of Zarephath</strong> — she gave the prophet the last of her flour first, and her barrel did not run out. She had not a drop of the promise's advantage; she was a Gentile, poor, and a widow. She gave the word of God first place before she saw the supply — and God answered her obedience. <a href="bible.html?ref=1%20Kings%2017%3A8-16" target="_blank" rel="noopener">1 Kings 17:8–16</a></li>
+<li><strong>The three in Babylon</strong> — they said "our God is able to deliver us; but if not, we will not serve thy gods." The faith is in the <em>but if not</em> — they moved before they knew the outcome. They did not buy God's rescue; they submitted to His will either way. <a href="bible.html?ref=Daniel%203%3A16-18" target="_blank" rel="noopener">Daniel 3:16–18</a></li>
+<li><strong>Daniel</strong> — he kept praying at his window at the same hour — and God sent His angel and shut the lions' mouths. He did not change his habit when the law changed. His faith was in the pattern of days, not in a moment of courage. <a href="bible.html?ref=Daniel%206%3A10-23" target="_blank" rel="noopener">Daniel 6:10–23</a></li>
 </ul>
 <p class="am-msg-closer">In every one of these, God spoke first — and the person moved at His word. That is the order of faith: the word is not a suggestion, and the moving is not a negotiation. Where God speaks, faith leaves everything behind.</p>
     <div class="am-card">
@@ -201,7 +206,7 @@ footer a{color:var(--highlight);text-decoration:none}
       <h2>Faith That Speaks</h2>
     </div>
     <p class="am-sub">Hannah prayed silently — and God answered with a son</p>
-    <p class="am-msg">Faith is not always silent. There is a whole strand of Scripture where faith is a spoken thing — a vow made, a prayer whispered, a name called out. The mouth is not a stranger to the heart; it is the heart''s servant. What the heart believes, the mouth speaks, and God hears. Consider each case separately:</p>
+    <p class="am-msg">Faith is not always silent. There is a whole strand of Scripture where faith is a spoken thing — a vow made, a prayer whispered, a name called out. The mouth is not a stranger to the heart; it is the heart's servant. What the heart believes, the mouth speaks, and God hears. Consider each case separately:</p>
 <ul class="am-points">
 <li><strong>Hannah</strong> — she prayed in Shiloh with her lips moving and no sound, and God gave her a son. She said nothing aloud — and yet her prayer was heard. Her word was the vow, and God answered it. <a href="bible.html?ref=1%20Samuel%201%3A9-20" target="_blank" rel="noopener">1 Samuel 1:9–20</a></li>
 <li><strong>The psalmist</strong> — "Truly my soul waiteth upon God," he said; the mouth of the trusting speaks quietly and truly. He does not shout his own strength; he names the God he waits on. Faith speaks what the heart holds. <a href="bible.html?ref=Psalm%2062%3A1-2" target="_blank" rel="noopener">Psalm 62:1–2</a></li>
@@ -229,7 +234,7 @@ footer a{color:var(--highlight);text-decoration:none}
 <ul class="am-points">
 <li><strong>Moses at the Red Sea</strong> — "Stand still, and see the salvation of the LORD." The sea parted. Faith did not have to fight; it had to stand and see. The first act of faith before an impossible thing is often stillness — the refusal to run. <a href="bible.html?ref=Exodus%2014%3A13-31" target="_blank" rel="noopener">Exodus 14:13–31</a></li>
 <li><strong>Joshua at Jericho</strong> — the walls fell at a shout after seven days of circling. The word was given — and the word was obeyed. The shout did not make the wall fall; the obedience to the word did. <a href="bible.html?ref=Joshua%206%3A1-20" target="_blank" rel="noopener">Joshua 6:1–20</a></li>
-<li><strong>David before Goliath</strong> — "The battle is the LORD''s." Goliath fell. He did not measure himself against the giant; he measured God against the giant. Faith sees the battle as the Lord''s before it sees the armour. <a href="bible.html?ref=1%20Samuel%2017%3A45-47" target="_blank" rel="noopener">1 Samuel 17:45–47</a></li>
+<li><strong>David before Goliath</strong> — "The battle is the LORD's." Goliath fell. He did not measure himself against the giant; he measured God against the giant. Faith sees the battle as the Lord's before it sees the armour. <a href="bible.html?ref=1%20Samuel%2017%3A45-47" target="_blank" rel="noopener">1 Samuel 17:45–47</a></li>
 <li><strong>Elijah on Carmel</strong> — fire fell from heaven at his prayer. He stood on a mountain with a soaked altar and asked God to answer by fire. Faith does not shrink from the hard test; it invites God to show Himself. <a href="bible.html?ref=1%20Kings%2018%3A36-39" target="_blank" rel="noopener">1 Kings 18:36–39</a></li>
 <li><strong>Elisha</strong> — he took up the mantle and asked for a double portion. He asked for the greater, and God heard him. Faith is not small-minded. <a href="bible.html?ref=2%20Kings%202%3A9-15" target="_blank" rel="noopener">2 Kings 2:9–15</a></li>
 <li><strong>Jesus on the mountain</strong> — "If ye have faith as a grain of mustard seed, ye shall say unto this mountain, remove hence." The seed is not the power — the power is in the One who hears. <a href="bible.html?ref=Matthew%2017%3A20" target="_blank" rel="noopener">Matthew 17:20</a></li>
@@ -260,10 +265,10 @@ footer a{color:var(--highlight);text-decoration:none}
     <p class="am-sub">Four friends dug through a roof to bring one man to Jesus</p>
     <p class="am-msg">Some men are healed because someone else believed. Scripture does not always tell us of the faith of the one healed — it tells us of the faith of those who carried him, brought him, dug the roof, or held on until morning. In each of these cases, faith was not alone; it was <em>carried in</em>. Consider each case separately:</p>
 <ul class="am-points">
-<li><strong>Abraham</strong> — he interceded for Sodom: "Peradventure ten shall be found there." The city deserved judgment, but Abraham stood before God on the city''s behalf. Faith can hold a place it does not inhabit. <a href="bible.html?ref=Genesis%2018%3A23-32" target="_blank" rel="noopener">Genesis 18:23–32</a></li>
-<li><strong>Elijah</strong> — he prayed over the widow''s dead son, and life returned. He did not pray for himself; he prayed for a woman he had just met — a stranger. Faith is not confined to the family. <a href="bible.html?ref=1%20Kings%2017%3A17-24" target="_blank" rel="noopener">1 Kings 17:17–24</a></li>
-<li><strong>The Shunammite woman</strong> — she would not leave Elisha''s feet until her son lived. She would not be turned aside by protocol. Her faith would not be dismissed — and her son lived. <a href="bible.html?ref=2%20Kings%204%3A18-37" target="_blank" rel="noopener">2 Kings 4:18–37</a></li>
-<li><strong>Naaman''s household</strong> — a captive girl''s word, a servant''s push, and seven dippings in the Jordan. The little girl in the enemy''s household believed first. Faith can enter the room from the smallest voice in it. <a href="bible.html?ref=2%20Kings%205%3A1-14" target="_blank" rel="noopener">2 Kings 5:1–14</a></li>
+<li><strong>Abraham</strong> — he interceded for Sodom: "Peradventure ten shall be found there." The city deserved judgment, but Abraham stood before God on the city's behalf. Faith can hold a place it does not inhabit. <a href="bible.html?ref=Genesis%2018%3A23-32" target="_blank" rel="noopener">Genesis 18:23–32</a></li>
+<li><strong>Elijah</strong> — he prayed over the widow's dead son, and life returned. He did not pray for himself; he prayed for a woman he had just met — a stranger. Faith is not confined to the family. <a href="bible.html?ref=1%20Kings%2017%3A17-24" target="_blank" rel="noopener">1 Kings 17:17–24</a></li>
+<li><strong>The Shunammite woman</strong> — she would not leave Elisha's feet until her son lived. She would not be turned aside by protocol. Her faith would not be dismissed — and her son lived. <a href="bible.html?ref=2%20Kings%204%3A18-37" target="_blank" rel="noopener">2 Kings 4:18–37</a></li>
+<li><strong>Naaman's household</strong> — a captive girl's word, a servant's push, and seven dippings in the Jordan. The little girl in the enemy's household believed first. Faith can enter the room from the smallest voice in it. <a href="bible.html?ref=2%20Kings%205%3A1-14" target="_blank" rel="noopener">2 Kings 5:1–14</a></li>
 <li><strong>The four friends</strong> — they dug through the roof and lowered the pallet before Jesus. They did not wait for the crowd to thin. Faith found the roof when the door was shut. <a href="bible.html?ref=Mark%202%3A1-12" target="_blank" rel="noopener">Mark 2:1–12</a></li>
 </ul>
 <p class="am-msg-closer">Faith was not always private — often it was carried in by the people who brought you. Your faith can stand in for the one who has none — and God sees the carrying.</p>
@@ -289,11 +294,11 @@ footer a{color:var(--highlight);text-decoration:none}
     <p class="am-msg">Faith is not for the qualified. God has never asked for pedigree; He has asked for coming. In each of these cases, the person who came was the outsider, the unexpected, the one the religious could not have chosen — and God used them. Consider each case separately:</p>
 <ul class="am-points">
 <li><strong>Ruth</strong> — a Moabitess: "Whither thou goest, I will go." She was not of the covenant people, not a daughter of Israel. She chose the God of Israel before she knew the land; she is in the line of the Messiah. <a href="bible.html?ref=Ruth%201%3A16-18" target="_blank" rel="noopener">Ruth 1:16–18</a></li>
-<li><strong>Abigail</strong> — she stopped David''s vengeance with a word of faith. She saw the man her husband could not see, and she spoke sense into the king before he shed blood. Faith can see a greater David than the one in front of it. <a href="bible.html?ref=1%20Samuel%2025%3A23-35" target="_blank" rel="noopener">1 Samuel 25:23–35</a></li>
-<li><strong>The Queen of Sheba</strong> — she came to hear Solomon''s wisdom and believed. She travelled across the desert to hear — and she did not leave unchanged. Faith seeks, and finding, believes. <a href="bible.html?ref=1%20Kings%2010%3A1-10" target="_blank" rel="noopener">1 Kings 10:1–10</a></li>
+<li><strong>Abigail</strong> — she stopped David's vengeance with a word of faith. She saw the man her husband could not see, and she spoke sense into the king before he shed blood. Faith can see a greater David than the one in front of it. <a href="bible.html?ref=1%20Samuel%2025%3A23-35" target="_blank" rel="noopener">1 Samuel 25:23–35</a></li>
+<li><strong>The Queen of Sheba</strong> — she came to hear Solomon's wisdom and believed. She travelled across the desert to hear — and she did not leave unchanged. Faith seeks, and finding, believes. <a href="bible.html?ref=1%20Kings%2010%3A1-10" target="_blank" rel="noopener">1 Kings 10:1–10</a></li>
 <li><strong>Naaman the Syrian</strong> — the outsider washed in the Jordan and was made whole. The foreign commander had a name, and the prophet knew it. He came a leper and left clean — because he obeyed the word he did not understand. <a href="bible.html?ref=2%20Kings%205%3A9-14" target="_blank" rel="noopener">2 Kings 5:9–14</a></li>
 <li><strong>The Canaanite woman</strong> — "Great is thy faith," Jesus said. She did not deserve the healing; she asked for it, and kept asking. <a href="bible.html?ref=Matthew%2015%3A21-28" target="_blank" rel="noopener">Matthew 15:21–28</a></li>
-<li><strong>Bartimaeus</strong> — the blind beggar cried out: "Jesus, thou Son of David, have mercy on me." He would not be silenced. His faith was named by the crowd''s frustration — and by the Lord''s answer. <a href="bible.html?ref=Mark%2010%3A46-52" target="_blank" rel="noopener">Mark 10:46–52</a></li>
+<li><strong>Bartimaeus</strong> — the blind beggar cried out: "Jesus, thou Son of David, have mercy on me." He would not be silenced. His faith was named by the crowd's frustration — and by the Lord's answer. <a href="bible.html?ref=Mark%2010%3A46-52" target="_blank" rel="noopener">Mark 10:46–52</a></li>
 <li><strong>The Samaritan leper</strong> — one of ten, the stranger — he came back to give thanks. Faith did not stop at the healing; it returned to the Healer. <a href="bible.html?ref=Luke%2017%3A11-19" target="_blank" rel="noopener">Luke 17:11–19</a></li>
 </ul>
 <p class="am-msg-closer">God has never once required pedigree — only the coming. In every case, the one who came was not the one expected; and the Lord did not turn a single one away.</p>
@@ -322,9 +327,9 @@ footer a{color:var(--highlight);text-decoration:none}
 <li><strong>The bronze serpent</strong> — lifted on the pole, so everyone who looked lived. Faith looked, and lived — the looking was the healing. <a href="bible.html?ref=Numbers%2021%3A8-9" target="_blank" rel="noopener">Numbers 21:8–9</a></li>
 <li><strong>Hezekiah</strong> — he prayed, and fifteen years were added to his life. The king turned his face to the wall and asked God — and God answered. <a href="bible.html?ref=2%20Kings%2020%3A1-11" target="_blank" rel="noopener">2 Kings 20:1–11</a></li>
 <li><strong>Naaman</strong> — seven dippings, and he was healed in the Jordan. The word of the prophet was obeyed — and the obedient leper rose clean. <a href="bible.html?ref=2%20Kings%205%3A14" target="_blank" rel="noopener">2 Kings 5:14</a></li>
-<li><strong>Jairus''s daughter</strong> — "Be of good comfort; thy faith hath made thee whole." The father came; the daughter lived. <a href="bible.html?ref=Mark%205%3A22-43" target="_blank" rel="noopener">Mark 5:22–43</a></li>
+<li><strong>Jairus's daughter</strong> — "Be of good comfort; thy faith hath made thee whole." The father came; the daughter lived. <a href="bible.html?ref=Mark%205%3A22-43" target="_blank" rel="noopener">Mark 5:22–43</a></li>
 <li><strong>The woman with the issue of blood</strong> — twelve years ended at a hem. She did not ask; she touched. Jesus knew — and called her "daughter". <a href="bible.html?ref=Mark%205%3A25-34" target="_blank" rel="noopener">Mark 5:25–34</a></li>
-<li><strong>The nobleman''s son</strong> — healed in the same hour; he believed, and his whole house. He did not see the healing; he believed the word. <a href="bible.html?ref=John%204%3A46-54" target="_blank" rel="noopener">John 4:46–54</a></li>
+<li><strong>The nobleman's son</strong> — healed in the same hour; he believed, and his whole house. He did not see the healing; he believed the word. <a href="bible.html?ref=John%204%3A46-54" target="_blank" rel="noopener">John 4:46–54</a></li>
 <li><strong>The ten lepers</strong> — "Go show yourselves unto the priests," and as they went they were cleansed. The healing came <em>as</em> they went — not before they obeyed. <a href="bible.html?ref=Luke%2017%3A11-19" target="_blank" rel="noopener">Luke 17:11–19</a></li>
 </ul>
 <p class="am-msg-closer">The healing was never the point — the Healer was. In every age the healed one is told: your faith has made you whole — and the one who is whole turns to Him.</p>
@@ -355,7 +360,7 @@ footer a{color:var(--highlight);text-decoration:none}
 <li><strong>Job</strong> — "Though he slay me, yet will I trust in him." The loss was complete and the trust was not. <a href="bible.html?ref=Job%2013%3A15" target="_blank" rel="noopener">Job 13:15</a></li>
 <li><strong>Job again</strong> — "I know that my redeemer liveth." The hope was not in his health or his property; it was in his Redeemer. <a href="bible.html?ref=Job%2019%3A25" target="_blank" rel="noopener">Job 19:25</a></li>
 <li><strong>Habakkuk</strong> — "Yet I will rejoice in the LORD," when the fig tree did not blossom. The prophet sings the faith that has no field to stand in. <a href="bible.html?ref=Habakkuk%203%3A17-18" target="_blank" rel="noopener">Habakkuk 3:17–18</a></li>
-<li><strong>Jeremiah</strong> — "It is of the LORD''s mercies that we are not consumed." He speaks of the city in ruins — and still names God''s mercy. <a href="bible.html?ref=Lamentations%203%3A22-23" target="_blank" rel="noopener">Lamentations 3:22–23</a></li>
+<li><strong>Jeremiah</strong> — "It is of the LORD's mercies that we are not consumed." He speaks of the city in ruins — and still names God's mercy. <a href="bible.html?ref=Lamentations%203%3A22-23" target="_blank" rel="noopener">Lamentations 3:22–23</a></li>
 </ul>
 <p class="am-msg-closer">In each case the waiting was long, and God was faithful through it. Faith is not the absence of waiting; it is the standing in it.</p>
     <div class="am-card">
@@ -380,7 +385,7 @@ footer a{color:var(--highlight);text-decoration:none}
     <p class="am-msg">Faith is what you hold when you cannot see how it will end. In each of these cases, the person did not know whether God would deliver them — and said they would not bow either way. The faith is in the "either way" — the decision made before the outcome was known. Consider each case separately:</p>
 <ul class="am-points">
 <li><strong>Shadrach, Meshach, and Abednego</strong> — "Our God is able to deliver us; but if not, we will not serve thy gods." The "but if not" is the whole of faith — a commitment made without the promise of survival. <a href="bible.html?ref=Daniel%203%3A16-18" target="_blank" rel="noopener">Daniel 3:16–18</a></li>
-<li><strong>Daniel</strong> — he kept his window open at the same hour, and the lions'' mouths were shut. He did not close the window; the faith was in the open window, not the shut mouth. <a href="bible.html?ref=Daniel%206%3A10-23" target="_blank" rel="noopener">Daniel 6:10–23</a></li>
+<li><strong>Daniel</strong> — he kept his window open at the same hour, and the lions' mouths were shut. He did not close the window; the faith was in the open window, not the shut mouth. <a href="bible.html?ref=Daniel%206%3A10-23" target="_blank" rel="noopener">Daniel 6:10–23</a></li>
 <li><strong>Isaiah</strong> — "When thou passest through the waters, I will be with thee." He does not promise the absence of waters — he promises the presence of God in them. <a href="bible.html?ref=Isaiah%2043%3A2" target="_blank" rel="noopener">Isaiah 43:2</a></li>
 <li><strong>David</strong> — "Though I walk through the valley of the shadow of death, I will fear no evil." He does not say the shadow will not come; he says God is there. <a href="bible.html?ref=Psalm%2023%3A4" target="_blank" rel="noopener">Psalm 23:4</a></li>
 </ul>
@@ -460,7 +465,7 @@ footer a{color:var(--highlight);text-decoration:none}
 <ul class="am-points">
 <li><strong>Peter</strong> — he stepped out of the boat and walked on the water until he looked at the wind. The wind did not stop him; looking at it did. <a href="bible.html?ref=Matthew%2014%3A28-31" target="_blank" rel="noopener">Matthew 14:28–31</a></li>
 <li><strong>Jesus</strong> — He walked on the sea the same night, in the same storm. The Lord did not come after the storm; He came in the storm. <a href="bible.html?ref=Matthew%2014%3A25-27" target="_blank" rel="noopener">Matthew 14:25–27</a></li>
-<li><strong>John''s account</strong> — "It is I; be not afraid," He said. The answer to fear is the presence of Christ — not the absence of the storm. <a href="bible.html?ref=John%206%3A19-21" target="_blank" rel="noopener">John 6:19–21</a></li>
+<li><strong>John's account</strong> — "It is I; be not afraid," He said. The answer to fear is the presence of Christ — not the absence of the storm. <a href="bible.html?ref=John%206%3A19-21" target="_blank" rel="noopener">John 6:19–21</a></li>
 </ul>
 <p class="am-msg-closer">Faith is not the absence of fear; it is the step taken while the wind still blows. And it is taken because Christ has come into the storm.</p>
     <div class="am-card">
@@ -481,10 +486,10 @@ footer a{color:var(--highlight);text-decoration:none}
     <p class="am-sub">A touch of the hem, a cry from the roadside, a father's plea — each healed</p>
     <p class="am-msg">Jairus came for a daughter already dying. He came with a request; he left with a resurrection. The healings in this section are not careful miracles; they are encounters that crossed a line — a father for his daughter, a woman for her bleeding, a blind man for his sight. Consider each case separately:</p>
 <ul class="am-points">
-<li><strong>Jairus''s daughter</strong> — "Be of good comfort; thy faith hath made thee whole." The word came before the healing; the healing came at the word. <a href="bible.html?ref=Mark%205%3A35-43" target="_blank" rel="noopener">Mark 5:35–43</a></li>
+<li><strong>Jairus's daughter</strong> — "Be of good comfort; thy faith hath made thee whole." The word came before the healing; the healing came at the word. <a href="bible.html?ref=Mark%205%3A35-43" target="_blank" rel="noopener">Mark 5:35–43</a></li>
 <li><strong>The same account in Mark</strong> — the daughter raised, the woman healed on the way. The miracle on the way was not an interruption; it was part of the same journey. <a href="bible.html?ref=Mark%205%3A21-43" target="_blank" rel="noopener">Mark 5:21–43</a></li>
 <li><strong>Bartimaeus</strong> — "Have mercy on me." He cried the louder when told to be quiet. His faith grew louder as the crowd grew quieter — and Jesus stopped. <a href="bible.html?ref=Mark%2010%3A46-52" target="_blank" rel="noopener">Mark 10:46–52</a></li>
-<li><strong>The nobleman''s son</strong> — healed in the same hour; he believed, and his whole house. The faith was not only the father''s; it became the household''s. <a href="bible.html?ref=John%204%3A46-54" target="_blank" rel="noopener">John 4:46–54</a></li>
+<li><strong>The nobleman's son</strong> — healed in the same hour; he believed, and his whole house. The faith was not only the father's; it became the household's. <a href="bible.html?ref=John%204%3A46-54" target="_blank" rel="noopener">John 4:46–54</a></li>
 <li><strong>The ten lepers</strong> — "Go show yourselves unto the priests," and as they went they were cleansed. The healing came in the going — not in the standing. <a href="bible.html?ref=Luke%2017%3A11-19" target="_blank" rel="noopener">Luke 17:11–19</a></li>
 <li><strong>Two blind men</strong> — "Thou Son of David, have mercy on us." They asked — and received their sight. <a href="bible.html?ref=Matthew%209%3A27-31" target="_blank" rel="noopener">Matthew 9:27–31</a></li>
 </ul>
@@ -534,8 +539,8 @@ footer a{color:var(--highlight);text-decoration:none}
     <p class="am-sub">They could not enter by the door — so they uncovered the roof</p>
     <p class="am-msg">The four friends could have waited for the crowd to thin. They tore a hole instead. Faith is not always patient with obstacles; sometimes it goes through the roof. And the Lord honours that. Consider each case separately:</p>
 <ul class="am-points">
-<li><strong>Mark''s account</strong> — "And when they had broken it up, they let down the bed." Jesus saw their faith. Not the paralytic''s — <em>their</em> faith. <a href="bible.html?ref=Mark%202%3A4-5" target="_blank" rel="noopener">Mark 2:4–5</a></li>
-<li><strong>Luke''s account</strong> — "We have seen strange things to day." The crowd saw a miracle; the teachers saw something they had not seen before. <a href="bible.html?ref=Luke%205%3A26" target="_blank" rel="noopener">Luke 5:26</a></li>
+<li><strong>Mark's account</strong> — "And when they had broken it up, they let down the bed." Jesus saw their faith. Not the paralytic's — <em>their</em> faith. <a href="bible.html?ref=Mark%202%3A4-5" target="_blank" rel="noopener">Mark 2:4–5</a></li>
+<li><strong>Luke's account</strong> — "We have seen strange things to day." The crowd saw a miracle; the teachers saw something they had not seen before. <a href="bible.html?ref=Luke%205%3A26" target="_blank" rel="noopener">Luke 5:26</a></li>
 </ul>
 <p class="am-msg-closer">Faith is not always a solo act — sometimes it is a roof torn open over a friend. And Jesus sees the faith of the ones who carry.</p>
     <div class="am-card">
@@ -555,10 +560,10 @@ footer a{color:var(--highlight);text-decoration:none}
     <p class="am-sub">Two weeks in the storm — and an angel stood by Paul on the deck</p>
     <p class="am-msg">Faith does not calm the storm first — it holds the heart inside the storm. Scripture is full of storms — a flood, a sea, a boat, a shipwreck — and in each of them, faith was present not as the absence of the storm but as the presence of the Lord. Consider each case separately:</p>
 <ul class="am-points">
-<li><strong>Noah</strong> — he entered the ark at God''s word: "Come thou and all thy house into the ark." He did not wait for the rain to stop; he entered when the word came. <a href="bible.html?ref=Genesis%207%3A1" target="_blank" rel="noopener">Genesis 7:1</a></li>
+<li><strong>Noah</strong> — he entered the ark at God's word: "Come thou and all thy house into the ark." He did not wait for the rain to stop; he entered when the word came. <a href="bible.html?ref=Genesis%207%3A1" target="_blank" rel="noopener">Genesis 7:1</a></li>
 <li><strong>Jonah</strong> — in the sea storm, he prayed, and the fish released him. The prayer in the belly of the fish was not too late. <a href="bible.html?ref=Jonah%201%3A17-2%3A10" target="_blank" rel="noopener">Jonah 1:17–2:10</a></li>
 <li><strong>The psalmist</strong> — "They that go down to the sea in ships" — storm, and then the calm. Faith is not the absence of waves; it is the God who stills them. <a href="bible.html?ref=Psalm%20107%3A23-30" target="_blank" rel="noopener">Psalm 107:23–30</a></li>
-<li><strong>Jesus</strong> — "Peace, be still." The wind and sea obeyed. The Lord''s word is the calm. <a href="bible.html?ref=Mark%204%3A39" target="_blank" rel="noopener">Mark 4:39</a></li>
+<li><strong>Jesus</strong> — "Peace, be still." The wind and sea obeyed. The Lord's word is the calm. <a href="bible.html?ref=Mark%204%3A39" target="_blank" rel="noopener">Mark 4:39</a></li>
 <li><strong>Peter</strong> — the angel opened the chains; the gate opened by itself. The storm was the prison — and the Lord walked Peter out. <a href="bible.html?ref=Acts%2012%3A7-11" target="_blank" rel="noopener">Acts 12:7–11</a></li>
 <li><strong>Paul</strong> — on the ship: "There stood by me this night the angel of God." The storm was not yet over, and the promise was already given. <a href="bible.html?ref=Acts%2027%3A23-24" target="_blank" rel="noopener">Acts 27:23–24</a></li>
 <li><strong>The shipwreck</strong> — all reached shore, as promised. The ship was lost; the people were kept. <a href="bible.html?ref=Acts%2027%3A41-44" target="_blank" rel="noopener">Acts 27:41–44</a></li>
@@ -639,7 +644,7 @@ footer a{color:var(--highlight);text-decoration:none}
 <li><strong>The definition</strong> — "Now faith is the substance of things hoped for, the evidence of things not seen." It is the substance of the heart. <a href="bible.html?ref=Hebrews%2011%3A1" target="_blank" rel="noopener">Hebrews 11:1</a></li>
 <li><strong>The necessity</strong> — "Without faith it is impossible to please him… he is a rewarder of them that diligently seek him." There is no pleasing God outside of trust. <a href="bible.html?ref=Hebrews%2011%3A6" target="_blank" rel="noopener">Hebrews 11:6</a></li>
 <li><strong>The source</strong> — "Faith cometh by hearing, and hearing by the word of God." Faith is not self-generated; it is heard. <a href="bible.html?ref=Romans%2010%3A17" target="_blank" rel="noopener">Romans 10:17</a></li>
-<li><strong>The proof</strong> — "Faith without works is dead" — Abraham''s faith was shown by what he did. Faith is not a word alone; it is a word that moves. <a href="bible.html?ref=James%202%3A17-26" target="_blank" rel="noopener">James 2:17–26</a></li>
+<li><strong>The proof</strong> — "Faith without works is dead" — Abraham's faith was shown by what he did. Faith is not a word alone; it is a word that moves. <a href="bible.html?ref=James%202%3A17-26" target="_blank" rel="noopener">James 2:17–26</a></li>
 <li><strong>The honest cry</strong> — "Lord, I believe; help thou mine unbelief." The faith that is honest about its doubt is still faith. <a href="bible.html?ref=Mark%209%3A24" target="_blank" rel="noopener">Mark 9:24</a></li>
 </ul>
 <p class="am-msg-closer">Faith comes by hearing the word of God — and it stands, even when the heart says, help my unbelief.</p>
@@ -810,111 +815,73 @@ footer a{color:var(--highlight);text-decoration:none}
 (function(){
   if (!window.speechSynthesis) return;
   var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
-  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0;
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, speakToken=0;
   function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
   function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
   function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
   function bodyText(){
     var c=document.body.cloneNode(true);
-    c.querySelectorAll('header,footer,);
+    c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
     return c.textContent.replace(/\s+/g,' ').trim();
   }
-  function makeUtter(chunk){
-    var u=new SpeechSynthesisUtterance(chunk);
-    u.volume=1;
-    if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[];
-    if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value];
-    u.rate=1; u.pitch=1; return u;
+  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function highlightAndScroll(chunkText){
+    try{
+      document.querySelectorAll('mark.jc-read').forEach(function(mk){
+        var parent = mk.parentNode;
+        parent.replaceChild(document.createTextNode(mk.textContent), mk);
+        parent.normalize();
+      });
+      if (!chunkText) return;
+      var frag = chunkText.trim().slice(0, 30);
+      if (frag.length < 8) return;
+      var containers = document.querySelectorAll('section.am-block, .am-msg, .am-card, p');
+      var target = null;
+      for (var i = 0; i < containers.length; i++) {
+        if (containers[i].textContent.indexOf(frag) !== -1) { target = containers[i]; break; }
+      }
+      if (!target) return;
+      var chunkLen = chunkText.length;
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      var fullText = target.textContent;
+      var start = fullText.indexOf(chunkText.trim().slice(0, 40));
+      if (start < 0) start = fullText.indexOf(frag);
+      if (start < 0) return;
+      var end = start + chunkLen;
+      var pos = 0, firstMark = null;
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        var nodeStart = pos, nodeEnd = pos + node.nodeValue.length;
+        pos = nodeEnd;
+        if (nodeEnd <= start) continue;
+        if (nodeStart >= end) break;
+        var localStart = Math.max(0, start - nodeStart);
+        var localEnd = Math.min(node.nodeValue.length, end - nodeStart);
+        if (localEnd <= localStart) continue;
+        var before = node.nodeValue.slice(0, localStart);
+        var mid = node.nodeValue.slice(localStart, localEnd);
+        var after = node.nodeValue.slice(localEnd);
+        var frag2 = document.createDocumentFragment();
+        if (before) frag2.appendChild(document.createTextNode(before));
+        var mk = document.createElement('mark');
+        mk.className = 'jc-read';
+        mk.textContent = mid;
+        frag2.appendChild(mk);
+        if (!firstMark) firstMark = mk;
+        if (after) frag2.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag2, node);
+      }
+      if (firstMark) firstMark.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(e){}
   }
-  function nextChunk(){
-    if (qi >= queue.length) { setReading(false); resetPause(); return; }
-    var u = makeUtter(queue[qi]);
-    u.onend = function(){ qi++; nextChunk(); };
-    u.onerror = function(){ qi++; nextChunk(); };
-    window.speechSynthesis.speak(u);
-  }
-  function speak(text){
-    if(!text) return; lastText=text; resetPause();
-    try { window.speechSynthesis.cancel(); } catch(e){}
-    queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
-    var chunks=[], cur='';
-    queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; });
-    if (cur) chunks.push(cur);
-    queue = chunks; qi = 0; setReading(true); nextChunk();
-  }
+  function nextChunk(token){ if (token !== speakToken) return; if (qi >= queue.length) { setReading(false); resetPause(); return; } highlightAndScroll(queue[qi]); var u = makeUtter(queue[qi]); u.onend = function(){ qi++; nextChunk(token); }; u.onerror = function(){ qi++; nextChunk(token); }; window.speechSynthesis.speak(u); }
+  function speak(text, startAt){ if(!text) return; lastText=text; resetPause(); speakToken++; var token = speakToken; try { window.speechSynthesis.cancel(); } catch(e){} queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text]; var chunks=[], cur=''; queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; }); if (cur) chunks.push(cur); queue = chunks; qi = (startAt||0); if (qi >= queue.length) qi = 0; setReading(true); nextChunk(token); }
   readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
-  stopBtn.addEventListener('click', stopReading);
-  pauseBtn.addEventListener('click', function(){
-    if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
-    if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
-    else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; }
-  });
-  function loadVoices(){
-    voiceList=window.speechSynthesis.getVoices()||[];
-    if(!vsel) return;
-    vsel.innerHTML='';
-    voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); });
-    var saved=localStorage.getItem('bsh_voice');
-    if(saved && voiceList[saved]) vsel.value=saved;
-  }
-  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
-  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
-})();
-</script>
-</body>
-</html>
-</div>
-<script>
-(function(){
-  if (!window.speechSynthesis) return;
-  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
-  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0;
-  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
-  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
-  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
-  function bodyText(){
-    var c=document.body.cloneNode(true);
-    c.querySelectorAll('header,footer,);
-    return c.textContent.replace(/\s+/g,' ').trim();
-  }
-  function makeUtter(chunk){
-    var u=new SpeechSynthesisUtterance(chunk);
-    u.volume=1;
-    if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[];
-    if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value];
-    u.rate=1; u.pitch=1; return u;
-  }
-  function nextChunk(){
-    if (qi >= queue.length) { setReading(false); resetPause(); return; }
-    var u = makeUtter(queue[qi]);
-    u.onend = function(){ qi++; nextChunk(); };
-    u.onerror = function(){ qi++; nextChunk(); };
-    window.speechSynthesis.speak(u);
-  }
-  function speak(text){
-    if(!text) return; lastText=text; resetPause();
-    try { window.speechSynthesis.cancel(); } catch(e){}
-    queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
-    var chunks=[], cur='';
-    queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; });
-    if (cur) chunks.push(cur);
-    queue = chunks; qi = 0; setReading(true); nextChunk();
-  }
-  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
-  stopBtn.addEventListener('click', stopReading);
-  pauseBtn.addEventListener('click', function(){
-    if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
-    if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; }
-    else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; }
-  });
-  function loadVoices(){
-    voiceList=window.speechSynthesis.getVoices()||[];
-    if(!vsel) return;
-    vsel.innerHTML='';
-    voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); });
-    var saved=localStorage.getItem('bsh_voice');
-    if(saved && voiceList[saved]) vsel.value=saved;
-  }
+  stopBtn.addEventListener('click', function(){ stopReading(); document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); });
+  pauseBtn.addEventListener('click', function(){ if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return; if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; } else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; } });
+  function loadVoices(){ voiceList=window.speechSynthesis.getVoices()||[]; if(!vsel) return; vsel.innerHTML=''; voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); }); var saved=localStorage.getItem('bsh_voice'); if(saved && voiceList[saved]) vsel.value=saved; }
   loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
   if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();

@@ -1,534 +1,839 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-71G815BG79"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-71G815BG79");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Women in the Bible — Bible Study Helper</title>
 <style>
-  :root {
-    --bg: #f7f4ef; --card-bg: #ffffff; --text: #2c2c2c;
-    --btn-bg: #f0ece4; --btn-text: #3a3a3a; --border: #d8d1c4;
-    --highlight: #6b4a2f; --highlight-light: #f0e6d8;
-    --shadow: 0 4px 14px rgba(0,0,0,.08);
-  }
-  .dark-mode {
-    --bg: #1a1a1a; --card-bg: #242424; --text: #e8e8e8;
-    --btn-bg: #2e2e2e; --btn-text: #d0d0d0; --border: #3a3a3a;
-    --highlight: #d4a574; --highlight-light: #3a2e22;
-    --shadow: 0 4px 14px rgba(0,0,0,.4);
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height:1.65; transition: background .2s, color .2s; }
-  .container { max-width: 920px; margin: 0 auto; padding: 0 18px 60px; }
-  header { display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:10px; padding:18px 0 14px;
-    border-bottom:1px solid var(--border); margin-bottom:22px; }
-  header h1 { margin:0; font-size:1.15rem; font-weight:700; color:var(--highlight); }
-  .bsh-byline{font-size:.95rem;color:var(--text);margin:0 0 18px;line-height:1.5}
-  .bsh-byline span{font-size:.82rem;color:var(--highlight)}
-  .header-btns { display:flex; gap:6px; flex-wrap:wrap; }
-  .header-btns button { background:var(--btn-bg); color:var(--btn-text);
-    border:1px solid var(--border); border-radius:8px; padding:6px 11px;
-    cursor:pointer; font-size:.9rem; font-family:inherit; }
-  .header-btns button:hover { background:var(--highlight); color:#fff; }
-  .wn-disclaimer { background:var(--highlight-light);
-    border-left:4px solid var(--highlight); border-radius:10px;
-    padding:16px 20px; margin-bottom:22px; font-size:.95rem; }
-  .wn-disclaimer strong { color:var(--highlight); display:block;
-    margin-bottom:6px; font-size:1rem; }
-  .wn-disclaimer a { color:var(--highlight); font-weight:600; text-decoration:none; }
-  .wn-disclaimer a:hover { text-decoration:underline; }
-  .wn-scope { background:var(--card-bg); border:1px solid var(--border);
-    border-radius:12px; padding:18px 24px; margin-bottom:30px;
-    box-shadow:var(--shadow); }
-  .wn-scope h2 { margin:0 0 12px; font-size:1.1rem; color:var(--highlight);
-    text-transform:uppercase; letter-spacing:.04em; }
-  .wn-scope ul { margin:0; padding-left:22px; }
-  .wn-scope li { margin-bottom:8px; font-size:.93rem; }
-  .wn-scope-note { margin:14px 0 0; font-style:italic; color:var(--highlight);
-    font-weight:600; font-size:.9rem; }
-  h2.section-h { margin:36px 0 14px; font-size:1.2rem; color:var(--highlight);
-    border-bottom:2px solid var(--highlight-light); padding-bottom:6px; }
-  h3.group-h { margin:30px 0 12px; font-size:1.02rem; color:var(--text);
-    text-transform:uppercase; letter-spacing:.05em;
-    border-left:4px solid var(--highlight); padding-left:10px; }
-  .powers-table { width:100%; border-collapse:collapse; margin:0 0 20px;
-    background:var(--card-bg); border-radius:10px; overflow:hidden;
-    box-shadow:var(--shadow); font-size:.9rem; }
-  .powers-table th { background:var(--highlight); color:#fff;
-    padding:10px 12px; text-align:left; font-weight:600; }
-  .powers-table td { padding:10px 12px; border-top:1px solid var(--border);
-    vertical-align:top; }
-  .powers-table tr:nth-child(even) td { background:rgba(0,0,0,.02); }
-  .dark-mode .powers-table tr:nth-child(even) td { background:rgba(255,255,255,.02); }
-  .powers-table .pw-name { font-weight:600; color:var(--highlight); white-space:nowrap; }
-  .wn-woman { background:var(--card-bg); border:1px solid var(--border);
-    border-radius:10px; padding:16px 20px; margin-bottom:12px;
-    box-shadow:var(--shadow); }
-  .wn-woman .wn-head { display:flex; align-items:baseline; flex-wrap:wrap;
-    gap:10px; margin-bottom:8px; }
-  .wn-woman .wn-name { font-weight:700; font-size:1.04rem; color:var(--highlight); }
-  .wn-woman .wn-ref { display:inline-block; background:var(--highlight-light);
-    color:var(--highlight); padding:2px 10px; border-radius:12px;
-    font-size:.78rem; font-weight:600; text-decoration:none;
-    border:1px solid var(--highlight-light); }
-  .wn-woman .wn-ref:hover { background:var(--highlight); color:#fff;
-    border-color:var(--highlight); }
-  .wn-woman .wn-body { font-size:.94rem; line-height:1.7; }
-  .wn-woman .wn-body p { margin:0 0 8px; }
-  .wn-woman .wn-body p:last-child { margin-bottom:0; }
-  .wn-woman .wn-also { font-size:.8rem; color:var(--text); opacity:.6;
-    margin-top:10px; font-style:italic; }
-  footer { margin-top:50px; padding-top:20px; border-top:1px solid var(--border);
-    text-align:center; font-size:.85rem; color:var(--text); opacity:.75; }
-  footer a { color:var(--highlight); }
-@media print {
-  :root, html.dark-mode {
-    --bg: #fff !important;
-    --surface: #fff !important;
-    --card: #fff !important;
-    --card-bg: #fff !important;
-    --text: #000 !important;
-    --muted: #444 !important;
-    --border: #ccc !important;
-    --highlight: #000 !important;
-    --highlight-light: #fff !important;
-    --sky: #333 !important;
-    --sky-light: #fff !important;
-    --btn-bg: #fff !important;
-    --btn-text: #000 !important;
-    --shadow: none !important;
-  }
-  html, body { background: #fff !important; color: #000 !important; }
-  .header-btns, .btn-bar, .am-header-img, footer a { display: none !important; }
-  .am-card, .am-hero .img, .verse-img, .chips a {
-    background: #fff !important;
-    border-color: #ccc !important;
-    color: #000 !important;
-    box-shadow: none !important;
-  }
-  a { color: #000 !important; text-decoration: none !important; }
-  a[href]::after { content: "" !important; }
-  body { font-size: 11.5pt; line-height: 1.45; }
-  @page { size: A4; margin: 18mm 16mm; }
-  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-  .am-card, li, blockquote, figure { break-inside: avoid; page-break-inside: avoid; }
-  .am-msg-closer::before { display: none !important; }
-}
+:root{--bg:#f6f1e6;--surface:#ffffff;--highlight:#8a6a2f;--highlight-light:#f3e3bf;--sky:#2e4a6b;--sky-light:#c9d6e8;--border:#d8cdb8;--text:#3a3630;--muted:#7a7266}
+.dark-mode{--bg:#15171c;--surface:#1e2128;--highlight:#d9b56a;--highlight-light:#2a2620;--sky:#8fb0d4;--sky-light:#2a3442;--border:#3a3740;--text:#e8e3d6;--muted:#a59f92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:1.02rem}
+.wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.am-head{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+header.am-head .kicker{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--highlight);margin-bottom:1rem}
+header.am-head h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem;color:var(--text);font-weight:600}
+header.am-head .sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:0}
+header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;object-fit:cover}
+.am-byline{font-size:.95rem;color:var(--text);margin:.5rem 0 0;line-height:1.5}
+.am-byline span{font-size:.82rem;color:var(--muted)}
+.header-btns{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;align-items:center}
+.header-btns a{font-family:system-ui,sans-serif;font-size:.82rem;text-decoration:none;color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;background:var(--surface)}
+.header-btns a:hover{background:var(--highlight-light)}
+.header-btns button{background:var(--highlight-light);color:var(--highlight);border:1px solid var(--border);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.82rem;font-family:system-ui,sans-serif}
+.header-btns button:hover{background:var(--highlight);color:#fff}
+.am-search-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
+.am-search-input{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-family:inherit;min-width:180px}
+.am-search-input:focus{outline:2px solid var(--highlight);outline-offset:2px}
+.am-search-count{position:absolute;top:100%;right:0;margin-top:.25rem;font-family:system-ui,sans-serif;font-size:.72rem;color:var(--muted);white-space:nowrap}
+mark.am-hit{background:#e8b84b;color:#0b1a33;padding:0 .18em;border-radius:3px;font-weight:600}
+p{margin:0 0 1.15rem}
+section.am-block{margin:0 0 3.5rem}
+.am-sec-head{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.am-num{font-family:system-ui,sans-serif;font-size:2.2rem;font-weight:200;color:var(--sky);line-height:1}
+.am-sec-head h2{font-size:1.3rem;margin:0;color:var(--text);font-weight:600}
+.am-sec-head .ico{width:22px;height:22px;color:var(--highlight);flex:none;align-self:center}
+.am-card{display:flow-root;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;margin:0 0 1.2rem}
+.chips{display:block;margin:.4rem 0 0;padding:0;list-style:none}
+.chips li{margin:0 0 1.1rem;padding:0}
+.chips a{font-family:system-ui,sans-serif;font-size:.8rem;text-decoration:none;color:var(--highlight);background:var(--highlight-light);border:1px solid var(--border);border-radius:999px;padding:.32rem .8rem;display:inline-block}
+.chips a:hover{filter:brightness(.96)}
+.chip-note{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.2rem}
+.am-msg{max-width:820px;margin:0 auto 1.1rem;line-height:1.75;color:var(--text);opacity:.95}
+.am-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0 0 2.5rem}
+@media(max-width:600px){.am-tiles{grid-template-columns:1fr}}
+.am-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center}
+.am-tile .ref{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--sky);letter-spacing:.04em;margin-bottom:.4rem}
+.am-tile .v{font-size:.95rem;font-style:italic;color:var(--text)}
+.am-quote{background:var(--highlight-light);border-left:4px solid var(--highlight);padding:1.6rem 1.6rem 1.4rem;border-radius:0 16px 16px 0;margin:0 0 2rem;position:relative}
+.am-quote:before{content:"\201C";font-size:4.5rem;line-height:1;color:var(--highlight);opacity:.35;position:absolute;top:.2rem;left:1rem;font-family:Georgia,serif}
+.am-quote p{margin:0;font-size:1.08rem;padding-left:2.4rem}
+.colophon{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.9}
+.colophon a{color:var(--highlight);text-decoration:none}
+.return-lib{display:block;text-align:center;margin:2.5rem 0 1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.return-lib a{color:var(--highlight);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;background:var(--surface)}
+footer{text-align:center;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.8}
+footer a{color:var(--highlight);text-decoration:none}
+@media print{:root,html.dark-mode{--bg:#fff!important;--surface:#fff!important;--text:#000!important;--muted:#444!important;--border:#ccc!important;--highlight:#000!important;--highlight-light:#fff!important;--sky:#333!important}html,body{background:#fff!important;color:#000!important}.header-btns,.jc-tts,footer a{display:none!important}.am-card,.chips a,.am-tile{background:#fff!important;border-color:#ccc!important;color:#000!important;box-shadow:none!important}a{color:#000!important;text-decoration:none!important}a[href]::after{content:""!important}body{font-size:11.5pt;line-height:1.45}@page{size:A4;margin:18mm 16mm}h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}.am-card,li,blockquote,figure{break-inside:avoid;page-break-inside:avoid}}
+.jc-tts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent}
+.jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer}
+.jc-tts button:hover,.jc-tts select:hover{border-color:var(--highlight)}
+.jc-tts::-webkit-scrollbar{height:6px}
+.jc-tts::-webkit-scrollbar-track{background:transparent}
+.jc-tts::-webkit-scrollbar-thumb{background:var(--highlight);border-radius:3px}
+.jc-tts::-webkit-scrollbar-thumb:hover{background:var(--sky)}
+mark.jc-read{background:var(--mark,#f7edc4);color:inherit;padding:0 2px;border-radius:3px;transition:background .3s ease;}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 
-<header>
-  <h1>📖 Women in the Bible</h1>
-  <div class="header-btns">
-    <button id="darkToggle" type="button" title="Toggle dark mode">🌙</button>
-    <button id="fontDec" type="button" title="Smaller text">A−</button>
-    <button id="fontInc" type="button" title="Larger text">A+</button>
-    <a href="index.html"><button type="button">← Back</button></a>
+  <header class="am-head">
+    <img src="img/helper.png" alt="Heavenly Wonders Ministry" class="am-header-img">
+    <div class="kicker">A Publication · Bible Study Helper</div>
+    <h1>Women in the Bible</h1>
+    <p class="sub">A devotional catalog of women of faith, courage, service, prayer and prophecy in Scripture</p>
+    <p class="am-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
+    <div class="header-btns">
+      <button id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button id="fontDec" title="Smaller text">A−</button>
+      <button id="fontInc" title="Larger text">A+</button>
+      <a href="index.html">← Helper</a>
+      <a href="bible.html">Open the Bible →</a>
+      <span class="am-search-wrap"><input id="amSearch" type="search" placeholder="Search…" autocomplete="off" class="am-search-input"><span id="amSearchCount" class="am-search-count"></span></span>
+    </div>
+  </header>
+  <div class="jc-tts" id="jcTtsRow">
+    <button id="jcRead" title="Read this page aloud">▶ Read</button>
+    <select id="jcVoice" title="Choose voice"></select>
+    <button id="jcPause" style="display:none;" title="Pause / Resume">⏸ Pause</button>
+    <button id="jcStop" style="display:none;" title="Stop reading">■ Stop</button>
   </div>
-</header>
-<p class="bsh-byline">Pastor John Ndolo<br><span>Heavenly Wonders Ministry</span></p>
 
-<div class="wn-disclaimer">
-  <strong>📖 This is a study book, not the Bible.</strong>
-  This page is a human-written commentary on women in Scripture. It is <em>not</em> a replacement for the Bible, and it is <em>not</em> exhaustive — many women, passages, and themes in Scripture are not covered here. Always read the Bible itself. Where this page cites a verse, the link opens the full text in the Safari Reference Bible so you can read it in context.
-  <br><a href="bible.html">→ Open the Bible</a>
-</div>
+  <section class="am-block">
+    <p>It is a devotional celebration of women of faith, courage, service, prayer and prophecy in Scripture. It is not the Bible. Scripture is the authority; this book is a fallible human aid to reading it. It is not exhaustive. Scripture records well over a hundred women. This book highlights a selection. Many are not mentioned here. It is not a position paper. It does not address contested questions about roles in public worship. Those deserve their own careful, prayerful study — in the Bible, with your congregation. It quotes by reference, not by replacement. Every verse cited links to the full text in the Safari Reference Bible.</p>
+    <p><em>Read the Bible first. Read this second. Where they differ, the Bible wins.</em></p>
+  </section>
 
-<section class="wn-scope">
-  <h2>What this book is — and isn't</h2>
-  <ul>
-    <li><strong>It is</strong> a devotional celebration of women of faith, courage, service, prayer and prophecy in Scripture.</li>
-    <li><strong>It is not</strong> the Bible. Scripture is the authority; this book is a fallible human aid to reading it.</li>
-    <li><strong>It is not exhaustive.</strong> Scripture records well over a hundred women. This book highlights a selection. Many are not mentioned here.</li>
-    <li><strong>It is not a position paper.</strong> It does not address contested questions about roles in public worship. Those deserve their own careful, prayerful study — in the Bible, with your congregation.</li>
-    <li><strong>It quotes by reference, not by replacement.</strong> Every verse cited links to the full text in the Safari Reference Bible.</li>
-  </ul>
-  <p class="wn-scope-note">Read the Bible first. Read this second. Where they differ, the Bible wins.</p>
-</section>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+      <h2>Ten Powers Revealed in Scripture</h2>
+    </div>
+    <div class="am-tiles">
+      <div class="am-tile"><div class="ref">Prophetic Voice</div><div class="v">Deborah, Huldah, Anna, Philip's daughters<br><span style="font-size:.78rem;color:var(--sky)">Judg 4:4; 2 Kgs 22:14; Luke 2:36; Acts 21:9</span></div></div>
+      <div class="am-tile"><div class="ref">Courageous Leadership</div><div class="v">Deborah, Esther, Jael<br><span style="font-size:.78rem;color:var(--sky)">Judg 4–5; Esth 4:16</span></div></div>
+      <div class="am-tile"><div class="ref">Persistent Prayer</div><div class="v">Hannah, Anna, the upper room<br><span style="font-size:.78rem;color:var(--sky)">1 Sam 1:10–11; Luke 2:37; Acts 1:14</span></div></div>
+      <div class="am-tile"><div class="ref">Tenacious Justice</div><div class="v">Tamar, Zelophehad's daughters<br><span style="font-size:.78rem;color:var(--sky)">Gen 38:26; Num 27:1–11</span></div></div>
+      <div class="am-tile"><div class="ref">Holy Refusal</div><div class="v">Vashti, Shiphrah & Puah<br><span style="font-size:.78rem;color:var(--sky)">Esth 1:12; Exod 1:17</span></div></div>
+      <div class="am-tile"><div class="ref">Persistent Protection</div><div class="v">Rizpah, Jochebed<br><span style="font-size:.78rem;color:var(--sky)">2 Sam 21:10; Exod 2:2–3</span></div></div>
+      <div class="am-tile"><div class="ref">Generous Hospitality</div><div class="v">Lydia, Nympha, Apphia<br><span style="font-size:.78rem;color:var(--sky)">Acts 16:15; Col 4:15; Phlm 2</span></div></div>
+      <div class="am-tile"><div class="ref">Teaching & Discipleship</div><div class="v">Priscilla, Lois, Eunice<br><span style="font-size:.78rem;color:var(--sky)">Acts 18:26; 2 Tim 1:5</span></div></div>
+      <div class="am-tile"><div class="ref">Evangelism & Testimony</div><div class="v">Samaritan woman, Mary Magdalene<br><span style="font-size:.78rem;color:var(--sky)">John 4:29; John 20:18</span></div></div>
+      <div class="am-tile"><div class="ref">Faithful Service</div><div class="v">Phoebe, Dorcas, Martha<br><span style="font-size:.78rem;color:var(--sky)">Rom 16:1; Acts 9:36; Luke 10:40</span></div></div>
+    </div>
+  </section>
 
-<h2 class="section-h">Ten Powers Revealed in Scripture</h2>
-<table class="powers-table">
-  <thead><tr><th>Power</th><th>Revealed by</th><th>Scripture</th></tr></thead>
-  <tbody>
-    <tr><td class="pw-name">Prophetic Voice</td><td>Deborah, Huldah, Anna, Philip's daughters</td><td>Judg 4:4; 2 Kgs 22:14; Luke 2:36; Acts 21:9</td></tr>
-    <tr><td class="pw-name">Courageous Leadership</td><td>Deborah, Esther, Jael</td><td>Judg 4–5; Esth 4:16</td></tr>
-    <tr><td class="pw-name">Persistent Prayer</td><td>Hannah, Anna, the upper room</td><td>1 Sam 1:10–11; Luke 2:37; Acts 1:14</td></tr>
-    <tr><td class="pw-name">Tenacious Justice</td><td>Tamar, Zelophehad's daughters</td><td>Gen 38:26; Num 27:1–11</td></tr>
-    <tr><td class="pw-name">Holy Refusal</td><td>Vashti, Shiphrah &amp; Puah</td><td>Esth 1:12; Exod 1:17</td></tr>
-    <tr><td class="pw-name">Persistent Protection</td><td>Rizpah, Jochebed</td><td>2 Sam 21:10; Exod 2:2–3</td></tr>
-    <tr><td class="pw-name">Generous Hospitality</td><td>Lydia, Nympha, Apphia</td><td>Acts 16:15; Col 4:15; Phlm 2</td></tr>
-    <tr><td class="pw-name">Teaching &amp; Discipleship</td><td>Priscilla, Lois, Eunice</td><td>Acts 18:26; 2 Tim 1:5</td></tr>
-    <tr><td class="pw-name">Evangelism &amp; Testimony</td><td>Samaritan woman, Mary Magdalene</td><td>John 4:29; John 20:18</td></tr>
-    <tr><td class="pw-name">Faithful Service</td><td>Phoebe, Dorcas, Martha</td><td>Rom 16:1; Acts 9:36; Luke 10:40</td></tr>
-  </tbody>
-</table>
 
-<h2 class="section-h">Women of Faith — A Devotional Catalog</h2>
 
-<h3 class="group-h">1. Prophetesses</h3>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>1. Prophetesses</h2>
+    </div>
+  </section>
 
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Miriam</span><a class="wn-ref" href="bible.html?ref=Exodus%2015:20" target="_blank" rel="noopener">Exodus 15:20 ↗</a></div>
-  <div class="wn-body">
-    <p>Moses' sister — the one who watched the basket in the reeds and offered to find a nurse for the baby (Exodus 2:4–8). When the sea split and Israel crossed, she took a timbrel and led the women in song: "Sing to the LORD, for he has triumphed gloriously" (Exodus 15:21). Hers is the first recorded worship chorus in Scripture. Later she and Aaron spoke against Moses and were rebuked — but her prophetic voice, her song, and her leadership of Israel's women stand as a memorial.</p>
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">01</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Miriam</h2>
+    </div>
+    <p class="am-msg">Moses' sister — the one who watched the basket in the reeds and offered to find a nurse for the baby (Exodus 2:4–8). When the sea split and Israel crossed, she took a timbrel and led the women in song: "Sing to the LORD, for he has triumphed gloriously" (Exodus 15:21). Hers is the first recorded worship chorus in Scripture. Later she and Aaron spoke against Moses and were rebuked — but her prophetic voice, her song, and her leadership of Israel's women stand as a memorial.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Exodus%2015:20" target="_blank" rel="noopener">Exodus 15:20</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">02</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Deborah</h2>
+    </div>
+    <p class="am-msg">Israel's only female judge, and one of its boldest. She held court under a palm tree between Ramah and Bethel, and the people came to her for judgment. When God commanded Barak to muster an army against Sisera, Barak refused to go without her — so she went, and told him plainly that the honour of the victory would go to a woman instead. She was right: Sisera fell to Jael's tent-peg, and Deborah sang the song of victory that is still in our Bibles (Judges 5). Her leadership was not tolerated; it was sought out. And when the battle was won, she gave the glory to God.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Judges%204" target="_blank" rel="noopener">Judges 4–5</a><span class="chip-note">Also appears in: Leaders &amp; Judges · Women of Courage &amp; Justice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">03</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Huldah</h2>
+    </div>
+    <p class="am-msg">When King Josiah's workmen found the lost Book of the Law in the temple, the king tore his clothes and sent his officials to inquire of the LORD. They went to Huldah, a prophetess living in Jerusalem. She spoke the word of the LORD: judgment was coming on the nation, but not in Josiah's day, because his heart was tender. Her words launched one of the greatest reforms in Israel's history (2 Kings 23). A woman's voice from a quiet room steered a kingdom.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Kings%2022:14" target="_blank" rel="noopener">2 Kings 22:14</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">04</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Anna</h2>
+    </div>
+    <p class="am-msg">A prophetess of the tribe of Asher, widowed after seven years of marriage and now eighty-four. She never left the temple, serving God with fasting and prayer night and day. When Mary and Joseph brought the infant Jesus to be presented, Anna came up at that very hour, gave thanks to God, and spoke of the child to all who were waiting for the redemption of Jerusalem (Luke 2:38). A lifetime of prayer met the Messiah in a single moment — and she spent the rest of it telling people.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Luke%202:36" target="_blank" rel="noopener">Luke 2:36</a><span class="chip-note">Also appears in: Women of Exceptional Faith · Women Who Prayed</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">05</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Philip's four daughters</h2>
+    </div>
+    <p class="am-msg">Unnamed, unmarried, and prophesying. Luke mentions them in a single verse, but they are a quiet sign of Pentecost fulfilled: "your sons and your daughters shall prophesy" (Acts 2:17). Their father was an evangelist; their home, in Caesarea, was the place where Paul stayed on his last journey to Jerusalem. Their gift is recorded without comment, regulation, or apology — the Spirit had been poured out on daughters as well as sons.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%2021:9" target="_blank" rel="noopener">Acts 21:9</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>2. Leaders &amp; Judges</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">06</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Esther</h2>
+    </div>
+    <p class="am-msg">An orphan raised by her cousin Mordecai, taken into the harem of a Persian king, and made queen of an empire that did not know her God. When Haman's decree threatened to destroy the Jews, Mordecai sent her a message: perhaps you were made queen for such a time as this. She called for a three-day fast, dressed in her royal robes, and walked into the king's inner court — an uninvited woman facing a king with the power to kill her. "If I perish, I perish" (Esther 4:16). She did not perish; the king held out his sceptre, and the plot against her people collapsed. Her story is read at Purim to this day.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Esther%204:16" target="_blank" rel="noopener">Esther 4:16</a><span class="chip-note">Also appears in: Women Who Saved Lives · Women of Courage &amp; Justice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">07</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Jael</h2>
+    </div>
+    <p class="am-msg">When Sisera fled the battlefield on foot, he took refuge in the tent of Heber the Kenite — and Heber's wife Jael met him. She gave him milk, covered him, and waited until he slept. Then she took a tent-peg and a hammer and ended the war with the tools she had in her hand. Deborah's song calls her "most blessed of women" (Judges 5:24). Sometimes courage is not a sword; sometimes it is a tent-peg and a still moment.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Judges%204:21" target="_blank" rel="noopener">Judges 4:21</a><span class="chip-note">Also appears in: Women of Courage &amp; Justice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">08</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Zelophehad's daughters</h2>
+    </div>
+    <p class="am-msg">Mahlah, Noah, Hoglah, Milcah and Tirzah — five sisters who came to Moses with a case. Their father had died in the wilderness leaving no sons, and the inheritance law of the day gave nothing to daughters. They stood before Moses, Eleazar the priest, and the whole congregation and asked for a possession among their father's brothers. Moses brought the case to the LORD — and God said: "The daughters of Zelophehad are right." The law was changed, and their inheritance was secured (Numbers 27:7; 36). They were not rebels; they trusted God's justice enough to ask.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Numbers%2027:1" target="_blank" rel="noopener">Numbers 27:1–11</a><span class="chip-note">Also appears in: Women of Courage &amp; Justice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">09</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Daughters of Shallum</h2>
+    </div>
+    <p class="am-msg">Nehemiah lists the builders of Jerusalem's wall by name — and among them, "Shallum the son of Hallohesh, ruler of half the district of Jerusalem, he and his daughters" (Nehemiah 3:12). They built alongside the men, their names in the record, their work in the stones. When God's city was rebuilt, women were among the builders. It is a small verse that has strengthened generations of women who were told building was not their work.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Nehemiah%203:12" target="_blank" rel="noopener">Nehemiah 3:12</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>3. Women Who Saved Lives</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">10</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Shiphrah &amp; Puah</h2>
+    </div>
+    <p class="am-msg">Two Hebrew midwives named by Pharaoh himself. He commanded them: when you serve the Hebrew women, kill the boys. But they feared God and did not do as Pharaoh commanded — they let the boys live. When Pharaoh demanded an explanation, they answered that the Hebrew women were vigorous and gave birth before the midwives arrived. God dealt well with them and gave them families (Exodus 1:20–21). Two women with no political power refused an empire's order — and Israel was preserved.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Exodus%201:17" target="_blank" rel="noopener">Exodus 1:17</a><span class="chip-note">Also appears in: Women of Courage &amp; Justice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">11</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Jochebed</h2>
+    </div>
+    <p class="am-msg">A Levite woman who hid her newborn son for three months because he was beautiful — and when she could hide him no longer, she built a basket of bulrushes, sealed it with pitch, and set it in the reeds by the Nile. She did not abandon him; she placed him in God's hands at the water's edge. Pharaoh's daughter found the child, and — by his sister's cleverness — Jochebed was paid to nurse her own son. She raised the deliverer of Israel in the very shadow of Pharaoh's palace.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Exodus%202:2" target="_blank" rel="noopener">Exodus 2:2</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">12</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Pharaoh's daughter</h2>
+    </div>
+    <p class="am-msg">She came to the Nile to bathe and saw the basket among the reeds. She opened it, saw the crying child, and had compassion on him: "This is one of the Hebrews' children." She named him Moses — "drawn out" — and raised him in the palace of the king who had commanded his death. A princess's compassion turned a death sentence into a rescue, and Moses grew up with both the palace and the people in him.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Exodus%202:5" target="_blank" rel="noopener">Exodus 2:5–10</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">13</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Rahab</h2>
+    </div>
+    <p class="am-msg">A prostitute in Jericho, in a house built into the city wall. When Joshua sent two spies into the land, she hid them on her roof and told the king's men they had gone. She had heard of Israel's God and believed before she ever met a Hebrew soldier: "The LORD your God, he is God in heaven above and on earth beneath" (Joshua 2:11). She secured a scarlet cord in her window as a sign, and when the walls fell, her household was spared. She was grafted into Israel, became the mother of Boaz, and her name appears in the genealogy of Jesus (Matthew 1:5). Faith found in a house of shame, and honoured forever.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Joshua%202" target="_blank" rel="noopener">Joshua 2</a><span class="chip-note">Also appears in: Women of Exceptional Faith</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">14</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Abigail</h2>
+    </div>
+    <p class="am-msg">Wife of Nabal, a wealthy man described as harsh and badly behaved; Abigail is described as discerning and beautiful. When David — still an outlaw — sent his men to ask Nabal for provisions, Nabal insulted them, and David set out with 400 men to kill every male in the household. Abigail heard, took bread and wine and sheep, and went out to meet David on the road. She spoke with wisdom: "The LORD has restrained you from bloodguilt" (1 Samuel 25:26). David blessed her and turned back. After Nabal died, Abigail became David's wife. One well-timed, truthful word from a woman prevented a massacre.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=1%20Samuel%2025" target="_blank" rel="noopener">1 Samuel 25</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">15</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Wise Woman of Abel</h2>
+    </div>
+    <p class="am-msg">When Joab's army besieged the city of Abel Beth-maacah to capture the rebel Sheba, a wise woman stood on the wall and called out to Joab: "I am one of the peaceable and faithful in Israel." She negotiated with him, told the people what to do, and Sheba's head was thrown over the wall. The city was spared. Her name is not recorded; her wisdom is. Sometimes the one who saves a city is the one who speaks from the wall.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Samuel%2020" target="_blank" rel="noopener">2 Samuel 20</a><span class="chip-note">Also appears in: Women of Courage &amp; Justice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">16</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Jehosheba</h2>
+    </div>
+    <p class="am-msg">A daughter of King Jehoram and sister of Ahaziah. When Athaliah the queen mother began killing the royal offspring to seize the throne, Jehosheba took Joash, Ahaziah's son, stole him from among the king's sons who were about to be killed, and hid him in the temple with his nurse for six years. Her act preserved the line of David, and Joash became king at age seven. A princess's courage in a single afternoon kept the promise of a king alive.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Kings%2011:2" target="_blank" rel="noopener">2 Kings 11:2</a><span class="chip-note">Also appears in: Women of Courage &amp; Justice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">17</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Pilate's wife</h2>
+    </div>
+    <p class="am-msg">She is unnamed in Scripture — early tradition calls her Claudia Procula. While Pilate sat on the judgment seat, she sent him a message: "Have nothing to do with that righteous man, for I have suffered much because of him today in a dream." Pilate did not listen; he washed his hands and handed Jesus to the cross. Her warning stands in the record as a voice of conscience that a governor did not heed. Some women speak truth to power and are heard; some are not. Both are recorded.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2027:19" target="_blank" rel="noopener">Matthew 27:19</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>4. Women of Exceptional Faith</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">18</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Sarah</h2>
+    </div>
+    <p class="am-msg">Wife of Abraham, mother of Isaac. She waited decades for a son, then laughed when she heard the promise announced at ninety years old — laughed at the very idea of it. But God did not withdraw the promise; He kept it, and she bore Isaac. Hebrews 11:11 says she "received power to conceive" because "she considered him faithful who had promised." The New Testament honours her faith, not her laughter. She processed her doubt openly, and God grew her faith through it.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Hebrews%2011:11" target="_blank" rel="noopener">Hebrews 11:11</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">19</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Hannah</h2>
+    </div>
+    <p class="am-msg">Wife of Elkanah, and a woman deeply loved but deeply grieved. She was barren, and her husband's other wife, Peninnah, provoked her year after year. One year at Shiloh, Hannah slipped away from the family feast, wept, and prayed silently with such anguish that the priest Eli thought she was drunk. She poured out her soul before the LORD and vowed: if You give me a son, I will give him back to You. God answered — Samuel was born, and Hannah kept her vow. Her prayer in 1 Samuel 2 — "My heart exults in the LORD" — became a template for Mary's Magnificat centuries later (Luke 1:46–55). Persistent, honest prayer in grief is one of the most powerful things a woman can do.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=1%20Samuel%201" target="_blank" rel="noopener">1 Samuel 1</a><span class="chip-note">Also appears in: Women Who Prayed</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">20</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Ruth</h2>
+    </div>
+    <p class="am-msg">A Moabite widow, daughter-in-law of the Israelite Naomi. When famine and death emptied the family, Naomi urged her two foreign daughters-in-law to return to Moab. Orpah went; Ruth clung to her and spoke the words that have been read at weddings and funerals for three thousand years: "Where you go I will go, and where you lodge I will lodge. Your people shall be my people, and your God my God" (Ruth 1:16). She worked the fields of a man named Boaz, gleaning behind his reapers to feed her mother-in-law. Boaz redeemed her, and she became the great-grandmother of King David — and an ancestor of Jesus (Matthew 1:5). A foreigner bound herself to an old woman and a covenant she had no right to — and God grafted her into the lineage of the Messiah.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Ruth%201:16" target="_blank" rel="noopener">Ruth 1:16</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">21</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Shunammite woman</h2>
+    </div>
+    <p class="am-msg">A wealthy woman of Shunem who recognised that the prophet Elisha was a holy man and urged him to stay for meals. She and her husband built a small room on the roof — a bed, a table, a chair, a lamp — and gave it to him. When Elisha asked what he could do for her, she said she had everything she needed. Then he learned she had no son, and he promised her one. When the boy was grown and died, she rode to the prophet and held his feet and would not let go until he came and raised him (2 Kings 4:27). Hospitality, faith, and holy stubbornness in one woman.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Kings%204:8" target="_blank" rel="noopener">2 Kings 4:8</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">22</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Canaanite woman</h2>
+    </div>
+    <p class="am-msg">A Gentile woman from the region of Tyre and Sidon, whose daughter was severely oppressed by a demon. She cried out to Jesus: "Have mercy on me, O Lord, Son of David." He answered her not a word; then He said He was sent only to the lost sheep of Israel. She came and knelt before Him. He told her it was not right to take the children's bread and throw it to the dogs. She answered: "Yes, Lord, yet even the dogs eat the crumbs that fall from their masters' table." Jesus said to her: "O woman, great is your faith! Be it done for you as you desire." Her daughter was healed. She would not be turned away, and Jesus praised her persistence as faith.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2015:28" target="_blank" rel="noopener">Matthew 15:28</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">23</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The woman with the issue of blood</h2>
+    </div>
+    <p class="am-msg">She had suffered from a discharge of blood for twelve years. She had spent everything she had on physicians, and only grew worse. In a crowd pressing around Jesus on His way to Jairus' house, she came up behind Him and touched the fringe of His garment — because she thought, "If I touch even his garments, I will be made well." Immediately she felt in her body that she was healed. Jesus turned and asked who had touched Him, and she came forward in fear and trembling and told Him the whole truth. He said: "Daughter, your faith has made you well; go in peace" (Mark 5:34). After twelve years of being ceremonially unclean, she was called "Daughter" in front of everyone.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Mark%205:34" target="_blank" rel="noopener">Mark 5:34</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">24</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Mary</h2>
+    </div>
+    <p class="am-msg">A young woman in Nazareth, betrothed to a carpenter named Joseph, visited by an angel who told her she would bear a son by the Holy Spirit. Her response is one of the greatest statements of faith in Scripture: "Behold, I am the servant of the Lord; let it be to me according to your word" (Luke 1:38). She said yes before she understood. She sang a song that has been prayed in the church for two thousand years — "My soul magnifies the Lord" (Luke 1:46–55) — a song about God lifting the humble and bringing down the proud. She stood at the cross (John 19:25) and prayed with the disciples in the upper room (Acts 1:14). Her yes opened the door of the incarnation.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Luke%201:38" target="_blank" rel="noopener">Luke 1:38</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">25</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Lois &amp; Eunice</h2>
+    </div>
+    <p class="am-msg">Timothy's grandmother and mother. Paul writes to Timothy: "I am reminded of your sincere faith, a faith that dwelt first in your grandmother Lois and your mother Eunice and now, I am sure, dwells in you as well." The names are brief but the implication is enormous: Timothy's faith did not come from a seminary; it came from a mother and a grandmother who taught him the Scriptures from childhood (2 Timothy 3:15). Two generations of quiet faithfulness produced a leader of the early church.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Timothy%201:5" target="_blank" rel="noopener">2 Timothy 1:5</a><span class="chip-note">Also appears in: Women Who Taught &amp; Discipled</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>5. Women Who Served &amp; Supported Ministry</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">26</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The women who followed Jesus</h2>
+    </div>
+    <p class="am-msg">Luke names three: Mary called Magdalene, from whom seven demons had gone out; Joanna, the wife of Chuza, Herod's household manager; and Susanna. "And many others," he adds, "who provided for them out of their means." They travelled with Jesus and the Twelve, and they funded the ministry. When the male disciples scattered at the crucifixion, these women stayed — at the cross (Matthew 27:55) and at the tomb (Matthew 28:1). They are the quiet financial engine of the gospel's first years.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Luke%208:1" target="_blank" rel="noopener">Luke 8:1–3</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">27</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Martha &amp; Mary of Bethany</h2>
+    </div>
+    <p class="am-msg">Sisters, with their brother Lazarus, in the village of Bethany. Martha is the one who welcomed Jesus into her home and served — and later, when Lazarus died, it was Martha who went out to meet Jesus and made the great confession: "I believe that you are the Christ, the Son of God" (John 11:27). Mary is the one who sat at Jesus' feet (Luke 10:39), and later anointed them with costly perfume (John 12:3). One served at table, one sat at His feet; both loved the same Lord in the same house. When Jesus said, "Mary has chosen the good portion," He was not scolding Martha for service — He was correcting her anxiety.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2011" target="_blank" rel="noopener">John 11–12</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">28</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Lydia</h2>
+    </div>
+    <p class="am-msg">A businesswoman from Thyatira, a dealer in purple cloth — a trade that made her wealthy and independent. She was in Philippi on business, worshipping with a group of women by the river on the Sabbath, when Paul came and spoke. The Lord opened her heart to pay attention to what was said. She was baptised with her household, and she urged Paul and his companions: "If you have judged me to be faithful to the Lord, come to my house and stay." She opened her home and her purse, and the first church on European soil began in her house (Acts 16:40). The gospel entered Europe through a woman's hospitality.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%2016:15" target="_blank" rel="noopener">Acts 16:15</a><span class="chip-note">Also appears in: Women Who Hosted Churches</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">29</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Phoebe</h2>
+    </div>
+    <p class="am-msg">Paul's first word in Romans 16 is a commendation: "I commend to you our sister Phoebe, a servant of the church at Cenchreae." The Greek word is <em>diakonos</em> — the same word used for the office of deacon. She was likely the woman who carried Paul's letter to the Romans — the most important theological letter in history — from Corinth to Rome. Paul tells the Roman church to "help her in whatever she may need," because she has been a patron of many, including Paul himself. A woman entrusted with the gospel's most weighty letter, and honoured by name.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Romans%2016:1" target="_blank" rel="noopener">Romans 16:1</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">30</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Dorcas (Tabitha)</h2>
+    </div>
+    <p class="am-msg">A disciple in Joppa, "full of good works and acts of charity." She made garments for widows — the poor, the vulnerable, the forgotten. When she became ill and died, the disciples in Joppa sent for Peter. When he arrived, the widows stood around him weeping and showing the tunics and garments Dorcas had made while she was with them. Peter prayed, and she opened her eyes (Acts 9:40). Her story is not remembered for great speeches or visions; it is remembered for clothing she sewed for widows. That is what God raised her for.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%209:36" target="_blank" rel="noopener">Acts 9:36</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">31</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The widow with two mites</h2>
+    </div>
+    <p class="am-msg">Jesus sat opposite the temple treasury and watched people put money into the offering box. Many rich people put in large sums. A poor widow came and put in two small copper coins — worth a fraction of a day's wage. Jesus called His disciples and said: "Truly, I say to you, this poor widow has put in more than all those who are contributing to the offering box. For they all contributed out of their abundance, but she out of her poverty has put in everything she had, all she had to live on." She gave out of her poverty, and Jesus made her the standard of generosity for all time.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Mark%2012:41" target="_blank" rel="noopener">Mark 12:41–44</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>6. Women Who Taught &amp; Discipled</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">32</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Priscilla</h2>
+    </div>
+    <p class="am-msg">Wife of Aquila, a tentmaker like Paul, and Paul's co-worker in the gospel. When they met a gifted preacher named Apollos in Ephesus, and heard him teach accurately but incompletely, "Priscilla and Aquila took him aside and explained to him the way of God more accurately" (Acts 18:26). She is named first in several passages — including in Romans 16:3, where Paul calls her and Aquila "my fellow workers in Christ Jesus." She hosted a church in her house (Romans 16:5). A married woman who taught a preacher, hosted a church, and is honoured by name in Scripture.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%2018:26" target="_blank" rel="noopener">Acts 18:26</a><span class="chip-note">Also appears in: Women Who Served &amp; Supported Ministry · Women Who Hosted Churches</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">33</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Older women</h2>
+    </div>
+    <p class="am-msg">Paul's instruction to Titus is not an afterthought; it is a structural role in the church's discipleship. "Older women likewise are to be reverent in behaviour, not slanderers or slaves to much wine. They are to teach what is good, and so train the young women to love their husbands and children, to be self-controlled, pure, working at home, kind, and submissive to their own husbands, that the word of God may not be reviled." Paul assigns older women a teaching ministry — not to the congregation, but to younger women. It is a real calling, and the health of the church depends on it.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Titus%202:3" target="_blank" rel="noopener">Titus 2:3–5</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">34</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Proverbs 31 woman</h2>
+    </div>
+    <p class="am-msg">A poem — an acrostic in Hebrew, each verse beginning with a successive letter of the alphabet. She is not a single historical woman; she is a portrait of wisdom embodied. She rises before dawn, provides for her household, buys a field, plants a vineyard, trades profitably, cares for the poor, speaks with wisdom, and her children call her blessed. Her husband trusts her and praises her. "Charm is deceitful, and beauty is vain, but a woman who fears the LORD is to be praised" (Proverbs 31:30). The poem is not a checklist for women to fail; it is a portrait of a woman who fears God, and a promise that such a woman will be honoured.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Proverbs%2031:10" target="_blank" rel="noopener">Proverbs 31:10–31</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>7. Women Who Evangelized</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">35</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The Samaritan woman</h2>
+    </div>
+    <p class="am-msg">A Samaritan woman — doubly marginalised, by her ethnicity and by her five failed marriages. Jesus met her at a well at midday, alone. He asked her for water, and then told her about living water, and then told her everything she had ever done. She left her water jar at the well and went into the town and said: "Come, see a man who told me everything I ever did. Can this be the Christ?" Many Samaritans believed because of her testimony (John 4:39). She was the first evangelist in John's Gospel, and the first person in that Gospel to call Jesus the Christ. A woman with a broken past became the conduit for a whole town to meet its Saviour.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%204:29" target="_blank" rel="noopener">John 4:29</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">36</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Mary Magdalene</h2>
+    </div>
+    <p class="am-msg">Mary from the town of Magdala, from whom Jesus had cast out seven demons (Luke 8:2). She followed Him from Galilee, supported His ministry, and stood at the cross when the male disciples had fled (John 19:25). On the first day of the week she came to the tomb while it was still dark, found it empty, and ran to tell Peter and John. When she returned and wept at the tomb, Jesus appeared to her and called her by name (John 20:16). She went to the disciples and announced: "I have seen the Lord" (John 20:18). She is the first witness of the resurrection, and the church has called her "the apostle to the apostles."</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=John%2020:18" target="_blank" rel="noopener">John 20:18</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">37</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The women at the tomb</h2>
+    </div>
+    <p class="am-msg">Mary Magdalene and the other Mary came to see the tomb at dawn on the first day of the week. There was a great earthquake, and an angel descended, rolled back the stone, and sat on it. He told them: "Do not be afraid, for I know that you seek Jesus who was crucified. He is not here, for he has risen, as he said. Come, see the place where he lay. Then go quickly and tell his disciples…" They departed quickly with fear and great joy and ran to tell His disciples. And Jesus met them on the way. They came to anoint a body and left with a commission — the first preachers of the resurrection.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Matthew%2028:1" target="_blank" rel="noopener">Matthew 28:1–10</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>8. Women Who Prayed</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">38</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>The women in the upper room</h2>
+    </div>
+    <p class="am-msg">After the ascension, the disciples returned to Jerusalem and went to the upper room, where they devoted themselves to prayer — "with the women and Mary the mother of Jesus, and his brothers." When the day of Pentecost came, they were all together in one place, and the Spirit fell (Acts 2:1–4). The church was born in a prayer meeting, and women were in it. They did not spectate; they prayed.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Acts%201:14" target="_blank" rel="noopener">Acts 1:14</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">39</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Euodia &amp; Syntyche</h2>
+    </div>
+    <p class="am-msg">Two women in the church at Philippi, named by Paul in a letter read aloud to the whole congregation. They had "laboured side by side with me in the gospel," Paul writes — the same verb he uses for his own apostolic work. But they were in conflict, and Paul urges them to agree in the Lord, and asks a "true companion" to help them. The church's earliest recorded internal dispute was between two women who had laboured in the gospel — and it was serious enough for Paul to address it publicly, and hopeful enough that he did not give up on them.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Philippians%204:2" target="_blank" rel="noopener">Philippians 4:2–3</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>9. Women Who Hosted Churches</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">40</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Nympha</h2>
+    </div>
+    <p class="am-msg">Paul closes his letter to the Colossians with greetings, including: "Give my greetings to the brothers at Laodicea, and to Nympha and the church in her house." A woman whose home was a congregation — the gathering point for believers in Laodicea or nearby. Her name in the letter is the only record we have of her, and it is enough. Some churches are pastored; some are hosted. Nympha's was hosted.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Colossians%204:15" target="_blank" rel="noopener">Colossians 4:15</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">41</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Apphia</h2>
+    </div>
+    <p class="am-msg">Paul addresses his letter to Philemon to "our beloved fellow worker Philemon, and Apphia our sister, and Archippus our fellow soldier, and the church in your house." Apphia is named third, alongside her husband (likely) and a fellow worker. She was probably the hostess of the church that gathered in the house, and the household matriarch whose consent mattered for Paul's appeal to receive Onesimus back as a brother. A woman whose hospitality and authority made the letter possible.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Philemon%202" target="_blank" rel="noopener">Philemon 2</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">✳</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>10. Women of Courage &amp; Justice</h2>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">42</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Vashti</h2>
+    </div>
+    <p class="am-msg">Queen to King Ahasuerus (likely Xerxes I) of Persia. At a great feast, on the seventh day, when the king was drunk, he commanded his eunuchs to bring Queen Vashti before him wearing her royal crown, to display her beauty to the peoples and officials. She refused. The king was furious, and his advisers — worried that other women would hear of it and despise their husbands — advised him to depose her and replace her with a more compliant queen. He did. She lost her crown. She kept her dignity. And the decree that replaced her prepared the way for Esther's "yes." One woman's "no" — even when it cost her everything — prepared the way for another woman's "yes."</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Esther%201:12" target="_blank" rel="noopener">Esther 1:12</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">43</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Rizpah</h2>
+    </div>
+    <p class="am-msg">A concubine of King Saul, mother of two of his sons. When the Gibeonites demanded seven of Saul's sons be handed over for execution to atone for Saul's earlier crimes, David gave them Rizpah's two sons, along with five others. They were executed and their bodies left exposed. Rizpah took sackcloth and spread it on a rock, and from the beginning of harvest until rain fell on the bodies, she did not let the birds of the air rest on them by day or the beasts of the field by night. Months of vigil. When David heard what she had done, he gathered the bones and gave the dead a proper burial (2 Samuel 21:14). A mother's persistent love moved a king.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=2%20Samuel%2021:10" target="_blank" rel="noopener">2 Samuel 21:10</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-block">
+    <div class="am-sec-head">
+      <span class="am-num">44</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M5 9l7-7 7 7"/></svg>
+      <h2>Tamar (Judah's daughter-in-law)</h2>
+    </div>
+    <p class="am-msg">Wife of Er, Judah's firstborn, then of Onan after Er died, then promised to Judah's third son Shelah when he grew up. Judah did not keep his promise, and Tamar was left childless in a culture where that meant destitution. When Judah's wife died, Tamar disguised herself as a prostitute, sat at the entrance to Enaim, and Judah — not knowing who she was — lay with her. She took his signet, cord, and staff as a pledge. When she was found pregnant, Judah ordered her burned. She produced the pledge, and Judah said: "She is more righteous than I, since I did not give her to my son Shelah" (Genesis 38:26). She risked everything for justice and for a place in the family of promise, and her son Perez became an ancestor of King David — and of Jesus (Matthew 1:3). Her story is uncomfortable, and God wrote it into the line of the Messiah.</p>
+    <div class="am-card">
+      <ul class="chips">
+        <li><a href="bible.html?ref=Genesis%2038:26" target="_blank" rel="noopener">Genesis 38:26</a></li>
+      </ul>
+    </div>
+  </section>
+
+
+
+  <div class="am-quote">
+    <p>Read the Bible first. Read this second. Where they differ, the Bible wins.</p>
   </div>
-</div>
 
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Deborah</span><a class="wn-ref" href="bible.html?ref=Judges%204" target="_blank" rel="noopener">Judges 4–5 ↗</a></div>
-  <div class="wn-body">
-    <p>Israel's only female judge, and one of its boldest. She held court under a palm tree between Ramah and Bethel, and the people came to her for judgment. When God commanded Barak to muster an army against Sisera, Barak refused to go without her — so she went, and told him plainly that the honour of the victory would go to a woman instead. She was right: Sisera fell to Jael's tent-peg, and Deborah sang the song of victory that is still in our Bibles (Judges 5). Her leadership was not tolerated; it was sought out. And when the battle was won, she gave the glory to God.</p>
+  <div class="colophon">
+    Pastor John Ndolo<br>
+    Heavenly Wonders Ministry | <a href="https://heavenlywonders.co.ke">heavenlywonders.co.ke</a> | <a href="https://biblestudy.heavenlywonders.co.ke">biblestudy.heavenlywonders.co.ke</a><br>
+    biblestudyprograme@gmail.com · WhatsApp +254112168732
   </div>
-  <div class="wn-also">Also appears in: Leaders &amp; Judges · Women of Courage &amp; Justice</div>
-</div>
 
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Huldah</span><a class="wn-ref" href="bible.html?ref=2%20Kings%2022:14" target="_blank" rel="noopener">2 Kings 22:14 ↗</a></div>
-  <div class="wn-body">
-    <p>When King Josiah's workmen found the lost Book of the Law in the temple, the king tore his clothes and sent his officials to inquire of the LORD. They went to Huldah, a prophetess living in Jerusalem. She spoke the word of the LORD: judgment was coming on the nation, but not in Josiah's day, because his heart was tender. Her words launched one of the greatest reforms in Israel's history (2 Kings 23). A woman's voice from a quiet room steered a kingdom.</p>
-  </div>
-</div>
+  <!-- BSH-RETURN-LIB-START -->
+  <div class="return-lib"><a href="index.html#scripture-library">← Back to Publications Library</a></div>
+  <!-- BSH-RETURN-LIB-END -->
 
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Anna</span><a class="wn-ref" href="bible.html?ref=Luke%202:36" target="_blank" rel="noopener">Luke 2:36 ↗</a></div>
-  <div class="wn-body">
-    <p>A prophetess of the tribe of Asher, widowed after seven years of marriage and now eighty-four. She never left the temple, serving God with fasting and prayer night and day. When Mary and Joseph brought the infant Jesus to be presented, Anna came up at that very hour, gave thanks to God, and spoke of the child to all who were waiting for the redemption of Jerusalem (Luke 2:38). A lifetime of prayer met the Messiah in a single moment — and she spent the rest of it telling people.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women of Exceptional Faith · Women Who Prayed</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Philip's four daughters</span><a class="wn-ref" href="bible.html?ref=Acts%2021:9" target="_blank" rel="noopener">Acts 21:9 ↗</a></div>
-  <div class="wn-body">
-    <p>Unnamed, unmarried, and prophesying. Luke mentions them in a single verse, but they are a quiet sign of Pentecost fulfilled: "your sons and your daughters shall prophesy" (Acts 2:17). Their father was an evangelist; their home, in Caesarea, was the place where Paul stayed on his last journey to Jerusalem. Their gift is recorded without comment, regulation, or apology — the Spirit had been poured out on daughters as well as sons.</p>
-  </div>
-</div>
-
-<h3 class="group-h">2. Leaders &amp; Judges</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Esther</span><a class="wn-ref" href="bible.html?ref=Esther%204:16" target="_blank" rel="noopener">Esther 4:16 ↗</a></div>
-  <div class="wn-body">
-    <p>An orphan raised by her cousin Mordecai, taken into the harem of a Persian king, and made queen of an empire that did not know her God. When Haman's decree threatened to destroy the Jews, Mordecai sent her a message: perhaps you were made queen for such a time as this. She called for a three-day fast, dressed in her royal robes, and walked into the king's inner court — an uninvited woman facing a king with the power to kill her. "If I perish, I perish" (Esther 4:16). She did not perish; the king held out his sceptre, and the plot against her people collapsed. Her story is read at Purim to this day.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women Who Saved Lives · Women of Courage &amp; Justice</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Jael</span><a class="wn-ref" href="bible.html?ref=Judges%204:21" target="_blank" rel="noopener">Judges 4:21 ↗</a></div>
-  <div class="wn-body">
-    <p>When Sisera fled the battlefield on foot, he took refuge in the tent of Heber the Kenite — and Heber's wife Jael met him. She gave him milk, covered him, and waited until he slept. Then she took a tent-peg and a hammer and ended the war with the tools she had in her hand. Deborah's song calls her "most blessed of women" (Judges 5:24). Sometimes courage is not a sword; sometimes it is a tent-peg and a still moment.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women of Courage &amp; Justice</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Zelophehad's daughters</span><a class="wn-ref" href="bible.html?ref=Numbers%2027:1" target="_blank" rel="noopener">Numbers 27:1–11 ↗</a></div>
-  <div class="wn-body">
-    <p>Mahlah, Noah, Hoglah, Milcah and Tirzah — five sisters who came to Moses with a case. Their father had died in the wilderness leaving no sons, and the inheritance law of the day gave nothing to daughters. They stood before Moses, Eleazar the priest, and the whole congregation and asked for a possession among their father's brothers. Moses brought the case to the LORD — and God said: "The daughters of Zelophehad are right." The law was changed, and their inheritance was secured (Numbers 27:7; 36). They were not rebels; they trusted God's justice enough to ask.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women of Courage &amp; Justice</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Daughters of Shallum</span><a class="wn-ref" href="bible.html?ref=Nehemiah%203:12" target="_blank" rel="noopener">Nehemiah 3:12 ↗</a></div>
-  <div class="wn-body">
-    <p>Nehemiah lists the builders of Jerusalem's wall by name — and among them, "Shallum the son of Hallohesh, ruler of half the district of Jerusalem, he and his daughters" (Nehemiah 3:12). They built alongside the men, their names in the record, their work in the stones. When God's city was rebuilt, women were among the builders. It is a small verse that has strengthened generations of women who were told building was not their work.</p>
-  </div>
-</div>
-
-<h3 class="group-h">3. Women Who Saved Lives</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Shiphrah &amp; Puah</span><a class="wn-ref" href="bible.html?ref=Exodus%201:17" target="_blank" rel="noopener">Exodus 1:17 ↗</a></div>
-  <div class="wn-body">
-    <p>Two Hebrew midwives named by Pharaoh himself. He commanded them: when you serve the Hebrew women, kill the boys. But they feared God and did not do as Pharaoh commanded — they let the boys live. When Pharaoh demanded an explanation, they answered that the Hebrew women were vigorous and gave birth before the midwives arrived. God dealt well with them and gave them families (Exodus 1:20–21). Two women with no political power refused an empire's order — and Israel was preserved.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women of Courage &amp; Justice</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Jochebed</span><a class="wn-ref" href="bible.html?ref=Exodus%202:2" target="_blank" rel="noopener">Exodus 2:2 ↗</a></div>
-  <div class="wn-body">
-    <p>A Levite woman who hid her newborn son for three months because he was beautiful — and when she could hide him no longer, she built a basket of bulrushes, sealed it with pitch, and set it in the reeds by the Nile. She did not abandon him; she placed him in God's hands at the water's edge. Pharaoh's daughter found the child, and — by his sister's cleverness — Jochebed was paid to nurse her own son. She raised the deliverer of Israel in the very shadow of Pharaoh's palace.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Pharaoh's daughter</span><a class="wn-ref" href="bible.html?ref=Exodus%202:5" target="_blank" rel="noopener">Exodus 2:5–10 ↗</a></div>
-  <div class="wn-body">
-    <p>She came to the Nile to bathe and saw the basket among the reeds. She opened it, saw the crying child, and had compassion on him: "This is one of the Hebrews' children." She named him Moses — "drawn out" — and raised him in the palace of the king who had commanded his death. A princess's compassion turned a death sentence into a rescue, and Moses grew up with both the palace and the people in him.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Rahab</span><a class="wn-ref" href="bible.html?ref=Joshua%202" target="_blank" rel="noopener">Joshua 2 ↗</a></div>
-  <div class="wn-body">
-    <p>A prostitute in Jericho, in a house built into the city wall. When Joshua sent two spies into the land, she hid them on her roof and told the king's men they had gone. She had heard of Israel's God and believed before she ever met a Hebrew soldier: "The LORD your God, he is God in heaven above and on earth beneath" (Joshua 2:11). She secured a scarlet cord in her window as a sign, and when the walls fell, her household was spared. She was grafted into Israel, became the mother of Boaz, and her name appears in the genealogy of Jesus (Matthew 1:5). Faith found in a house of shame, and honoured forever.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women of Exceptional Faith</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Abigail</span><a class="wn-ref" href="bible.html?ref=1%20Samuel%2025" target="_blank" rel="noopener">1 Samuel 25 ↗</a></div>
-  <div class="wn-body">
-    <p>Wife of Nabal, a wealthy man described as harsh and badly behaved; Abigail is described as discerning and beautiful. When David — still an outlaw — sent his men to ask Nabal for provisions, Nabal insulted them, and David set out with 400 men to kill every male in the household. Abigail heard, took bread and wine and sheep, and went out to meet David on the road. She spoke with wisdom: "The LORD has restrained you from bloodguilt" (1 Samuel 25:26). David blessed her and turned back. After Nabal died, Abigail became David's wife. One well-timed, truthful word from a woman prevented a massacre.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Wise Woman of Abel</span><a class="wn-ref" href="bible.html?ref=2%20Samuel%2020" target="_blank" rel="noopener">2 Samuel 20 ↗</a></div>
-  <div class="wn-body">
-    <p>When Joab's army besieged the city of Abel Beth-maacah to capture the rebel Sheba, a wise woman stood on the wall and called out to Joab: "I am one of the peaceable and faithful in Israel." She negotiated with him, told the people what to do, and Sheba's head was thrown over the wall. The city was spared. Her name is not recorded; her wisdom is. Sometimes the one who saves a city is the one who speaks from the wall.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women of Courage &amp; Justice</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Jehosheba</span><a class="wn-ref" href="bible.html?ref=2%20Kings%2011:2" target="_blank" rel="noopener">2 Kings 11:2 ↗</a></div>
-  <div class="wn-body">
-    <p>A daughter of King Jehoram and sister of Ahaziah. When Athaliah the queen mother began killing the royal offspring to seize the throne, Jehosheba took Joash, Ahaziah's son, stole him from among the king's sons who were about to be killed, and hid him in the temple with his nurse for six years. Her act preserved the line of David, and Joash became king at age seven. A princess's courage in a single afternoon kept the promise of a king alive.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women of Courage &amp; Justice</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Pilate's wife</span><a class="wn-ref" href="bible.html?ref=Matthew%2027:19" target="_blank" rel="noopener">Matthew 27:19 ↗</a></div>
-  <div class="wn-body">
-    <p>She is unnamed in Scripture — early tradition calls her Claudia Procula. While Pilate sat on the judgment seat, she sent him a message: "Have nothing to do with that righteous man, for I have suffered much because of him today in a dream." Pilate did not listen; he washed his hands and handed Jesus to the cross. Her warning stands in the record as a voice of conscience that a governor did not heed. Some women speak truth to power and are heard; some are not. Both are recorded.</p>
-  </div>
-</div>
-
-<h3 class="group-h">4. Women of Exceptional Faith</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Sarah</span><a class="wn-ref" href="bible.html?ref=Hebrews%2011:11" target="_blank" rel="noopener">Hebrews 11:11 ↗</a></div>
-  <div class="wn-body">
-    <p>Wife of Abraham, mother of Isaac. She waited decades for a son, then laughed when she heard the promise announced at ninety years old — laughed at the very idea of it. But God did not withdraw the promise; He kept it, and she bore Isaac. Hebrews 11:11 says she "received power to conceive" because "she considered him faithful who had promised." The New Testament honours her faith, not her laughter. She processed her doubt openly, and God grew her faith through it.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Hannah</span><a class="wn-ref" href="bible.html?ref=1%20Samuel%201" target="_blank" rel="noopener">1 Samuel 1 ↗</a></div>
-  <div class="wn-body">
-    <p>Wife of Elkanah, and a woman deeply loved but deeply grieved. She was barren, and her husband's other wife, Peninnah, provoked her year after year. One year at Shiloh, Hannah slipped away from the family feast, wept, and prayed silently with such anguish that the priest Eli thought she was drunk. She poured out her soul before the LORD and vowed: if You give me a son, I will give him back to You. God answered — Samuel was born, and Hannah kept her vow. Her prayer in 1 Samuel 2 — "My heart exults in the LORD" — became a template for Mary's Magnificat centuries later (Luke 1:46–55). Persistent, honest prayer in grief is one of the most powerful things a woman can do.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women Who Prayed</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Ruth</span><a class="wn-ref" href="bible.html?ref=Ruth%201:16" target="_blank" rel="noopener">Ruth 1:16 ↗</a></div>
-  <div class="wn-body">
-    <p>A Moabite widow, daughter-in-law of the Israelite Naomi. When famine and death emptied the family, Naomi urged her two foreign daughters-in-law to return to Moab. Orpah went; Ruth clung to her and spoke the words that have been read at weddings and funerals for three thousand years: "Where you go I will go, and where you lodge I will lodge. Your people shall be my people, and your God my God" (Ruth 1:16). She worked the fields of a man named Boaz, gleaning behind his reapers to feed her mother-in-law. Boaz redeemed her, and she became the great-grandmother of King David — and an ancestor of Jesus (Matthew 1:5). A foreigner bound herself to an old woman and a covenant she had no right to — and God grafted her into the lineage of the Messiah.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The Shunammite woman</span><a class="wn-ref" href="bible.html?ref=2%20Kings%204:8" target="_blank" rel="noopener">2 Kings 4:8 ↗</a></div>
-  <div class="wn-body">
-    <p>A wealthy woman of Shunem who recognised that the prophet Elisha was a holy man and urged him to stay for meals. She and her husband built a small room on the roof — a bed, a table, a chair, a lamp — and gave it to him. When Elisha asked what he could do for her, she said she had everything she needed. Then he learned she had no son, and he promised her one. When the boy was grown and died, she rode to the prophet and held his feet and would not let go until he came and raised him (2 Kings 4:27). Hospitality, faith, and holy stubbornness in one woman.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The Canaanite woman</span><a class="wn-ref" href="bible.html?ref=Matthew%2015:28" target="_blank" rel="noopener">Matthew 15:28 ↗</a></div>
-  <div class="wn-body">
-    <p>A Gentile woman from the region of Tyre and Sidon, whose daughter was severely oppressed by a demon. She cried out to Jesus: "Have mercy on me, O Lord, Son of David." He answered her not a word; then He said He was sent only to the lost sheep of Israel. She came and knelt before Him. He told her it was not right to take the children's bread and throw it to the dogs. She answered: "Yes, Lord, yet even the dogs eat the crumbs that fall from their masters' table." Jesus said to her: "O woman, great is your faith! Be it done for you as you desire." Her daughter was healed. She would not be turned away, and Jesus praised her persistence as faith.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The woman with the issue of blood</span><a class="wn-ref" href="bible.html?ref=Mark%205:34" target="_blank" rel="noopener">Mark 5:34 ↗</a></div>
-  <div class="wn-body">
-    <p>She had suffered from a discharge of blood for twelve years. She had spent everything she had on physicians, and only grew worse. In a crowd pressing around Jesus on His way to Jairus' house, she came up behind Him and touched the fringe of His garment — because she thought, "If I touch even his garments, I will be made well." Immediately she felt in her body that she was healed. Jesus turned and asked who had touched Him, and she came forward in fear and trembling and told Him the whole truth. He said: "Daughter, your faith has made you well; go in peace" (Mark 5:34). After twelve years of being ceremonially unclean, she was called "Daughter" in front of everyone.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Mary</span><a class="wn-ref" href="bible.html?ref=Luke%201:38" target="_blank" rel="noopener">Luke 1:38 ↗</a></div>
-  <div class="wn-body">
-    <p>A young woman in Nazareth, betrothed to a carpenter named Joseph, visited by an angel who told her she would bear a son by the Holy Spirit. Her response is one of the greatest statements of faith in Scripture: "Behold, I am the servant of the Lord; let it be to me according to your word" (Luke 1:38). She said yes before she understood. She sang a song that has been prayed in the church for two thousand years — "My soul magnifies the Lord" (Luke 1:46–55) — a song about God lifting the humble and bringing down the proud. She stood at the cross (John 19:25) and prayed with the disciples in the upper room (Acts 1:14). Her yes opened the door of the incarnation.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Lois &amp; Eunice</span><a class="wn-ref" href="bible.html?ref=2%20Timothy%201:5" target="_blank" rel="noopener">2 Timothy 1:5 ↗</a></div>
-  <div class="wn-body">
-    <p>Timothy's grandmother and mother. Paul writes to Timothy: "I am reminded of your sincere faith, a faith that dwelt first in your grandmother Lois and your mother Eunice and now, I am sure, dwells in you as well." The names are brief but the implication is enormous: Timothy's faith did not come from a seminary; it came from a mother and a grandmother who taught him the Scriptures from childhood (2 Timothy 3:15). Two generations of quiet faithfulness produced a leader of the early church.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women Who Taught &amp; Discipled</div>
-</div>
-
-<h3 class="group-h">5. Women Who Served &amp; Supported Ministry</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The women who followed Jesus</span><a class="wn-ref" href="bible.html?ref=Luke%208:1" target="_blank" rel="noopener">Luke 8:1–3 ↗</a></div>
-  <div class="wn-body">
-    <p>Luke names three: Mary called Magdalene, from whom seven demons had gone out; Joanna, the wife of Chuza, Herod's household manager; and Susanna. "And many others," he adds, "who provided for them out of their means." They travelled with Jesus and the Twelve, and they funded the ministry. When the male disciples scattered at the crucifixion, these women stayed — at the cross (Matthew 27:55) and at the tomb (Matthew 28:1). They are the quiet financial engine of the gospel's first years.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Martha &amp; Mary of Bethany</span><a class="wn-ref" href="bible.html?ref=John%2011" target="_blank" rel="noopener">John 11–12 ↗</a></div>
-  <div class="wn-body">
-    <p>Sisters, with their brother Lazarus, in the village of Bethany. Martha is the one who welcomed Jesus into her home and served — and later, when Lazarus died, it was Martha who went out to meet Jesus and made the great confession: "I believe that you are the Christ, the Son of God" (John 11:27). Mary is the one who sat at Jesus' feet (Luke 10:39), and later anointed them with costly perfume (John 12:3). One served at table, one sat at His feet; both loved the same Lord in the same house. When Jesus said, "Mary has chosen the good portion," He was not scolding Martha for service — He was correcting her anxiety.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Lydia</span><a class="wn-ref" href="bible.html?ref=Acts%2016:15" target="_blank" rel="noopener">Acts 16:15 ↗</a></div>
-  <div class="wn-body">
-    <p>A businesswoman from Thyatira, a dealer in purple cloth — a trade that made her wealthy and independent. She was in Philippi on business, worshipping with a group of women by the river on the Sabbath, when Paul came and spoke. The Lord opened her heart to pay attention to what was said. She was baptised with her household, and she urged Paul and his companions: "If you have judged me to be faithful to the Lord, come to my house and stay." She opened her home and her purse, and the first church on European soil began in her house (Acts 16:40). The gospel entered Europe through a woman's hospitality.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women Who Hosted Churches</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Phoebe</span><a class="wn-ref" href="bible.html?ref=Romans%2016:1" target="_blank" rel="noopener">Romans 16:1 ↗</a></div>
-  <div class="wn-body">
-    <p>Paul's first word in Romans 16 is a commendation: "I commend to you our sister Phoebe, a servant of the church at Cenchreae." The Greek word is <em>diakonos</em> — the same word used for the office of deacon. She was likely the woman who carried Paul's letter to the Romans — the most important theological letter in history — from Corinth to Rome. Paul tells the Roman church to "help her in whatever she may need," because she has been a patron of many, including Paul himself. A woman entrusted with the gospel's most weighty letter, and honoured by name.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Dorcas (Tabitha)</span><a class="wn-ref" href="bible.html?ref=Acts%209:36" target="_blank" rel="noopener">Acts 9:36 ↗</a></div>
-  <div class="wn-body">
-    <p>A disciple in Joppa, "full of good works and acts of charity." She made garments for widows — the poor, the vulnerable, the forgotten. When she became ill and died, the disciples in Joppa sent for Peter. When he arrived, the widows stood around him weeping and showing the tunics and garments Dorcas had made while she was with them. Peter prayed, and she opened her eyes (Acts 9:40). Her story is not remembered for great speeches or visions; it is remembered for clothing she sewed for widows. That is what God raised her for.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The widow with two mites</span><a class="wn-ref" href="bible.html?ref=Mark%2012:41" target="_blank" rel="noopener">Mark 12:41–44 ↗</a></div>
-  <div class="wn-body">
-    <p>Jesus sat opposite the temple treasury and watched people put money into the offering box. Many rich people put in large sums. A poor widow came and put in two small copper coins — worth a fraction of a day's wage. Jesus called His disciples and said: "Truly, I say to you, this poor widow has put in more than all those who are contributing to the offering box. For they all contributed out of their abundance, but she out of her poverty has put in everything she had, all she had to live on." She gave out of her poverty, and Jesus made her the standard of generosity for all time.</p>
-  </div>
-</div>
-
-<h3 class="group-h">6. Women Who Taught &amp; Discipled</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Priscilla</span><a class="wn-ref" href="bible.html?ref=Acts%2018:26" target="_blank" rel="noopener">Acts 18:26 ↗</a></div>
-  <div class="wn-body">
-    <p>Wife of Aquila, a tentmaker like Paul, and Paul's co-worker in the gospel. When they met a gifted preacher named Apollos in Ephesus, and heard him teach accurately but incompletely, "Priscilla and Aquila took him aside and explained to him the way of God more accurately" (Acts 18:26). She is named first in several passages — including in Romans 16:3, where Paul calls her and Aquila "my fellow workers in Christ Jesus." She hosted a church in her house (Romans 16:5). A married woman who taught a preacher, hosted a church, and is honoured by name in Scripture.</p>
-  </div>
-  <div class="wn-also">Also appears in: Women Who Served &amp; Supported Ministry · Women Who Hosted Churches</div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Older women</span><a class="wn-ref" href="bible.html?ref=Titus%202:3" target="_blank" rel="noopener">Titus 2:3–5 ↗</a></div>
-  <div class="wn-body">
-    <p>Paul's instruction to Titus is not an afterthought; it is a structural role in the church's discipleship. "Older women likewise are to be reverent in behaviour, not slanderers or slaves to much wine. They are to teach what is good, and so train the young women to love their husbands and children, to be self-controlled, pure, working at home, kind, and submissive to their own husbands, that the word of God may not be reviled." Paul assigns older women a teaching ministry — not to the congregation, but to younger women. It is a real calling, and the health of the church depends on it.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The Proverbs 31 woman</span><a class="wn-ref" href="bible.html?ref=Proverbs%2031:10" target="_blank" rel="noopener">Proverbs 31:10–31 ↗</a></div>
-  <div class="wn-body">
-    <p>A poem — an acrostic in Hebrew, each verse beginning with a successive letter of the alphabet. She is not a single historical woman; she is a portrait of wisdom embodied. She rises before dawn, provides for her household, buys a field, plants a vineyard, trades profitably, cares for the poor, speaks with wisdom, and her children call her blessed. Her husband trusts her and praises her. "Charm is deceitful, and beauty is vain, but a woman who fears the LORD is to be praised" (Proverbs 31:30). The poem is not a checklist for women to fail; it is a portrait of a woman who fears God, and a promise that such a woman will be honoured.</p>
-  </div>
-</div>
-
-<h3 class="group-h">7. Women Who Evangelized</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The Samaritan woman</span><a class="wn-ref" href="bible.html?ref=John%204:29" target="_blank" rel="noopener">John 4:29 ↗</a></div>
-  <div class="wn-body">
-    <p>A Samaritan woman — doubly marginalised, by her ethnicity and by her five failed marriages. Jesus met her at a well at midday, alone. He asked her for water, and then told her about living water, and then told her everything she had ever done. She left her water jar at the well and went into the town and said: "Come, see a man who told me everything I ever did. Can this be the Christ?" Many Samaritans believed because of her testimony (John 4:39). She was the first evangelist in John's Gospel, and the first person in that Gospel to call Jesus the Christ. A woman with a broken past became the conduit for a whole town to meet its Saviour.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Mary Magdalene</span><a class="wn-ref" href="bible.html?ref=John%2020:18" target="_blank" rel="noopener">John 20:18 ↗</a></div>
-  <div class="wn-body">
-    <p>Mary from the town of Magdala, from whom Jesus had cast out seven demons (Luke 8:2). She followed Him from Galilee, supported His ministry, and stood at the cross when the male disciples had fled (John 19:25). On the first day of the week she came to the tomb while it was still dark, found it empty, and ran to tell Peter and John. When she returned and wept at the tomb, Jesus appeared to her and called her by name (John 20:16). She went to the disciples and announced: "I have seen the Lord" (John 20:18). She is the first witness of the resurrection, and the church has called her "the apostle to the apostles."</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The women at the tomb</span><a class="wn-ref" href="bible.html?ref=Matthew%2028:1" target="_blank" rel="noopener">Matthew 28:1–10 ↗</a></div>
-  <div class="wn-body">
-    <p>Mary Magdalene and the other Mary came to see the tomb at dawn on the first day of the week. There was a great earthquake, and an angel descended, rolled back the stone, and sat on it. He told them: "Do not be afraid, for I know that you seek Jesus who was crucified. He is not here, for he has risen, as he said. Come, see the place where he lay. Then go quickly and tell his disciples…" They departed quickly with fear and great joy and ran to tell His disciples. And Jesus met them on the way. They came to anoint a body and left with a commission — the first preachers of the resurrection.</p>
-  </div>
-</div>
-
-<h3 class="group-h">8. Women Who Prayed</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">The women in the upper room</span><a class="wn-ref" href="bible.html?ref=Acts%201:14" target="_blank" rel="noopener">Acts 1:14 ↗</a></div>
-  <div class="wn-body">
-    <p>After the ascension, the disciples returned to Jerusalem and went to the upper room, where they devoted themselves to prayer — "with the women and Mary the mother of Jesus, and his brothers." When the day of Pentecost came, they were all together in one place, and the Spirit fell (Acts 2:1–4). The church was born in a prayer meeting, and women were in it. They did not spectate; they prayed.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Euodia &amp; Syntyche</span><a class="wn-ref" href="bible.html?ref=Philippians%204:2" target="_blank" rel="noopener">Philippians 4:2–3 ↗</a></div>
-  <div class="wn-body">
-    <p>Two women in the church at Philippi, named by Paul in a letter read aloud to the whole congregation. They had "laboured side by side with me in the gospel," Paul writes — the same verb he uses for his own apostolic work. But they were in conflict, and Paul urges them to agree in the Lord, and asks a "true companion" to help them. The church's earliest recorded internal dispute was between two women who had laboured in the gospel — and it was serious enough for Paul to address it publicly, and hopeful enough that he did not give up on them.</p>
-  </div>
-</div>
-
-<h3 class="group-h">9. Women Who Hosted Churches</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Nympha</span><a class="wn-ref" href="bible.html?ref=Colossians%204:15" target="_blank" rel="noopener">Colossians 4:15 ↗</a></div>
-  <div class="wn-body">
-    <p>Paul closes his letter to the Colossians with greetings, including: "Give my greetings to the brothers at Laodicea, and to Nympha and the church in her house." A woman whose home was a congregation — the gathering point for believers in Laodicea or nearby. Her name in the letter is the only record we have of her, and it is enough. Some churches are pastored; some are hosted. Nympha's was hosted.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Apphia</span><a class="wn-ref" href="bible.html?ref=Philemon%202" target="_blank" rel="noopener">Philemon 2 ↗</a></div>
-  <div class="wn-body">
-    <p>Paul addresses his letter to Philemon to "our beloved fellow worker Philemon, and Apphia our sister, and Archippus our fellow soldier, and the church in your house." Apphia is named third, alongside her husband (likely) and a fellow worker. She was probably the hostess of the church that gathered in the house, and the household matriarch whose consent mattered for Paul's appeal to receive Onesimus back as a brother. A woman whose hospitality and authority made the letter possible.</p>
-  </div>
-</div>
-
-<h3 class="group-h">10. Women of Courage &amp; Justice</h3>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Vashti</span><a class="wn-ref" href="bible.html?ref=Esther%201:12" target="_blank" rel="noopener">Esther 1:12 ↗</a></div>
-  <div class="wn-body">
-    <p>Queen to King Ahasuerus (likely Xerxes I) of Persia. At a great feast, on the seventh day, when the king was drunk, he commanded his eunuchs to bring Queen Vashti before him wearing her royal crown, to display her beauty to the peoples and officials. She refused. The king was furious, and his advisers — worried that other women would hear of it and despise their husbands — advised him to depose her and replace her with a more compliant queen. He did. She lost her crown. She kept her dignity. And the decree that replaced her prepared the way for Esther's "yes." One woman's "no" — even when it cost her everything — prepared the way for another woman's "yes."</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Rizpah</span><a class="wn-ref" href="bible.html?ref=2%20Samuel%2021:10" target="_blank" rel="noopener">2 Samuel 21:10 ↗</a></div>
-  <div class="wn-body">
-    <p>A concubine of King Saul, mother of two of his sons. When the Gibeonites demanded seven of Saul's sons be handed over for execution to atone for Saul's earlier crimes, David gave them Rizpah's two sons, along with five others. They were executed and their bodies left exposed. Rizpah took sackcloth and spread it on a rock, and from the beginning of harvest until rain fell on the bodies, she did not let the birds of the air rest on them by day or the beasts of the field by night. Months of vigil. When David heard what she had done, he gathered the bones and gave the dead a proper burial (2 Samuel 21:14). A mother's persistent love moved a king.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Tamar (Judah's daughter-in-law)</span><a class="wn-ref" href="bible.html?ref=Genesis%2038:26" target="_blank" rel="noopener">Genesis 38:26 ↗</a></div>
-  <div class="wn-body">
-    <p>Wife of Er, Judah's firstborn, then of Onan after Er died, then promised to Judah's third son Shelah when he grew up. Judah did not keep his promise, and Tamar was left childless in a culture where that meant destitution. When Judah's wife died, Tamar disguised herself as a prostitute, sat at the entrance to Enaim, and Judah — not knowing who she was — lay with her. She took his signet, cord, and staff as a pledge. When she was found pregnant, Judah ordered her burned. She produced the pledge, and Judah said: "She is more righteous than I, since I did not give her to my son Shelah" (Genesis 38:26). She risked everything for justice and for a place in the family of promise, and her son Perez became an ancestor of King David — and of Jesus (Matthew 1:3). Her story is uncomfortable, and God wrote it into the line of the Messiah.</p>
-  </div>
-</div>
-
-<div class="wn-woman">
-  <div class="wn-head"><span class="wn-name">Wise Woman of Tekoa</span><a class="wn-ref" href="bible.html?ref=2%20Samuel%2014" target="_blank" rel="noopener">2 Samuel 14 ↗</a></div>
-  <div class="wn-body">
-    <p>When Absalom fled after killing his brother Amnon, David mourned for him but would not bring him home. Joab, David's general, sent a wise woman from Tekoa to David with a story — a fictional account of her own "loss," designed to draw David out. She came in disguise, told her tale, drew David into a pronouncement, and then revealed the truth: David had just decreed his own situation. David saw through the story and asked if Joab was behind it. She answered honestly. David brought Absalom home. A woman's story and a woman's wisdom turned a king's heart and reversed a broken family situation.</p>
-  </div>
-</div>
-
-<!-- BSH-RETURN-LIB-START -->
-<div style="text-align:center;margin:32px 0 8px;">
-  <a href="index.html#scripture-library" class="bsh-return-library">📚 Return to Publications Library</a>
-</div>
-<style>.bsh-return-library{display:inline-block;padding:10px 22px;background:var(--highlight,#2c6e49);color:#fff;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;}.bsh-return-library:hover{opacity:.88;}</style>
-<!-- BSH-RETURN-LIB-END -->
-
-<footer>
-  © 2026 Safari Softwares — Bible Study Helper — Women in the Bible<br>
-  This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
-</footer>
+  <footer>
+    © 2026 Safari Softwares — Bible Study Helper — Women in the Bible<br>
+    This is a study aid, not the Bible. <a href="bible.html">Open the Bible →</a>
+  </footer>
 
 </div>
 <script>
@@ -541,15 +846,106 @@
     localStorage.setItem('bsh_theme', root.classList.contains('dark-mode') ? 'dark' : 'light');
   });
   var size = parseInt(localStorage.getItem('bsh_fontsize') || '100', 10);
-  function applySize() {
-    root.style.fontSize = size + '%';
-    localStorage.setItem('bsh_fontsize', String(size));
-  }
+  function applySize() { root.style.fontSize = size + '%'; localStorage.setItem('bsh_fontsize', String(size)); }
   applySize();
-  var inc = document.getElementById('fontInc');
-  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc'), dec = document.getElementById('fontDec');
   if (inc) inc.addEventListener('click', function () { size = Math.min(140, size + 10); applySize(); });
   if (dec) dec.addEventListener('click', function () { size = Math.max(70, size - 10); applySize(); });
+  var amSearchInput = document.getElementById('amSearch');
+  var amSearchCount = document.getElementById('amSearchCount');
+  if (amSearchInput) {
+    var amSections = Array.prototype.slice.call(document.querySelectorAll('section.am-block'));
+    function clearMarks(r){r.querySelectorAll('mark.am-hit').forEach(function(m){var t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m);});r.normalize();}
+    function markMatches(r,q){if(!q)return;var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null);var n,nodes=[];while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.trim()&&re.test(n.nodeValue))nodes.push(n);}nodes.forEach(function(node){var frag=document.createDocumentFragment();var text=node.nodeValue;var last=0,m;re.lastIndex=0;while((m=re.exec(text))!==null){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));var mark=document.createElement('mark');mark.className='am-hit';mark.textContent=m[0];frag.appendChild(mark);last=m.index+m[0].length;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node);});}
+    amSearchInput.addEventListener('input', function () {
+      var q = amSearchInput.value.trim(); var ql = q.toLowerCase();
+      clearMarks(document.body);
+      var vis = 0;
+      amSections.forEach(function (sec) {
+        if (!ql) { sec.style.display = ''; vis++; return; }
+        var hit = sec.textContent.toLowerCase().indexOf(ql) !== -1;
+        sec.style.display = hit ? '' : 'none';
+        if (hit) vis++;
+      });
+      if (ql) markMatches(document.body, q);
+      amSearchCount.textContent = ql ? (vis + ' match' + (vis === 1 ? '' : 'es')) : '';
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  if (!window.speechSynthesis) return;
+  var readBtn=document.getElementById('jcRead'), pauseBtn=document.getElementById('jcPause'), stopBtn=document.getElementById('jcStop'), vsel=document.getElementById('jcVoice');
+  var isPaused=false, lastText='', voiceList=[], queue=[], qi=0, speakToken=0;
+  function setReading(on){ readBtn.style.display=on?'none':''; stopBtn.style.display=on?'':'none'; pauseBtn.style.display=on?'':'none'; }
+  function resetPause(){ isPaused=false; pauseBtn.textContent='⏸ Pause'; }
+  function stopReading(){ try{ window.speechSynthesis.cancel(); }catch(e){} queue=[]; qi=0; setReading(false); resetPause(); }
+  function bodyText(){
+    var c=document.body.cloneNode(true);
+    c.querySelectorAll('header,footer,.header-btns,.jc-tts,.am-search-wrap,.jc-chip,.chips,.jc-footnote,.jc-colophon,svg,img,script,style,nav,.bsh-library-section').forEach(function(el){ el.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function makeUtter(chunk){ var u=new SpeechSynthesisUtterance(chunk); u.volume=1; if (!voiceList.length) voiceList=window.speechSynthesis.getVoices()||[]; if (vsel && vsel.selectedIndex>=0 && voiceList[vsel.value]) u.voice=voiceList[vsel.value]; u.rate=1; u.pitch=1; return u; }
+  function highlightAndScroll(chunkText){
+    try{
+      document.querySelectorAll('mark.jc-read').forEach(function(mk){
+        var parent = mk.parentNode;
+        parent.replaceChild(document.createTextNode(mk.textContent), mk);
+        parent.normalize();
+      });
+      if (!chunkText) return;
+      var frag = chunkText.trim().slice(0, 30);
+      if (frag.length < 8) return;
+      var containers = document.querySelectorAll('section.am-block, .am-msg, .am-card, p');
+      var target = null;
+      for (var i = 0; i < containers.length; i++) {
+        if (containers[i].textContent.indexOf(frag) !== -1) { target = containers[i]; break; }
+      }
+      if (!target) return;
+      var chunkLen = chunkText.length;
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      var fullText = target.textContent;
+      var start = fullText.indexOf(chunkText.trim().slice(0, 40));
+      if (start < 0) start = fullText.indexOf(frag);
+      if (start < 0) return;
+      var end = start + chunkLen;
+      var pos = 0, firstMark = null;
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        var nodeStart = pos, nodeEnd = pos + node.nodeValue.length;
+        pos = nodeEnd;
+        if (nodeEnd <= start) continue;
+        if (nodeStart >= end) break;
+        var localStart = Math.max(0, start - nodeStart);
+        var localEnd = Math.min(node.nodeValue.length, end - nodeStart);
+        if (localEnd <= localStart) continue;
+        var before = node.nodeValue.slice(0, localStart);
+        var mid = node.nodeValue.slice(localStart, localEnd);
+        var after = node.nodeValue.slice(localEnd);
+        var frag2 = document.createDocumentFragment();
+        if (before) frag2.appendChild(document.createTextNode(before));
+        var mk = document.createElement('mark');
+        mk.className = 'jc-read';
+        mk.textContent = mid;
+        frag2.appendChild(mk);
+        if (!firstMark) firstMark = mk;
+        if (after) frag2.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag2, node);
+      }
+      if (firstMark) firstMark.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(e){}
+  }
+  function nextChunk(token){ if (token !== speakToken) return; if (qi >= queue.length) { setReading(false); resetPause(); return; } highlightAndScroll(queue[qi]); var u = makeUtter(queue[qi]); u.onend = function(){ qi++; nextChunk(token); }; u.onerror = function(){ qi++; nextChunk(token); }; window.speechSynthesis.speak(u); }
+  function speak(text){ if(!text) return; lastText=text; resetPause(); speakToken++; var token = speakToken; try { window.speechSynthesis.cancel(); } catch(e){} queue = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text]; var chunks=[], cur=''; queue.forEach(function(s){ if ((cur+s).length > 220) { if(cur) chunks.push(cur); cur=s; } else cur+=s; }); if (cur) chunks.push(cur); queue = chunks; qi = 0; setReading(true); nextChunk(token); }
+  readBtn.addEventListener('click', function(){ var t=bodyText(); if(!t) return; stopReading(); speak(t); });
+  stopBtn.addEventListener('click', function(){ stopReading(); document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); });
+  pauseBtn.addEventListener('click', function(){ if(!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return; if(isPaused){ window.speechSynthesis.resume(); isPaused=false; pauseBtn.textContent='⏸ Pause'; } else { window.speechSynthesis.pause(); isPaused=true; pauseBtn.textContent='▶ Resume'; } });
+  function loadVoices(){ voiceList=window.speechSynthesis.getVoices()||[]; if(!vsel) return; vsel.innerHTML=''; voiceList.forEach(function(v,i){ var o=document.createElement('option'); o.value=i; o.textContent=v.name+' ('+v.lang+')'; vsel.appendChild(o); }); var saved=localStorage.getItem('bsh_voice'); if(saved && voiceList[saved]) vsel.value=saved; }
+  loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500);
+  if(vsel) vsel.addEventListener('change', function(){ try{ localStorage.setItem('bsh_voice', vsel.value); }catch(e){} });
 })();
 </script>
 <script src="music.js" defer></script>
