@@ -412,6 +412,11 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
   function stopReading(){ try { window.speechSynthesis.cancel(); } catch (e) {} queue = []; qi = 0; setReading(false); resetPause(); }
   function makeUtter(chunk){
   chunk = chunk
+    .replace(/\((\s*[123]?\s*[A-Z][A-Za-z]*(?:\s+[A-Z][a-z]+)*\.?\s+\d+:\d+(?:–\d+)?\s*)\)/g, function(m,r){var p=[' as in ',' as written in ',' as given in '];var i;do{i=Math.floor(Math.random()*3);}while(window.__lastRefPhrase===i);window.__lastRefPhrase=i;return p[i]+r;})
+    .replace(/\b1 (?=[A-Z])/g, 'First ')
+    .replace(/\b2 (?=[A-Z])/g, 'Second ')
+    .replace(/\b3 (?=[A-Z])/g, 'Third ')
+    .replace(/\bJesus['"’]/g, 'Jesus')
     .replace(/(\d):(\d+)–(\d+)/g, '$1 verse $2 to $3')
     .replace(/(\d):(\d+)/g, '$1 verse $2');
     var u = new SpeechSynthesisUtterance(chunk); u.volume = 1;
@@ -479,6 +484,7 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
       var nx = Array.prototype.slice.call(document.querySelectorAll('.pg-next')).filter(function(b){ return b.offsetParent !== null && !b.disabled; })[0];
       try{localStorage.removeItem('bsh_tts_pos_'+location.pathname);}catch(e){}
       if (nx) { nx.click(); setTimeout(function(){ var t = pageText(); if (t) { try { window.speechSynthesis.cancel(); } catch (e) {} speak(t); } }, 500); return; }
+      var curPage = document.querySelector('.pg.on'); var sjLoop = curPage && curPage.querySelector('.pg-jump'); if (sjLoop && parseInt(sjLoop.value,10) !== 1) { sjLoop.value = '1'; sjLoop.dispatchEvent(new Event('change')); setTimeout(function(){ var tL = pageText(); if (tL) { try { window.speechSynthesis.cancel(); } catch (e) {} speak(tL); } }, 500); return; }
       setReading(false); resetPause(); return;
     }
     highlightAndScroll(queue[qi]);
