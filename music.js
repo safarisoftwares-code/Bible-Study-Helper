@@ -1,6 +1,8 @@
 (function(){
   if(window.__bshMusic) return; window.__bshMusic = true;
-  var state={cur:'',vol:40,auto:false,audio:null,playing:false,duck:false,ui:null,slider:null};
+  var state={cur:'',vol:40,auto:false,audio:null,playing:false,duck:false,ui:null,slider:null,gain:null,ctx:null};
+  function ensureGain(){ if(state.gain) return state.gain; try{ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; if(!state.ctx) state.ctx=new AC(); var src=state.ctx.createMediaElementSource(state.audio); var g=state.ctx.createGain(); g.gain.value=0.4; src.connect(g); g.connect(state.ctx.destination); state.gain=g; return g; }catch(e){ return null; } }
+  function applyVol(){ var v=(state.duck? state.vol*0.3 : state.vol)/100; var g=ensureGain(); if(g){ g.gain.value=v; } else if(state.audio){ state.audio.volume=Math.min(1,v); } }
   function css(){
     var st=document.createElement('style');
     st.textContent='.bsh-music{display:inline-flex;flex-direction:row;align-items:center;gap:4px;flex-wrap:nowrap;font-family:system-ui,sans-serif;}'+
@@ -17,7 +19,7 @@
     var wrap=document.createElement('div'); wrap.className='bsh-music';
     var btn=document.createElement('button'); btn.className='bsh-music-btn'; btn.type='button'; btn.title='Background music'; btn.textContent='🎵';
     var vol=document.createElement('div'); vol.className='bsh-music-vol';
-    var rng=document.createElement('input'); rng.type='range'; rng.min='0'; rng.max='100'; rng.value=state.vol;
+    var rng=document.createElement('input'); rng.type='range'; rng.min='0'; rng.max='200'; rng.value=state.vol;
     var lab=document.createElement('span'); lab.textContent=state.vol+'%';
     vol.appendChild(rng); vol.appendChild(lab);
     wrap.appendChild(btn); wrap.appendChild(vol);
@@ -28,7 +30,7 @@
     btn.addEventListener('click', function(){ toggle(); });
     rng.addEventListener('input', function(){
       state.vol=parseInt(rng.value,10)||0; lab.textContent=state.vol+'%';
-      if(state.audio) state.audio.volume = (state.duck? state.vol*0.3 : state.vol)/100;
+      applyVol();
     });
     // long-press / double-tap toggles volume box
     btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
@@ -37,7 +39,7 @@
     if(!state.audio){ state.audio=new Audio(); state.audio.loop=true; state.audio.preload='none'; document.body.appendChild(state.audio); }
     if(name){ state.audio.src='audio/'+encodeURIComponent(name); }
   }
-  function play(){ if(!state.cur) return; setAudioSrc(state.cur); state.audio.volume=(state.duck? state.vol*0.3 : state.vol)/100; state.audio.play().then(function(){state.playing=true;updateBtn();}).catch(function(){}); }
+  function play(){ if(!state.cur) return; setAudioSrc(state.cur); applyVol(); state.audio.play().then(function(){state.playing=true;updateBtn();}).catch(function(){}); }
   function pause(){ if(state.audio){ state.audio.pause(); } state.playing=false; updateBtn(); }
   function toggle(){ if(state.playing){ pause(); } else { play(); } }
   function updateBtn(){ if(state.ui) state.ui.textContent = state.playing ? '⏸' : '🎵'; }
@@ -45,7 +47,7 @@
     var speaking = (window.speechSynthesis && window.speechSynthesis.speaking) ? true : false;
     if(speaking!==state.duck){
       state.duck=speaking;
-      if(state.audio){ state.audio.volume=(state.duck? state.vol*0.3 : state.vol)/100; }
+      if(state.audio){ applyVol(); }
     }
     setTimeout(pollDuck, 400);
   }
@@ -55,7 +57,7 @@
       state.cur=j.current||''; state.vol=(j.volume===undefined?40:j.volume); state.auto=!!j.autoplay;
       if(state.slider){ state.slider.value=state.vol; state.volLab.textContent=state.vol+'%'; }
       if(state.cur){ try{ if(window.caches){ caches.open('bsh-audio').then(function(c){ c.add('audio/'+encodeURIComponent(state.cur)).catch(function(){}); }); } }catch(e){} }
-      if(state.cur && state.auto){ setAudioSrc(state.cur); state.audio.volume=state.vol/100; state.audio.play().then(function(){state.playing=true;updateBtn();}).catch(function(){}); }
+      if(state.cur && state.auto){ setAudioSrc(state.cur); applyVol(); state.audio.play().then(function(){state.playing=true;updateBtn();}).catch(function(){}); }
       else if(state.cur){ setAudioSrc(state.cur); }
     }).catch(function(){});
     pollDuck();
