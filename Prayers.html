@@ -71,6 +71,7 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
 </style>
 </head>
 <body>
+<audio id="jcBgAudio" src="audio/prayers-all.mp3" preload="metadata" playsinline></audio>
 <div class="wrap">
   <header class="am-head">
     <img src="img/helper.png" alt="Heavenly Wonders Ministry" class="am-header-img">
@@ -93,8 +94,6 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
     <button id="jcBg" title="Play MP3 in background (keeps playing when you switch tabs/apps)">🎧 Background</button>
       <select id="jcVoice" title="Choose voice"></select>
       <button id="jcPause" style="display:none" title="Pause / Resume">⏸ Pause</button>
-      <button id="jcStop" style="display:none" title="Stop reading">■ Stop</button>
-      <button id="jcResume" style="display:none;" title="Resume reading from last position">▶ Resume reading</button>
       <button id="jcRepeat" title="Repeat this page">↻ Repeat: off</button>
     </div>
     <div class="jc-tts-nav">
@@ -460,11 +459,11 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
 <script>
 (function(){
   if (!window.speechSynthesis) return;
-  var readBtn = document.getElementById('jcRead'), pauseBtn = document.getElementById('jcPause'), stopBtn = document.getElementById('jcStop'), vsel = document.getElementById('jcVoice');
+  var readBtn = document.getElementById('jcRead'), pauseBtn = document.getElementById('jcPause'), vsel = document.getElementById('jcVoice');
   var isPaused = false, voiceList = [], queue = [], qi = 0, repeatOn = false;
   function currentPage(){ var p = document.querySelector('.pg.on'); if (!p) p = document.querySelector('.pg'); return p; }
   function pageText(){ var p = currentPage(); if (!p) return ''; var h2 = p.querySelector('h2'); var title = h2 ? h2.textContent.trim().replace(/^[0-9]+[\s.\-:]+/, '') : ''; var c = p.cloneNode(true); c.querySelectorAll('.pg-nav,.jc-colophon,.jc-footer,.jc-footnote,h2').forEach(function(el){ el.remove(); }); var body = c.textContent.replace(/\s+/g, ' ').trim(); if (title && title !== 'What the Bible Says About Prayer') { return 'Prayer on. ' + title + '. ' + body; } return body; }
-  function setReading(on){ readBtn.style.display = on ? 'none' : ''; stopBtn.style.display = on ? '' : 'none'; pauseBtn.style.display = on ? '' : 'none'; }
+  function setReading(on){ readBtn.style.display = on ? 'none' : ''; bgBtn.style.display = on ? 'none' : ''; pauseBtn.style.display = on ? '' : 'none'; }
   function resetPause(){ isPaused = false; pauseBtn.textContent = '⏸ Pause'; }
   function stopReading(){ try { window.speechSynthesis.cancel(); } catch (e) {} queue = []; qi = 0; setReading(false); resetPause(); }
   function makeUtter(chunk){
@@ -534,14 +533,16 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
       if (firstMark) firstMark.scrollIntoView({behavior:'smooth', block:'center'});
     }catch(e){}
   }
+  window.__stopToken = (window.__stopToken||0);
   function nextChunk(){
+    if (window.__stopped) return;
     try{if(typeof pageText==='function'){var curPg=0;var sj=document.querySelector('.pg-jump');if(sj)curPg=parseInt(sj.value,10)||1;localStorage.setItem('bsh_tts_pos_'+location.pathname, JSON.stringify({page:curPg, qi:qi})); if (typeof showResumeBtn === 'function') showResumeBtn();}}catch(e){}
     if (qi >= queue.length) {
       if (repeatOn) { qi = 0; nextChunk(); return; }
       var nx = Array.prototype.slice.call(document.querySelectorAll('.pg-next')).filter(function(b){ return b.offsetParent !== null && !b.disabled; })[0];
       try{localStorage.removeItem('bsh_tts_pos_'+location.pathname);}catch(e){}
-      if (nx) { nx.click(); setTimeout(function(){ var t = pageText(); if (t) { try { window.speechSynthesis.cancel(); } catch (e) {} speak(t); } }, 500); return; }
-      var curPage = document.querySelector('.pg.on'); var sjLoop = curPage && curPage.querySelector('.pg-jump'); if (sjLoop && parseInt(sjLoop.value,10) !== 1) { sjLoop.value = '1'; sjLoop.dispatchEvent(new Event('change')); setTimeout(function(){ var tL = pageText(); if (tL) { try { window.speechSynthesis.cancel(); } catch (e) {} speak(tL); } }, 500); return; }
+      if (nx) { nx.click(); setTimeout(function(){ if (window.__stopped) return; var t = pageText(); if (t) { try { window.speechSynthesis.cancel(); } catch (e) {} speak(t); } }, 500); return; }
+      var curPage = document.querySelector('.pg.on'); var sjLoop = curPage && curPage.querySelector('.pg-jump'); if (sjLoop && parseInt(sjLoop.value,10) !== 1) { sjLoop.value = '1'; sjLoop.dispatchEvent(new Event('change')); setTimeout(function(){ if (window.__stopped) return; var tL = pageText(); if (tL) { try { window.speechSynthesis.cancel(); } catch (e) {} speak(tL); } }, 500); return; }
       setReading(false); resetPause(); return;
     }
     highlightAndScroll(queue[qi]);
@@ -552,6 +553,7 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
   }
   function speak(text, startAt){
     if (!text) return;
+    if (window.__stopped) return;
     resetPause();
     try { window.speechSynthesis.cancel(); } catch (e) {}
     if (text.indexOf('Prayer on. ') === 0) {
@@ -562,12 +564,8 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
         var body = after.slice(dot + 2).trim();
         setReading(true);
         var u1 = makeUtter('Prayer on.');
-        u1.onend = function(){
-          setTimeout(function(){
-            var u2 = makeUtter(ttl);
-            u2.onend = function(){
-              setTimeout(function(){
-                speak(body, 0);
+        u1.onend = function(){ setTimeout(function(){ if (window.__stopped) return; var u2 = makeUtter(ttl);
+            u2.onend = function(){ setTimeout(function(){ if (window.__stopped) return; speak(body, 0);
               }, 3500);
             };
             u2.onerror = u2.onend;
@@ -585,13 +583,70 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
     if (cur) chunks.push(cur);
     queue = chunks; qi = (startAt||0); if (qi >= queue.length) qi = 0; setReading(true); nextChunk();
   }
-  readBtn.addEventListener('click', function(){ var t = pageText(); if (!t) return; stopReading(); var saved=0; try{var raw=localStorage.getItem('bsh_tts_pos_'+location.pathname); var o=raw?JSON.parse(raw):null; if(o){var sj=document.querySelector('.pg-jump'); var curPg=sj?parseInt(sj.value,10)||1:1; if(o.page && o.page !== curPg && sj){sj.value=String(o.page); sj.dispatchEvent(new Event('change')); setTimeout(function(){ var t2=pageText(); if(t2) speak(t2, o.qi||0); }, 300); return;} saved=o.qi||0;}}catch(e){} speak(t, saved); });
-  stopBtn.addEventListener('click', function(){ try{localStorage.removeItem('bsh_tts_pos_'+location.pathname);}catch(e){} stopReading(); document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); if (typeof showResumeBtn === 'function') showResumeBtn(); });
-  pauseBtn.addEventListener('click', function(){
-    if (!window.speechSynthesis.speaking && !window.speechSynthesis.paused) return;
-    if (isPaused) { window.speechSynthesis.resume(); isPaused = false; pauseBtn.textContent = '⏸ Pause'; }
-    else { window.speechSynthesis.pause(); isPaused = true; pauseBtn.textContent = '▶ Resume'; }
+  var bgAudio = document.getElementById('jcBgAudio');
+  var bgBtn = document.getElementById('jcBg');
+
+  function killTTS() {
+    window.__stopped = true; window.__stopToken = (window.__stopToken||0) + 1;
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    queue = []; qi = 0; resetPause();
+    document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p=mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); });
+  }
+
+  function killMP3() {
+    if (bgAudio) { try { bgAudio.pause(); bgAudio.currentTime = 1.5; } catch(e){} }
+  }
+
+  var bgBtn = document.getElementById('jcBg'); var bgAudio = document.getElementById('jcBgAudio'); if (bgBtn && bgAudio) {
+    bgBtn.addEventListener('click', function(){
+      if (bgAudio.paused) {
+        killTTS();
+        window.__stopped = true;
+        setReading(false);
+        try { bgAudio.currentTime = 1.5; } catch(e){}
+        bgAudio.play();
+        bgBtn.textContent = '⏸ Stop background';
+      } else {
+        killMP3();
+        bgBtn.textContent = '🎧 Background';
+      }
+    });
+    bgAudio.addEventListener('ended', function(){ bgBtn.textContent = '🎧 Background'; });
+  }
+
+  var _origReadClick = function(){
+    killMP3();
+    if (bgBtn) bgBtn.textContent = '🎧 Background';
+    window.__stopped = false;
+  };
+
+  pauseBtn.addEventListener('click', function(){ if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.paused)) { try { window.speechSynthesis.cancel(); } catch(e){} queue = []; qi = 0; resetPause(); window.__stopped = true; setReading(false); try { localStorage.removeItem('bsh_tts_pos_'+location.pathname); } catch(e){} document.querySelectorAll('mark.jc-read').forEach(function(mk){ var p = mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); } else if (bgAudio) { if (bgAudio.paused) { bgAudio.play(); } else { bgAudio.pause(); } } });
+  readBtn.addEventListener('click', function(){
+    var t = pageText(); if (!t) return;
+    if (bgAudio) { try { bgAudio.pause(); bgAudio.currentTime = 1.5; } catch(e){} }
+    if (bgBtn) bgBtn.textContent = '🎧 Background';
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    queue = []; qi = 0; resetPause();
+    window.__stopped = false;
+    var saved = 0;
+    try { var raw = localStorage.getItem('bsh_tts_pos_'+location.pathname); var o = raw ? JSON.parse(raw) : null;
+      if (o) { saved = o.qi || 0;
+        var sj = document.querySelector('.pg-jump'); var curPg = sj ? parseInt(sj.value,10)||1 : 1;
+        if (o.page && o.page !== curPg && sj) { sj.value = String(o.page); sj.dispatchEvent(new Event('change'));
+          setTimeout(function(){ var t2 = pageText(); if (t2) speak(t2, saved); }, 300);
+          return;
+        }
+      }
+    } catch(e){}
+    speak(t, saved);
   });
+
+  updateButtons = function(){
+    var on = !!(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.paused));
+    readBtn.style.display = on ? 'none' : '';
+    pauseBtn.style.display = on ? '' : 'none';
+  };
+  updateButtons();
   function loadVoices(){
     voiceList = window.speechSynthesis.getVoices() || [];
     if (!vsel) return;
@@ -603,12 +658,7 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
   var repBtn = document.getElementById('jcRepeat');
   if (repBtn) repBtn.addEventListener('click', function(){ repeatOn = !repeatOn; repBtn.textContent = '↻ Repeat: ' + (repeatOn ? 'on' : 'off'); }); var jcPrevBtn=document.getElementById('jcPrev'), jcNextBtn=document.getElementById('jcNext'); function refreshJcNav(){ var cur=document.querySelector('.pg.on'); if(!cur) return; var p=cur.querySelector('.pg-prev'), n=cur.querySelector('.pg-next'); if(jcPrevBtn){ jcPrevBtn.disabled = !p || p.disabled; } if(jcNextBtn){ jcNextBtn.disabled = !n || n.disabled; } var rd=document.getElementById('jcRead'); if(rd){ var r=rd.getBoundingClientRect(); if(r.width>0 && r.height>0){ if(jcPrevBtn){ jcPrevBtn.style.width=r.width+'px'; jcPrevBtn.style.height=r.height+'px'; } if(jcNextBtn){ jcNextBtn.style.width=r.width+'px'; jcNextBtn.style.height=r.height+'px'; } } } } if(jcPrevBtn) jcPrevBtn.addEventListener('click', function(){ var b=document.querySelector('.pg.on .pg-prev'); if(b && !b.disabled) b.click(); }); if(jcNextBtn) jcNextBtn.addEventListener('click', function(){ var b=document.querySelector('.pg.on .pg-next'); if(b && !b.disabled) b.click(); }); document.addEventListener('click', function(e){ if(e.target.classList.contains('pg-prev') || e.target.classList.contains('pg-next')) setTimeout(refreshJcNav, 50); }); setTimeout(refreshJcNav, 100); setInterval(refreshJcNav, 500);
   var resumeBtn = document.getElementById('jcResume');
-  function showResumeBtn(){
-    if (!resumeBtn) return;
-    var hasPos = false;
-    try{ hasPos = localStorage.getItem('bsh_tts_pos_'+location.pathname) !== null; }catch(e){}
-    resumeBtn.style.display = hasPos ? '' : 'none';
-  }
+  function showResumeBtn(){ if (resumeBtn) resumeBtn.style.display = "none"; }
   showResumeBtn();
   setInterval(showResumeBtn, 1000);
   if (resumeBtn) resumeBtn.addEventListener('click', function(){
@@ -631,51 +681,11 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
 })();
 </script>
 <script src="music.js" defer></script>
-<script>(function(){var pgs=document.querySelectorAll('.pg');var tot=pgs.length;document.querySelectorAll('.pg-num').forEach(function(el,i){el.textContent='Page '+(i+1)+' of '+tot;});document.querySelectorAll('.pg-jump').forEach(function(sj){sj.innerHTML='';for(var z=1;z<=tot;z++){var o=document.createElement('option');o.value=z;o.textContent='Page '+z;sj.appendChild(o);}sj.value=String(Array.prototype.indexOf.call(pgs,sj.closest('.pg'))+1);});})();</script><audio id="jcBgAudio" src="audio/prayers-all.mp3" preload="metadata" playsinline></audio>
+<script>(function(){var pgs=document.querySelectorAll('.pg');var tot=pgs.length;document.querySelectorAll('.pg-num').forEach(function(el,i){el.textContent='Page '+(i+1)+' of '+tot;});document.querySelectorAll('.pg-jump').forEach(function(sj){sj.innerHTML='';for(var z=1;z<=tot;z++){var o=document.createElement('option');o.value=z;o.textContent='Page '+z;sj.appendChild(o);}sj.value=String(Array.prototype.indexOf.call(pgs,sj.closest('.pg'))+1);});})();</script>
 
 
 
-<script>
-(function(){
-  var a = document.getElementById('jcBgAudio');
-  var btn = document.getElementById('jcBg');
-  var rd = document.getElementById('jcRead');
-  if (!a || !btn) return;
 
-  var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
-  window.speechSynthesis.speak = function(u){
-    try { a.pause(); } catch(e){}
-    btn.textContent = '🎧 Background';
-    return origSpeak(u);
-  };
-
-  var origPlay = a.play.bind(a);
-  a.play = function(){
-    try { window.speechSynthesis.cancel(); } catch(e){}
-    return origPlay();
-  };
-
-  btn.addEventListener('click', function(){
-    if (a.error || !a.src){ if (rd) rd.click(); return; }
-    if (!a.paused){ try { a.pause(); } catch(e){} btn.textContent = '🎧 Background'; return; }
-    try { if (a.currentTime < 1) a.currentTime = 1; } catch(e){}
-    a.play();
-    btn.textContent = '⏸ Pause background';
-  });
-
-  a.addEventListener('ended', function(){ btn.textContent = '🎧 Background'; });
-  a.addEventListener('pause', function(){ if (!a.ended) btn.textContent = '🎧 Background'; });
-
-  document.addEventListener('visibilitychange', function(){
-    if (document.hidden){
-      var speaking = false;
-      try { speaking = window.speechSynthesis.speaking; } catch(e){}
-      if (speaking){ try { window.speechSynthesis.cancel(); } catch(e){} 
-        try { if (a.currentTime < 1) a.currentTime = 1; } catch(e){}
-        a.play(); btn.textContent = '⏸ Pause background'; }
-    }
-  });
-})();
-</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){})}</script>
 </body>
 </html>
