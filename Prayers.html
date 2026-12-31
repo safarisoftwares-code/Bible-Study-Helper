@@ -589,13 +589,34 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
   function fmtTime(s){ if(!isFinite(s)) return '0:00'; var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
   function updateSeek(){
     if (!jcSeek) return;
-    if (!bgAudio.duration || !isFinite(bgAudio.duration)) { jcSeek.disabled = true; return; }
-    jcSeek.disabled = false;
-    jcSeek.max = Math.floor(bgAudio.duration);
-    if (!jcSeek.matches(':active')) jcSeek.value = bgAudio.currentTime;
+    var ttsOn = window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.paused);
+    if (ttsOn && queue.length) {
+      jcSeek.disabled = false;
+      jcSeek.max = queue.length;
+      if (!window.__isDraggingSeek) jcSeek.value = qi;
+    } else if (bgAudio && bgAudio.duration && isFinite(bgAudio.duration)) {
+      jcSeek.disabled = false;
+      jcSeek.max = Math.floor(bgAudio.duration);
+      if (!window.__isDraggingSeek) jcSeek.value = bgAudio.currentTime;
+    } else {
+      jcSeek.disabled = true;
+    }
   }
   if (jcSeek) {
-    jcSeek.addEventListener('input', function(){ if (bgAudio.duration) bgAudio.currentTime = parseFloat(jcSeek.value); });
+    jcSeek.addEventListener('pointerdown', function(){ window.__isDraggingSeek = true; });
+    jcSeek.addEventListener('pointerup', function(){ window.__isDraggingSeek = false; });
+    jcSeek.addEventListener('pointercancel', function(){ window.__isDraggingSeek = false; });
+    jcSeek.addEventListener('change', function(){
+      var pct = parseFloat(jcSeek.value) / parseFloat(jcSeek.max || 100);
+      var ttsOn = window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.paused);
+      if (ttsOn && queue.length) {
+        var target = Math.max(0, Math.min(queue.length - 1, Math.floor(pct * queue.length)));
+        try { window.speechSynthesis.cancel(); } catch(e){}
+        setTimeout(function(){ qi = target; window.__stopped = false; nextChunk(); }, 60);
+      } else if (bgAudio && bgAudio.duration) {
+        bgAudio.currentTime = pct * bgAudio.duration;
+      }
+    });
     bgAudio.addEventListener('timeupdate', updateSeek);
     bgAudio.addEventListener('loadedmetadata', function(){ jcSeek.max = Math.floor(bgAudio.duration) || 100; });
     setInterval(updateSeek, 500);
@@ -618,13 +639,34 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
   function fmtTime(s){ if(!isFinite(s)) return '0:00'; var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
   function updateSeek(){
     if (!jcSeek) return;
-    if (!bgAudio.duration || !isFinite(bgAudio.duration)) { jcSeek.disabled = true; return; }
-    jcSeek.disabled = false;
-    jcSeek.max = Math.floor(bgAudio.duration);
-    if (!jcSeek.matches(':active')) jcSeek.value = bgAudio.currentTime;
+    var ttsOn = window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.paused);
+    if (ttsOn && queue.length) {
+      jcSeek.disabled = false;
+      jcSeek.max = queue.length;
+      if (!window.__isDraggingSeek) jcSeek.value = qi;
+    } else if (bgAudio && bgAudio.duration && isFinite(bgAudio.duration)) {
+      jcSeek.disabled = false;
+      jcSeek.max = Math.floor(bgAudio.duration);
+      if (!window.__isDraggingSeek) jcSeek.value = bgAudio.currentTime;
+    } else {
+      jcSeek.disabled = true;
+    }
   }
   if (jcSeek) {
-    jcSeek.addEventListener('input', function(){ if (bgAudio.duration) bgAudio.currentTime = parseFloat(jcSeek.value); });
+    jcSeek.addEventListener('pointerdown', function(){ window.__isDraggingSeek = true; });
+    jcSeek.addEventListener('pointerup', function(){ window.__isDraggingSeek = false; });
+    jcSeek.addEventListener('pointercancel', function(){ window.__isDraggingSeek = false; });
+    jcSeek.addEventListener('change', function(){
+      var pct = parseFloat(jcSeek.value) / parseFloat(jcSeek.max || 100);
+      var ttsOn = window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.paused);
+      if (ttsOn && queue.length) {
+        var target = Math.max(0, Math.min(queue.length - 1, Math.floor(pct * queue.length)));
+        try { window.speechSynthesis.cancel(); } catch(e){}
+        setTimeout(function(){ qi = target; window.__stopped = false; nextChunk(); }, 60);
+      } else if (bgAudio && bgAudio.duration) {
+        bgAudio.currentTime = pct * bgAudio.duration;
+      }
+    });
     bgAudio.addEventListener('timeupdate', updateSeek);
     bgAudio.addEventListener('loadedmetadata', function(){ jcSeek.max = Math.floor(bgAudio.duration) || 100; });
     setInterval(updateSeek, 500);
@@ -718,5 +760,6 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
 
 
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){})}</script>
+<script>if ('caches' in window) { caches.open('bsh-audio').then(function(c){ c.match('audio/prayers-all.mp3').then(function(hit){ if (!hit) fetch('audio/prayers-all.mp3').then(function(r){ if (r.ok) c.put('audio/prayers-all.mp3', r); }).catch(function(){}); }); }); }</script>
 </body>
 </html>
