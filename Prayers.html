@@ -32,7 +32,7 @@ header.am-head .am-header-img{display:block;width:140px;height:140px;margin:0 au
 .am-byline span{font-size:.82rem;color:var(--muted)}
 .jc-tts{display:flex;flex-direction:column;gap:8px;margin:14px 0 6px;max-width:100%;box-sizing:border-box;padding:0 24px 8px;}
 .jc-tts-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--highlight) transparent;}
-.jc-tts-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.jc-tts-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;}
 .jc-tts-nav button{width:66px;height:29px;padding:0;font-size:.82rem;line-height:1;font-weight:700;display:inline-flex;align-items:center;justify-content:center;}
 .jc-tts button,.jc-tts select{flex:0 1 auto;max-width:40%;min-width:0;width:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--surface);color:var(--highlight);border:1px solid var(--highlight);border-radius:10px;padding:5px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;}
 .jc-tts button:hover,.jc-tts select:hover{border-color:var(--gold)}
@@ -98,9 +98,10 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
     </div>
     <div class="jc-tts-nav">
       <button id="jcPrev" title="Previous prayer" aria-label="Previous prayer">‹</button>
+      <input type="range" id="jcSeek" min="0" max="100" value="0" step="0.1" title="Seek audio" style="flex:1 1 auto;min-width:40px;max-width:100%;accent-color:var(--highlight);cursor:pointer;margin:0 6px;">
       <button id="jcNext" title="Next prayer" aria-label="Next prayer">›</button>
     </div>
-  </div>
+    </div>
   <main id="jcMain">
     <section class="pg on" data-page="1">
       <div class="jc-intro">
@@ -584,6 +585,21 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
     queue = chunks; qi = (startAt||0); if (qi >= queue.length) qi = 0; setReading(true); nextChunk();
   }
   var bgAudio = document.getElementById('jcBgAudio');
+  var jcSeek = document.getElementById('jcSeek');
+  function fmtTime(s){ if(!isFinite(s)) return '0:00'; var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
+  function updateSeek(){
+    if (!jcSeek) return;
+    if (!bgAudio.duration || !isFinite(bgAudio.duration)) { jcSeek.disabled = true; return; }
+    jcSeek.disabled = false;
+    jcSeek.max = Math.floor(bgAudio.duration);
+    if (!jcSeek.matches(':active')) jcSeek.value = bgAudio.currentTime;
+  }
+  if (jcSeek) {
+    jcSeek.addEventListener('input', function(){ if (bgAudio.duration) bgAudio.currentTime = parseFloat(jcSeek.value); });
+    bgAudio.addEventListener('timeupdate', updateSeek);
+    bgAudio.addEventListener('loadedmetadata', function(){ jcSeek.max = Math.floor(bgAudio.duration) || 100; });
+    setInterval(updateSeek, 500);
+  }
   var bgBtn = document.getElementById('jcBg');
 
   function killTTS() {
@@ -597,7 +613,22 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
     if (bgAudio) { try { bgAudio.pause(); bgAudio.currentTime = 1.5; } catch(e){} }
   }
 
-  var bgBtn = document.getElementById('jcBg'); var bgAudio = document.getElementById('jcBgAudio'); if (bgBtn && bgAudio) {
+  var bgBtn = document.getElementById('jcBg'); var bgAudio = document.getElementById('jcBgAudio');
+  var jcSeek = document.getElementById('jcSeek');
+  function fmtTime(s){ if(!isFinite(s)) return '0:00'; var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
+  function updateSeek(){
+    if (!jcSeek) return;
+    if (!bgAudio.duration || !isFinite(bgAudio.duration)) { jcSeek.disabled = true; return; }
+    jcSeek.disabled = false;
+    jcSeek.max = Math.floor(bgAudio.duration);
+    if (!jcSeek.matches(':active')) jcSeek.value = bgAudio.currentTime;
+  }
+  if (jcSeek) {
+    jcSeek.addEventListener('input', function(){ if (bgAudio.duration) bgAudio.currentTime = parseFloat(jcSeek.value); });
+    bgAudio.addEventListener('timeupdate', updateSeek);
+    bgAudio.addEventListener('loadedmetadata', function(){ jcSeek.max = Math.floor(bgAudio.duration) || 100; });
+    setInterval(updateSeek, 500);
+  } if (bgBtn && bgAudio) {
     bgBtn.addEventListener('click', function(){
       if (bgAudio.paused) {
         killTTS();
