@@ -684,7 +684,7 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
         bgBtn.textContent = '🎧 Background';
       }
     });
-    bgAudio.addEventListener('ended', function(){ bgBtn.textContent = '🎧 Background'; });
+    bgAudio.addEventListener('ended', function(){ try { bgAudio.currentTime = 1.5; bgAudio.play(); } catch(e){ bgBtn.textContent = '🎧 Background'; } });
   }
 
   var _origReadClick = function(){
