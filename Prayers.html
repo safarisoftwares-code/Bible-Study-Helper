@@ -680,7 +680,7 @@ try { fetch('audio/prayers.json').then(function(r){ return r.json(); }).then(fun
   bgBtn.addEventListener('click', function(){
       if (bgAudio.paused) {
         var idx = __curPageIdx();
-        if (!window.__pageFiles[idx]) { bgBtn.textContent = '🎧 No audio on this page'; setTimeout(function(){ bgBtn.textContent = '🎧 Background'; }, 1500); return; }
+        if (!window.__pageFiles[idx]) { idx = __nextBgIndex(idx); window.__pageFiles[idx] && (function(){ var all=document.querySelectorAll('.pg'); if (all[idx-1] && typeof show==='function') show(idx); })(); }
         killTTS();
         window.__stopped = true;
         setReading(false);
