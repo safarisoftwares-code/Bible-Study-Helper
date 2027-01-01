@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bsh-v71';
+const CACHE_NAME = 'bsh-v72';
 const PRECACHE = [
   './index.html',
   './bible.html',
@@ -113,7 +113,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const isAudio = url.pathname.endsWith('prayers-all.mp3');
+  const isAudio = url.pathname.endsWith('.mp3') && url.pathname.indexOf('/audio/') !== -1;
   if (isAudio) {
     event.respondWith(
       caches.open('bsh-audio').then(ac => ac.match(event.request)).then(cached => {

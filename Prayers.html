@@ -71,7 +71,7 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
 </style>
 </head>
 <body>
-<audio id="jcBgAudio" src="audio/prayers-all.mp3" preload="metadata" playsinline></audio>
+<audio id="jcBgAudio" preload="metadata" playsinline></audio>
 <div class="wrap">
   <header class="am-head">
     <img src="img/helper.png" alt="Heavenly Wonders Ministry" class="am-header-img">
@@ -671,12 +671,20 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
     bgAudio.addEventListener('loadedmetadata', function(){ jcSeek.max = Math.floor(bgAudio.duration) || 100; });
     setInterval(updateSeek, 500);
   } if (bgBtn && bgAudio) {
-    bgBtn.addEventListener('click', function(){
+    window.__pageFiles = {};
+window.__bgOrder = [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23];
+try { fetch('audio/prayers.json').then(function(r){ return r.json(); }).then(function(list){ list.forEach(function(item){ window.__pageFiles[item.page] = item.file; }); }).catch(function(){}); } catch(e){}
+  function __curPageIdx(){ var all=document.querySelectorAll('.pg'); for (var i=0;i<all.length;i++) if (all[i].classList.contains('on')) return i+1; return 1; }
+  function __playPage(idx){ var file = window.__pageFiles[idx]; if (!file) { return false; } bgAudio.src = 'audio/' + file; bgAudio.play(); return true; }
+  function __nextBgIndex(cur){ var o = window.__bgOrder; var pos = o.indexOf(cur); if (pos < 0) return o[0]; return o[(pos + 1) % o.length]; }
+  bgBtn.addEventListener('click', function(){
       if (bgAudio.paused) {
+        var idx = __curPageIdx();
+        if (!window.__pageFiles[idx]) { bgBtn.textContent = '🎧 No audio on this page'; setTimeout(function(){ bgBtn.textContent = '🎧 Background'; }, 1500); return; }
         killTTS();
         window.__stopped = true;
         setReading(false);
-        try { bgAudio.currentTime = 1.5; } catch(e){}
+        bgAudio.src = 'audio/' + window.__pageFiles[idx];
         bgAudio.play();
         bgBtn.textContent = '⏸ Stop background';
       } else {
@@ -684,7 +692,8 @@ mark.jc-read{background:var(--mark);color:inherit;padding:0 2px;border-radius:3p
         bgBtn.textContent = '🎧 Background';
       }
     });
-    bgAudio.addEventListener('ended', function(){ try { bgAudio.currentTime = 1.5; bgAudio.play(); } catch(e){ bgBtn.textContent = '🎧 Background'; } });
+  bgAudio.addEventListener('ended', function(){ var cur = __curPageIdx(); var nx = __nextBgIndex(cur); if (__playPage(nx)) { bgBtn.textContent = '⏸ Stop background'; } });
+    
   }
 
   var _origReadClick = function(){
