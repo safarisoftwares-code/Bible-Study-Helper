@@ -769,7 +769,6 @@ try { fetch('audio/prayers.json').then(function(r){ return r.json(); }).then(fun
 
 
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){})}</script>
-<script>if ('caches' in window) { caches.open('bsh-audio').then(function(c){ c.match('audio/prayers-all.mp3').then(function(hit){ if (!hit) fetch('audio/prayers-all.mp3').then(function(r){ if (r.ok) c.put('audio/prayers-all.mp3', r); }).catch(function(){}); }); }); }</script>
 <script>window.__bgInterrupted = false; try { var _bga = document.getElementById("jcBgAudio"); if (_bga) { _bga.addEventListener("pause", function(){ if (!_bga.ended && _bga.currentTime > 0 && !window.__bgUserPaused) { window.__bgInterrupted = true; } }); _bga.addEventListener("play", function(){ window.__bgInterrupted = false; window.__bgUserPaused = false; }); } } catch(e){}</script>
 <script>try{var _rga=document.getElementById("jcBgAudio");if(_rga){document.addEventListener("visibilitychange",function(){if(!document.hidden&&window.__bgInterrupted&&!window.__bgUserPaused){try{_rga.play();}catch(e){}}});window.addEventListener("focus",function(){if(window.__bgInterrupted&&!window.__bgUserPaused){try{_rga.play();}catch(e){}}});}}catch(e){}</script>
 </body>

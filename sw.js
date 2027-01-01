@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bsh-v72';
+const CACHE_NAME = 'bsh-v74';
 const PRECACHE = [
   './index.html',
   './bible.html',
@@ -50,7 +50,6 @@ const PRECACHE = [
   './img/hannah-prays.jpg',
   './img/header.png',
   './img/hem.jpg',
-  './img/hwm-transparent.png',
   './img/gbg.png',
   './img/hs01.jpg',
   './img/hs02.jpg',
@@ -70,7 +69,6 @@ const PRECACHE = [
   './img/hs16.jpg',
   './img/hs17.jpg',
   './img/hs18.jpg',
-  './img/Ministry_Logo.jpeg',
   './img/jacob-wrestles.jpg',
   './img/jairus.jpg',
   './img/jericho.jpg',
@@ -85,7 +83,29 @@ const PRECACHE = [
   './img/red-sea.jpg',
   './img/rise-walk.jpg',
   './img/ten-lepers.jpg',
-  './img/thief-cross.jpg'
+  './img/thief-cross.jpg',
+  './audio/prayers.json',
+  './audio/prayer-01.mp3',
+  './audio/prayer-02.mp3',
+  './audio/prayer-03.mp3',
+  './audio/prayer-04.mp3',
+  './audio/prayer-05.mp3',
+  './audio/prayer-06.mp3',
+  './audio/prayer-07.mp3',
+  './audio/prayer-08.mp3',
+  './audio/prayer-09.mp3',
+  './audio/prayer-10.mp3',
+  './audio/prayer-11.mp3',
+  './audio/prayer-12.mp3',
+  './audio/prayer-13.mp3',
+  './audio/prayer-14.mp3',
+  './audio/prayer-15.mp3',
+  './audio/prayer-16.mp3',
+  './audio/prayer-17.mp3',
+  './audio/prayer-18.mp3',
+  './audio/prayer-19.mp3',
+  './audio/prayer-20.mp3',
+  './audio/prayer-21.mp3',
 ];
 
 self.addEventListener('install', event => {
@@ -118,9 +138,12 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       caches.open('bsh-audio').then(ac => ac.match(event.request)).then(cached => {
         if (cached) return cached;
-        return fetch(event.request).then(resp => {
-          if (resp && resp.status === 200) { ac.put(event.request, resp.clone()); }
-          return resp;
+        return caches.match(event.request).then(mainCached => {
+          if (mainCached) return mainCached;
+          return fetch(event.request).then(resp => {
+            if (resp && resp.status === 200) { ac.put(event.request, resp.clone()); }
+            return resp;
+          });
         });
       })
     );
